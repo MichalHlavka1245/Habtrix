@@ -1,0 +1,4 @@
+com.example.habtrix.shared-androidMain-0 C:\Users\hlavk\AndroidStudioProjects\Habtrix\shared\build\generated\updated_navigation_xml\androidMain\res
+com.example.habtrix.shared-packageAndroidMainResources-1 C:\Users\hlavk\AndroidStudioProjects\Habtrix\shared\build\intermediates\incremental\androidMain\packageAndroidMainResources\merged.dir
+com.example.habtrix.shared-packageAndroidMainResources-2 C:\Users\hlavk\AndroidStudioProjects\Habtrix\shared\build\intermediates\incremental\androidMain\packageAndroidMainResources\stripped.dir
+com.example.habtrix.shared-packageAndroidMainResources-3 C:\Users\hlavk\AndroidStudioProjects\Habtrix\shared\build\intermediates\packaged_res\androidMain\packageAndroidMainResources\res

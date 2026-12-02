@@ -1,0 +1,7 @@
+com.example.habtrix.androidApp-pngs-0 C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\build\generated\res\pngs\debug
+com.example.habtrix.androidApp-updated_navigation_xml-1 C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\build\generated\updated_navigation_xml\debug
+com.example.habtrix.androidApp-packageDebugResources-2 C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.example.habtrix.androidApp-packageDebugResources-3 C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.example.habtrix.androidApp-debug-4 C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\build\intermediates\merged_res\debug\mergeDebugResources
+com.example.habtrix.androidApp-debug-5 C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\debug\res
+com.example.habtrix.androidApp-main-6 C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\res
