@@ -93,6 +93,22 @@ fun MainScreen(
     var showMedicalHelp by remember { mutableStateOf(false) }
     var showToDo by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
+    var showStats by remember { mutableStateOf(false) }
+
+    if (showStats) {
+        StatsScreen(
+            onMenuClick = {
+                showStats = false
+                showSideMenu = true
+            },
+            onNavigateToToDo = {
+                showStats = false
+                showToDo = true
+            },
+            onNavigateToMain = { showStats = false }
+        )
+        return
+    }
 
     if (showSettings) {
         SettingScreen(
@@ -338,7 +354,10 @@ fun MainScreen(
                         )
                     }
 
-                    IconButton(onClick = onNavigateToStats) {
+                    IconButton(onClick = {
+                        showStats = true
+                        onNavigateToStats()
+                    }) {
                         Icon(
                             painter = painterResource(Res.drawable.chart_no_axes_combined),
                             contentDescription = "Stats",

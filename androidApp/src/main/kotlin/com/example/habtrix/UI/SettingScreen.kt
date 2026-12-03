@@ -1,10 +1,13 @@
 package com.example.habtrix.UI
 
+import android.Manifest
 import android.content.Context
+import android.os.Build
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.habtrix.notifications.NotificationScheduler
 import com.example.habtrix.resources.Res
 import com.example.habtrix.resources.back
 import com.example.habtrix.resources.chevron_down
@@ -68,6 +72,14 @@ fun SettingScreen(
 
     val hours = (0..23).toList()
     val minutes = listOf(0, 15, 30, 45)
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            NotificationScheduler.scheduleDailyReminder(context, selectedHour, selectedMinute)
+        }
+    }
 
     Box(
         modifier = Modifier
@@ -148,7 +160,7 @@ fun SettingScreen(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = "Nastavte si čas, kedy vám má prísť denná pripomienka na kontrolu a splnenie návykov:",
+                        text = "Nastavte si čas, kedy vám má prísť denná pripomienka do mobilu na kontrolu a splnenie návykov:",
                         fontSize = 15.sp,
                         color = gray_text
                     )
@@ -276,6 +288,13 @@ fun SettingScreen(
                                 .putInt("reminder_hour", selectedHour)
                                 .putInt("reminder_minute", selectedMinute)
                                 .apply()
+
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            }
+
+                            NotificationScheduler.scheduleDailyReminder(context, selectedHour, selectedMinute)
+                            NotificationScheduler.checkAndSendReminderIfNeeded(context)
 
                             val timeFormatted = String.format("%02d:%02d", selectedHour, selectedMinute)
                             Toast.makeText(

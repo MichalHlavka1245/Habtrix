@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:2:1-23:12
-INJECTED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:2:1-23:12
-INJECTED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:2:1-23:12
-INJECTED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:2:1-23:12
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:2:1-37:12
+INJECTED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:2:1-37:12
+INJECTED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:2:1-37:12
+INJECTED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:2:1-37:12
 MERGED from [:shared] C:\Users\hlavk\AndroidStudioProjects\Habtrix\shared\build\intermediates\merged_manifest\androidMain\processAndroidMainManifest\AndroidManifest.xml:2:1-7:12
 MERGED from [org.jetbrains.compose.material3:material3-android:1.12.0-alpha03] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\19db8386148678180bc45f34a141d2a0\transformed\material3\AndroidManifest.xml:17:1-22:12
 MERGED from [org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\cb48aaf6ad166502ff879236cd3f8eeb\transformed\library-release\AndroidManifest.xml:2:1-16:12
@@ -89,9 +89,25 @@ MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\hlavk\.gradle\cache
 		INJECTED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml
 	xmlns:android
 		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:2:11-69
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:4:5-77
+	android:name
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:4:22-74
+uses-permission#android.permission.SCHEDULE_EXACT_ALARM
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:5:5-79
+	android:name
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:5:22-76
+uses-permission#android.permission.USE_EXACT_ALARM
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:6:5-74
+	android:name
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:6:22-71
+uses-permission#android.permission.RECEIVE_BOOT_COMPLETED
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:7:5-81
+	android:name
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:7:22-78
 application
-ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:4:5-21:19
-INJECTED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:4:5-21:19
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:9:5-35:19
+INJECTED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:9:5-35:19
 MERGED from [org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\cb48aaf6ad166502ff879236cd3f8eeb\transformed\library-release\AndroidManifest.xml:7:5-14:19
 MERGED from [org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\cb48aaf6ad166502ff879236cd3f8eeb\transformed\library-release\AndroidManifest.xml:7:5-14:19
 MERGED from [org.jetbrains.compose.ui:ui-tooling-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\465ae234a7102d9f55ae51a43198c6d1\transformed\ui-tooling\AndroidManifest.xml:22:5-26:19
@@ -117,33 +133,45 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\hlavk\.gradle\cach
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\3810d546e2b0e82638ad0d95b3448240\transformed\core-1.18.0\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:10:9-35
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:14:9-35
 	android:label
-		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:8:9-41
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:12:9-41
 	android:roundIcon
-		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:9:9-54
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:13:9-54
 	android:icon
-		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:7:9-43
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:11:9-43
 	android:allowBackup
-		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:6:9-35
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:10:9-35
 	android:theme
-		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:11:9-72
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:15:9-72
 activity#com.example.habtrix.MainActivity
-ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:12:9-20:20
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:17:9-25:20
 	android:exported
-		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:13:13-36
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:19:13-36
 	android:name
-		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:14:13-41
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:18:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:15:13-19:29
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:20:13-24:29
 action#android.intent.action.MAIN
-ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:16:17-69
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:21:17-69
 	android:name
-		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:16:25-66
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:21:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:18:17-77
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:23:17-77
 	android:name
-		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:18:27-74
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:23:27-74
+receiver#com.example.habtrix.notifications.HabitReminderReceiver
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:27:9-33:20
+	android:exported
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:29:13-37
+	android:name
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:28:13-64
+intent-filter#action:name:android.intent.action.BOOT_COMPLETED
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:30:13-32:29
+action#android.intent.action.BOOT_COMPLETED
+ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:31:17-79
+	android:name
+		ADDED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:31:25-76
 uses-sdk
 INJECTED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml

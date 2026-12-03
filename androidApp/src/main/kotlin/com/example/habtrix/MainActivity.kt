@@ -7,14 +7,18 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.habtrix.UI.MainScreen
+import com.example.habtrix.notifications.NotificationScheduler
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
+        NotificationScheduler.createNotificationChannel(applicationContext)
+        NotificationScheduler.checkAndSendReminderIfNeeded(applicationContext)
+
         setContent {
-            MainScreen {  }
+            MainScreen { }
         }
     }
 }
@@ -22,5 +26,5 @@ class MainActivity : ComponentActivity() {
 @Preview
 @Composable
 fun AppAndroidPreview() {
-    MainScreen {  }
+    MainScreen { }
 }
