@@ -2,6 +2,7 @@ package com.example.habtrix.UI
 
 import android.content.Context
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,7 +32,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource as androidPainterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -256,8 +259,7 @@ private fun SingleEloContent(
 
 @Composable
 private fun HabitCard(habit: Habit) {
-    EloCounter(Elo = habit.elo)
-    val currentRank = rank
+    val currentRank = getRankFromElo(habit.elo)
 
     Surface(
         shape = RoundedCornerShape(20.dp),
@@ -312,6 +314,17 @@ private fun HabitCard(habit: Habit) {
                             fontWeight = FontWeight.Normal,
                             color = black
                         )
+
+                        val wingsRes = getRankWingsDrawable(currentRank)
+                        if (wingsRes != null) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Image(
+                                painter = androidPainterResource(id = wingsRes),
+                                contentDescription = "Rank Wings",
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.size(70.dp, 35.dp)
+                            )
+                        }
                     }
                 }
             }

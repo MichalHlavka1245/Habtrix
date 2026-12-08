@@ -1,7 +1,29 @@
 R_DEF: Internal format may change without notice
 local
+drawable _360_f_883111241_dgtkrqa6atsz69rehuqiing2uykew7oo
+drawable bronze__1_
+drawable chaleneger
+drawable chalenger_fire
+drawable champion
+drawable champion_fire
+drawable diamond
+drawable diamond2x
+drawable diamond_1_5
+drawable diamond_3
+drawable diamond_fire
+drawable diamond_fire1_5
+drawable diamond_fire_3
+drawable diamondfire3
+drawable gold
+drawable gold_fire
 drawable ic_launcher_background
 drawable ic_launcher_foreground
+drawable master
+drawable master_fire
+drawable paragon
+drawable pro
+drawable pro_fire
+drawable silver
 mipmap ic_launcher
 mipmap ic_launcher_round
 string app_name

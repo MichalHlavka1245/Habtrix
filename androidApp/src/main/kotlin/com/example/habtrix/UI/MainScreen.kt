@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -39,18 +40,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource as androidPainterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.example.habtrix.Data.Models.HabitModel
+import com.example.habtrix.R
 import com.example.habtrix.resources.Res
 import com.example.habtrix.resources.bell
 import com.example.habtrix.resources.chart_no_axes_combined
@@ -74,7 +78,13 @@ fun MainScreen(
     val habitModel = remember(context) { HabitModel(context) }
     val habits by habitModel.habits.collectAsState()
     val totalProfileElo = habits.sumOf { it.profileEloContribution }
-    val nextRankElo = getNextRankElo(totalProfileElo)
+
+    // Test premenná pre ručné nastavenie Elo a otestovanie jednotlivých rankov/krídel
+    var testOverrideElo by remember { mutableStateOf<Int?>(null) }
+    val activeProfileElo = testOverrideElo ?: totalProfileElo
+
+    val currentRank = getRankFromElo(activeProfileElo)
+    val nextRankElo = getNextRankElo(activeProfileElo)
 
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
@@ -246,63 +256,114 @@ fun MainScreen(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.Center
             ) {
+                // Profile Card with Rank Gradient
                 Box(
                     modifier = Modifier
                         .width(300.dp)
-                        .height(600.dp)
-                        .background(profile_card_bg, shape = RoundedCornerShape(20.dp)),
-                    contentAlignment = Alignment.Center
+                        .height(500.dp)
+                        .background(
+                            brush = getRankBackgroundBrush(currentRank),
+                            shape = RoundedCornerShape(20.dp)
+                        )
+                        .border(1.5.dp, black, RoundedCornerShape(20.dp)),
+                    contentAlignment = Alignment.TopCenter
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(170.dp)
-                            .clip(CircleShape)
-                            .background(white)
-                            .clickable {
-                                if (profileBitmap == null) {
-                                    imagePickerLauncher.launch(arrayOf("image/*"))
-                                } else {
-                                    showChangeProfileDialog = true
-                                }
-                            },
+                            .padding(top = 40.dp)
+                            .size(280.dp, 210.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        if (profileBitmap != null) {
+                        // Profile Circle
+                        Box(
+                            modifier = Modifier
+                                .size(170.dp)
+                                .clip(CircleShape)
+                                .background(white)
+                                .border(4.dp, black, CircleShape)
+                                .clickable {
+                                    if (profileBitmap == null) {
+                                        imagePickerLauncher.launch(arrayOf("image/*"))
+                                    } else {
+                                        showChangeProfileDialog = true
+                                    }
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (profileBitmap != null) {
+                                Image(
+                                    bitmap = profileBitmap!!,
+                                    contentDescription = "Profile Picture",
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            } else {
+                                Image(
+                                    painter = painterResource(Res.drawable.circle_user_round),
+                                    contentDescription = "Profile Picture",
+                                    modifier = Modifier.size(110.dp)
+                                )
+                            }
+                        }
+
+                        // Rank Wings Overlay from res/drawable according to rank name
+                        val wingsRes = getRankWingsDrawable(currentRank)
+                        val isWideWing = currentRank.startsWith("Gold", ignoreCase = true) ||
+                                currentRank.startsWith("Champion", ignoreCase = true) ||
+                                currentRank.startsWith("Chalenger", ignoreCase = true) ||
+                                currentRank.startsWith("Master", ignoreCase = true)
+
+                        val wingsWidth = when {
+                            currentRank.startsWith("Gold", ignoreCase = true) -> 280.dp
+                            currentRank.startsWith("Chalenger", ignoreCase = true) -> 280.dp
+                            currentRank.startsWith("Champion", ignoreCase = true) -> 280.dp
+                            currentRank.startsWith("Master", ignoreCase = true) -> 280.dp
+                            else -> 230.dp
+                        }
+
+                        val wingsHeight = if (isWideWing) 150.dp else 120.dp
+                        val wingsOffsetY = if (isWideWing) 20.dp else 18.dp
+
+                        if (wingsRes != null) {
                             Image(
-                                bitmap = profileBitmap!!,
-                                contentDescription = "Profile Picture",
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize()
-                            )
-                        } else {
-                            Image(
-                                painter = painterResource(Res.drawable.circle_user_round),
-                                contentDescription = "Profile Picture",
-                                modifier = Modifier.size(110.dp)
+                                painter = androidPainterResource(id = wingsRes),
+                                contentDescription = "Rank Wings",
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier
+                                    .size(wingsWidth, wingsHeight)
+                                    .align(Alignment.BottomCenter)
+                                    .offset(y = wingsOffsetY)
                             )
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(28.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Aktuálne Elo : $totalProfileElo",
+                    text = "Aktuálne Elo : $activeProfileElo",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Normal,
                     color = black
                 )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = "Rank: $currentRank",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = black
+                )
+
+                Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
                     text = "Další rank : $nextRankElo",
-                    fontSize = 24.sp,
+                    fontSize = 20.sp,
                     fontWeight = FontWeight.Normal,
                     color = black
                 )
 
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 Button(
                     onClick = {
@@ -456,6 +517,47 @@ fun MainScreen(
             }
         }
     }
+}
+
+fun getRankWingsDrawable(rank: String): Int? {
+    return when {
+        rank.startsWith("Bronze", ignoreCase = true) -> R.drawable.bronze__1_
+        rank.startsWith("Silver", ignoreCase = true) -> R.drawable.silver
+        rank.startsWith("Gold", ignoreCase = true) -> R.drawable.gold
+        rank.startsWith("Diamond", ignoreCase = true) -> R.drawable.diamond
+        rank.startsWith("Chalenger", ignoreCase = true) -> R.drawable.chaleneger
+        rank.startsWith("Champion", ignoreCase = true) -> R.drawable.champion
+        rank.startsWith("Master", ignoreCase = true) -> R.drawable.master
+        rank.startsWith("Pro", ignoreCase = true) -> R.drawable.pro
+        rank.startsWith("Paragon", ignoreCase = true) -> R.drawable._360_f_883111241_dgtkrqa6atsz69rehuqiing2uykew7oo
+        else -> null
+    }
+}
+
+fun getRankBackgroundBrush(rank: String): Brush {
+    val colors = when {
+        rank.startsWith("Bronze", ignoreCase = true) ->
+            listOf(Color(0xFF000000), Color(0xFF3E2723), Color(0xFF8B4513))
+        rank.startsWith("Silver", ignoreCase = true) ->
+            listOf(Color(0xFF000000), Color(0xFF757575), Color(0xFFC0C0C0))
+        rank.startsWith("Gold", ignoreCase = true) ->
+            listOf(Color(0xFF000000), Color(0xFFFF8C00), Color(0xFFFFD700))
+        rank.startsWith("Diamond", ignoreCase = true) ->
+            listOf(Color(0xFF000000), Color(0xFF00008B), Color(0xFF0066FF), Color(0xFF00D4FF))
+        rank.startsWith("Chalenger", ignoreCase = true) ->
+            listOf(Color(0xFF000000), Color(0xFF0033CC), Color(0xFFFFD700))
+        rank.startsWith("Champion", ignoreCase = true) ->
+            listOf(Color(0xFF000000), Color(0xFF4B0082), Color(0xFF8A2BE2), Color(0xFFDA70D6))
+        rank.startsWith("Master", ignoreCase = true) ->
+            listOf(Color(0xFF000000), Color(0xFF8B4513), Color(0xFFFF8C00), Color(0xFFFFD700))
+        rank.startsWith("Pro", ignoreCase = true) ->
+            listOf(Color(0xFF000000), Color(0xFF004D40), Color(0xFF00E676), Color(0xFFFFD700))
+        rank.startsWith("Paragon", ignoreCase = true) ->
+            listOf(Color(0xFF000000), Color(0xFFFF00FF), Color(0xFF40E0D0), Color(0xFFFF0000), Color(0xFFFFD700))
+        else ->
+            listOf(profile_card_bg, profile_card_bg)
+    }
+    return Brush.verticalGradient(colors)
 }
 
 private fun getNextRankElo(currentElo: Int): Int {

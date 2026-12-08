@@ -1,4 +1,4 @@
-#Wed Dec 02 21:34:53 CET 2026
+#Tue Dec 08 19:10:04 CET 2026
 base.0=C\:\\Users\\hlavk\\AndroidStudioProjects\\Habtrix\\androidApp\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=C\:\\Users\\hlavk\\AndroidStudioProjects\\Habtrix\\androidApp\\build\\intermediates\\dex\\debug\\mergeLibDexDebug\\14\\classes.dex
 base.10=C\:\\Users\\hlavk\\AndroidStudioProjects\\Habtrix\\androidApp\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
