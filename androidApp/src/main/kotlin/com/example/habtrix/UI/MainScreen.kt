@@ -79,8 +79,20 @@ fun MainScreen(
     val habits by habitModel.habits.collectAsState()
     val totalProfileElo = habits.sumOf { it.profileEloContribution }
 
-    // Test premenná pre ručné nastavenie Elo a otestovanie jednotlivých rankov/krídel
-    var testOverrideElo by remember { mutableStateOf<Int?>(null) }
+    // =========================================================================
+    // POMOCNÁ TESTOVACIA PREMENNÁ PRE OTESTOVANIE UI PRE DANÝ RANK / ELO
+    // Ak chceš otestovať vzhľad pre konkrétny rank, zmeň null na požadované číslo:
+    //  50     -> Bronze 1
+    //  1500   -> Silver 1
+    //  7000   -> Gold 1
+    //  15000  -> Diamond 1
+    //  24000  -> Challenger 1
+    //  32000  -> Champion 1
+    //  40000  -> Master 1
+    //  95000  -> Pro
+    //  110000 -> Paragon
+    // =========================================================================
+    var testOverrideElo by remember { mutableStateOf<Int?>(100000) }
     val activeProfileElo = testOverrideElo ?: totalProfileElo
 
     val currentRank = getRankFromElo(activeProfileElo)
@@ -256,85 +268,113 @@ fun MainScreen(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.Center
             ) {
-                // Profile Card with Rank Gradient
+                // Profile Card Container with Fire Effect at Top
+                val fireRes = getRankFireDrawable(currentRank)
+
                 Box(
-                    modifier = Modifier
-                        .width(300.dp)
-                        .height(500.dp)
-                        .background(
-                            brush = getRankBackgroundBrush(currentRank),
-                            shape = RoundedCornerShape(20.dp)
-                        )
-                        .border(1.5.dp, black, RoundedCornerShape(20.dp)),
+                    modifier = Modifier.width(300.dp),
                     contentAlignment = Alignment.TopCenter
                 ) {
+                    // 1. Profile Card with Rank Gradient
                     Box(
                         modifier = Modifier
-                            .padding(top = 40.dp)
-                            .size(280.dp, 210.dp),
-                        contentAlignment = Alignment.Center
+                            .width(300.dp)
+                            .height(500.dp)
+                            .background(
+                                brush = getRankBackgroundBrush(currentRank),
+                                shape = RoundedCornerShape(20.dp)
+                            )
+                            .border(1.5.dp, black, RoundedCornerShape(20.dp)),
+                        contentAlignment = Alignment.TopCenter
                     ) {
-                        // Profile Circle
                         Box(
                             modifier = Modifier
-                                .size(170.dp)
-                                .clip(CircleShape)
-                                .background(white)
-                                .border(4.dp, black, CircleShape)
-                                .clickable {
-                                    if (profileBitmap == null) {
-                                        imagePickerLauncher.launch(arrayOf("image/*"))
-                                    } else {
-                                        showChangeProfileDialog = true
-                                    }
-                                },
+                                .padding(top = 40.dp)
+                                .size(280.dp, 210.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            if (profileBitmap != null) {
+                            // Profile Circle
+                            Box(
+                                modifier = Modifier
+                                    .size(170.dp)
+                                    .clip(CircleShape)
+                                    .background(white)
+                                    .border(4.dp, black, CircleShape)
+                                    .clickable {
+                                        if (profileBitmap == null) {
+                                            imagePickerLauncher.launch(arrayOf("image/*"))
+                                        } else {
+                                            showChangeProfileDialog = true
+                                        }
+                                    },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (profileBitmap != null) {
+                                    Image(
+                                        bitmap = profileBitmap!!,
+                                        contentDescription = "Profile Picture",
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                } else {
+                                    Image(
+                                        painter = painterResource(Res.drawable.circle_user_round),
+                                        contentDescription = "Profile Picture",
+                                        modifier = Modifier.size(110.dp)
+                                    )
+                                }
+                            }
+
+                            // Rank Wings Overlay from res/drawable according to rank name
+                            val wingsRes = getRankWingsDrawable(currentRank)
+                            val isWideWing = currentRank.startsWith("Gold", ignoreCase = true) ||
+                                    currentRank.startsWith("Champion", ignoreCase = true) ||
+                                    currentRank.startsWith("Chalenger", ignoreCase = true) ||
+                                    currentRank.startsWith("Master", ignoreCase = true)
+
+                            val wingsWidth = when {
+                                currentRank.startsWith("Gold", ignoreCase = true) -> 280.dp
+                                currentRank.startsWith("Chalenger", ignoreCase = true) -> 280.dp
+                                currentRank.startsWith("Champion", ignoreCase = true) -> 280.dp
+                                currentRank.startsWith("Master", ignoreCase = true) -> 280.dp
+                                else -> 230.dp
+                            }
+
+                            val wingsHeight = if (isWideWing) 150.dp else 120.dp
+                            val wingsOffsetY = when {
+                                currentRank.startsWith("Diamond", ignoreCase = true) -> 5.dp
+                                currentRank.startsWith("Champion", ignoreCase = true) -> 12.dp
+                                currentRank.startsWith("Gold", ignoreCase = true) -> 20.dp
+                                currentRank.startsWith("Chalenger", ignoreCase = true) -> 26.dp
+                                isWideWing -> 20.dp
+                                else -> 18.dp
+                            }
+
+                            if (wingsRes != null) {
                                 Image(
-                                    bitmap = profileBitmap!!,
-                                    contentDescription = "Profile Picture",
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.fillMaxSize()
-                                )
-                            } else {
-                                Image(
-                                    painter = painterResource(Res.drawable.circle_user_round),
-                                    contentDescription = "Profile Picture",
-                                    modifier = Modifier.size(110.dp)
+                                    painter = androidPainterResource(id = wingsRes),
+                                    contentDescription = "Rank Wings",
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier
+                                        .size(wingsWidth, wingsHeight)
+                                        .align(Alignment.BottomCenter)
+                                        .offset(y = wingsOffsetY)
                                 )
                             }
                         }
+                    }
 
-                        // Rank Wings Overlay from res/drawable according to rank name
-                        val wingsRes = getRankWingsDrawable(currentRank)
-                        val isWideWing = currentRank.startsWith("Gold", ignoreCase = true) ||
-                                currentRank.startsWith("Champion", ignoreCase = true) ||
-                                currentRank.startsWith("Chalenger", ignoreCase = true) ||
-                                currentRank.startsWith("Master", ignoreCase = true)
-
-                        val wingsWidth = when {
-                            currentRank.startsWith("Gold", ignoreCase = true) -> 280.dp
-                            currentRank.startsWith("Chalenger", ignoreCase = true) -> 280.dp
-                            currentRank.startsWith("Champion", ignoreCase = true) -> 280.dp
-                            currentRank.startsWith("Master", ignoreCase = true) -> 280.dp
-                            else -> 230.dp
-                        }
-
-                        val wingsHeight = if (isWideWing) 150.dp else 120.dp
-                        val wingsOffsetY = if (isWideWing) 20.dp else 18.dp
-
-                        if (wingsRes != null) {
-                            Image(
-                                painter = androidPainterResource(id = wingsRes),
-                                contentDescription = "Rank Wings",
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier
-                                    .size(wingsWidth, wingsHeight)
-                                    .align(Alignment.BottomCenter)
-                                    .offset(y = wingsOffsetY)
-                            )
-                        }
+                    // 2. Fire Effect in front of the profile card (popredie)
+                    if (fireRes != null) {
+                        Image(
+                            painter = androidPainterResource(id = fireRes),
+                            contentDescription = "Rank Fire",
+                            contentScale = ContentScale.FillWidth,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(180.dp)
+                                .offset(y = (-105).dp)
+                        )
                     }
                 }
 
@@ -529,7 +569,20 @@ fun getRankWingsDrawable(rank: String): Int? {
         rank.startsWith("Champion", ignoreCase = true) -> R.drawable.champion
         rank.startsWith("Master", ignoreCase = true) -> R.drawable.master
         rank.startsWith("Pro", ignoreCase = true) -> R.drawable.pro
-        rank.startsWith("Paragon", ignoreCase = true) -> R.drawable._360_f_883111241_dgtkrqa6atsz69rehuqiing2uykew7oo
+        rank.startsWith("Paragon", ignoreCase = true) -> R.drawable.paragon
+        else -> null
+    }
+}
+
+fun getRankFireDrawable(rank: String): Int? {
+    return when {
+        rank.startsWith("Gold", ignoreCase = true) -> R.drawable.gold_fire
+        rank.startsWith("Diamond", ignoreCase = true) -> R.drawable.diamond_fire
+        rank.startsWith("Chalenger", ignoreCase = true) -> R.drawable.chalenger_fire
+        rank.startsWith("Champion", ignoreCase = true) -> R.drawable.champion_fire
+        rank.startsWith("Master", ignoreCase = true) -> R.drawable.master_fire
+        rank.startsWith("Pro", ignoreCase = true) -> R.drawable.pro_fire
+        rank.startsWith("Paragon", ignoreCase = true) -> R.drawable.paragon_fire
         else -> null
     }
 }

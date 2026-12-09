@@ -76,7 +76,6 @@ int dimen notification_small_icon_size_as_large 0x7f030012
 int dimen notification_subtext_size 0x7f030013
 int dimen notification_top_pad 0x7f030014
 int dimen notification_top_pad_large_text 0x7f030015
-int drawable _360_f_883111241_dgtkrqa6atsz69rehuqiing2uykew7oo 0x7f040001
 int drawable bronze__1_ 0x7f040002
 int drawable chaleneger 0x7f040003
 int drawable chalenger_fire 0x7f040004
@@ -116,6 +115,7 @@ int drawable notification_template_icon_low_bg 0x7f040025
 int drawable notification_tile_bg 0x7f040026
 int drawable notify_panel_notification_icon_bg 0x7f040027
 int drawable paragon 0x7f040028
+int drawable paragon_fire 0x7f04002c
 int drawable pro 0x7f040029
 int drawable pro_fire 0x7f04002a
 int drawable silver 0x7f04002b

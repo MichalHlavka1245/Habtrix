@@ -1,6 +1,5 @@
 R_DEF: Internal format may change without notice
 local
-drawable _360_f_883111241_dgtkrqa6atsz69rehuqiing2uykew7oo
 drawable bronze__1_
 drawable chaleneger
 drawable chalenger_fire
@@ -21,6 +20,7 @@ drawable ic_launcher_foreground
 drawable master
 drawable master_fire
 drawable paragon
+drawable paragon_fire
 drawable pro
 drawable pro_fire
 drawable silver
