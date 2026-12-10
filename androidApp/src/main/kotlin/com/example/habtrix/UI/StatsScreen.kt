@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -31,11 +30,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.habtrix.Data.Dataclasses.HabitStats
+import com.example.habtrix.R
 import com.example.habtrix.UI.viewmodels.StatsViewModel
 import com.example.habtrix.resources.Res
 import com.example.habtrix.resources.bell
@@ -100,7 +101,7 @@ fun StatsScreen(
                 }
 
                 Text(
-                    text = "Štatistiky",
+                    text = stringResource(R.string.stats_title),
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,
                     color = black
@@ -137,7 +138,7 @@ fun StatsScreen(
                             .padding(16.dp)
                     ) {
                         Text(
-                            text = "Spoločné Elo",
+                            text = stringResource(R.string.stats_overall_section),
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
                             color = black
@@ -146,23 +147,23 @@ fun StatsScreen(
                         Spacer(modifier = Modifier.height(12.dp))
 
                         StatRow(
-                            label = "Celkové Elo:",
+                            label = stringResource(R.string.stats_total_elo),
                             value = "${overallStats.totalElo} Elo"
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         StatRow(
-                            label = "Nárast za týždeň:",
+                            label = stringResource(R.string.stats_week_gain),
                             value = "+${overallStats.eloGainWeek} Elo"
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         StatRow(
-                            label = "Nárast za mesiac:",
+                            label = stringResource(R.string.stats_month_gain),
                             value = "+${overallStats.eloGainMonth} Elo"
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         StatRow(
-                            label = "Denný streak:",
-                            value = "${overallStats.dailyStreak} dní 🔥"
+                            label = stringResource(R.string.stats_daily_streak),
+                            value = stringResource(R.string.stats_days_unit, overallStats.dailyStreak)
                         )
                     }
                 }
@@ -180,7 +181,7 @@ fun StatsScreen(
                             .padding(16.dp)
                     ) {
                         Text(
-                            text = "Jednotlivé habity zvlášť",
+                            text = stringResource(R.string.stats_individual_section),
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
                             color = black
@@ -190,7 +191,7 @@ fun StatsScreen(
 
                         if (overallStats.habitStatsList.isEmpty()) {
                             Text(
-                                text = "Zatiaľ nemáte žiadne habity.",
+                                text = stringResource(R.string.stats_no_habits),
                                 fontSize = 15.sp,
                                 color = gray_text,
                                 modifier = Modifier.padding(vertical = 8.dp)
@@ -312,7 +313,7 @@ private fun HabitStatCard(stat: HabitStats) {
                         color = black
                     )
                     Text(
-                        text = "Typ: ${stat.type}",
+                        text = stringResource(R.string.single_elo_type, stat.type),
                         fontSize = 13.sp,
                         color = gray_text
                     )
@@ -336,18 +337,18 @@ private fun HabitStatCard(stat: HabitStats) {
             Spacer(modifier = Modifier.height(10.dp))
 
             StatRow(
-                label = "Nárast za týždeň:",
+                label = stringResource(R.string.stats_week_gain),
                 value = "+${stat.eloGainWeek} Elo"
             )
             Spacer(modifier = Modifier.height(4.dp))
             StatRow(
-                label = "Nárast za mesiac:",
+                label = stringResource(R.string.stats_month_gain),
                 value = "+${stat.eloGainMonth} Elo"
             )
             Spacer(modifier = Modifier.height(4.dp))
             StatRow(
-                label = "Denný streak:",
-                value = "${stat.dailyStreak} dní 🔥"
+                label = stringResource(R.string.stats_daily_streak),
+                value = stringResource(R.string.stats_days_unit, stat.dailyStreak)
             )
         }
     }

@@ -40,10 +40,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.habtrix.R
 import com.example.habtrix.notifications.NotificationScheduler
 import com.example.habtrix.resources.Res
 import com.example.habtrix.resources.back
@@ -67,8 +69,13 @@ fun SettingScreen(
         mutableStateOf(prefs.getInt("reminder_minute", 0))
     }
 
+    var selectedLanguage by remember {
+        mutableStateOf(LanguageManager.getSavedLanguageCode(context))
+    }
+
     var hourMenuExpanded by remember { mutableStateOf(false) }
     var minuteMenuExpanded by remember { mutableStateOf(false) }
+    var languageMenuExpanded by remember { mutableStateOf(false) }
 
     val hours = (0..23).toList()
     val minutes = listOf(0, 15, 30, 45)
@@ -122,7 +129,7 @@ fun SettingScreen(
                 }
 
                 Text(
-                    text = "Nastavenia",
+                    text = stringResource(R.string.settings_title),
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,
                     color = black
@@ -138,7 +145,7 @@ fun SettingScreen(
                 }
             }
 
-            // Settings Box - Reminder Time
+            // Settings Box 1 - Reminder Time
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = white,
@@ -151,7 +158,7 @@ fun SettingScreen(
                         .padding(20.dp)
                 ) {
                     Text(
-                        text = "Čas pripomienky",
+                        text = stringResource(R.string.settings_reminder_section),
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
                         color = black
@@ -160,7 +167,7 @@ fun SettingScreen(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = "Nastavte si čas, kedy vám má prísť denná pripomienka do mobilu na kontrolu a splnenie návykov:",
+                        text = stringResource(R.string.settings_reminder_desc),
                         fontSize = 15.sp,
                         color = gray_text
                     )
@@ -278,49 +285,138 @@ fun SettingScreen(
                             }
                         }
                     }
+                }
+            }
 
-                    Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-                    // Save Button
-                    Button(
-                        onClick = {
-                            prefs.edit()
-                                .putInt("reminder_hour", selectedHour)
-                                .putInt("reminder_minute", selectedMinute)
-                                .apply()
+            // Settings Box 2 - Language Selector
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = white,
+                border = BorderStroke(1.5.dp, black),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.settings_language_section),
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = black
+                    )
 
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    val currentLangOption = LanguageManager.supportedLanguages.firstOrNull {
+                        it.code == selectedLanguage
+                    } ?: LanguageManager.supportedLanguages.first()
+
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = gray_gradient,
+                            border = BorderStroke(1.dp, black),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(54.dp)
+                                .clickable { languageMenuExpanded = true }
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(horizontal = 16.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "${currentLangOption.flag}  ${currentLangOption.displayName}",
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = black
+                                )
+                                Icon(
+                                    painter = painterResource(Res.drawable.chevron_down),
+                                    contentDescription = "Language",
+                                    tint = black,
+                                    modifier = Modifier.size(24.dp)
+                                )
                             }
+                        }
 
-                            NotificationScheduler.scheduleDailyReminder(context, selectedHour, selectedMinute)
-                            NotificationScheduler.checkAndSendReminderIfNeeded(context)
-
-                            val timeFormatted = String.format("%02d:%02d", selectedHour, selectedMinute)
-                            Toast.makeText(
-                                context,
-                                "Pripomienka bola nastavená na $timeFormatted",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = white,
-                            contentColor = black
-                        ),
-                        shape = RoundedCornerShape(16.dp),
-                        border = BorderStroke(1.dp, black),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(54.dp)
-                    ) {
-                        Text(
-                            text = "Uložiť nastavenia",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = black
-                        )
+                        DropdownMenu(
+                            expanded = languageMenuExpanded,
+                            onDismissRequest = { languageMenuExpanded = false }
+                        ) {
+                            LanguageManager.supportedLanguages.forEach { lang ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = "${lang.flag}  ${lang.displayName}",
+                                            fontSize = 16.sp,
+                                            fontWeight = if (lang.code == selectedLanguage) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                    },
+                                    onClick = {
+                                        selectedLanguage = lang.code
+                                        languageMenuExpanded = false
+                                    }
+                                )
+                            }
+                        }
                     }
                 }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Save Button
+            Button(
+                onClick = {
+                    prefs.edit()
+                        .putInt("reminder_hour", selectedHour)
+                        .putInt("reminder_minute", selectedMinute)
+                        .apply()
+
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }
+
+                    NotificationScheduler.scheduleDailyReminder(context, selectedHour, selectedMinute)
+                    NotificationScheduler.checkAndSendReminderIfNeeded(context)
+
+                    val currentSavedLang = LanguageManager.getSavedLanguageCode(context)
+                    if (selectedLanguage != currentSavedLang) {
+                        LanguageManager.setAppLocale(context, selectedLanguage)
+                    } else {
+                        val timeFormatted = String.format("%02d:%02d", selectedHour, selectedMinute)
+                        val toastMsg = context.resources.getString(R.string.settings_toast_saved, timeFormatted)
+                        Toast.makeText(
+                            context,
+                            toastMsg,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = white,
+                    contentColor = black
+                ),
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.dp, black),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_save_btn),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = black
+                )
             }
         }
     }

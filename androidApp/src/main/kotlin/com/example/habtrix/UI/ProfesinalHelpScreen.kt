@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -44,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import com.example.habtrix.Data.Dataclasses.Chat
 import com.example.habtrix.Data.Dataclasses.KackoContact
 import com.example.habtrix.Data.Dataclasses.Telephones
+import com.example.habtrix.R
 import com.example.habtrix.resources.Res
 import com.example.habtrix.resources.back
 import org.jetbrains.compose.resources.painterResource
@@ -60,17 +62,17 @@ fun ProfesinalHelpScreen(
     val telephoneList = listOf(
         Telephones(
             title = "Linka detskej istoty",
-            time = "Nonstop zadarmo",
+            time = stringResource(R.string.help_nonstop_free),
             phoneNumber = "116 123"
         ),
         Telephones(
             title = "Krízová linka pomoci",
-            time = "Krízová linka pomoci",
+            time = stringResource(R.string.help_krizova_linka),
             phoneNumber = "0800 500 333"
         ),
         Telephones(
             title = "Liga za duševné zdravie človeka",
-            time = "Nonstop zadarmo",
+            time = stringResource(R.string.help_nonstop_free),
             phoneNumber = "0800 800 566"
         )
     )
@@ -135,7 +137,7 @@ fun ProfesinalHelpScreen(
                 }
 
                 Text(
-                    text = "Odborná pomoc",
+                    text = stringResource(R.string.help_title),
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,
                     color = black
@@ -164,7 +166,7 @@ fun ProfesinalHelpScreen(
                         .padding(16.dp)
                 ) {
                     Text(
-                        text = "Telefón",
+                        text = stringResource(R.string.help_phone_section),
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
                         color = black
@@ -181,9 +183,10 @@ fun ProfesinalHelpScreen(
                                 item = phoneItem,
                                 onClick = {
                                     clipboardManager.setText(AnnotatedString(phoneItem.phoneNumber))
+                                    val toastMsg = context.getString(R.string.help_copied_toast, phoneItem.phoneNumber)
                                     Toast.makeText(
                                         context,
-                                        "Číslo ${phoneItem.phoneNumber} bolo skopírované",
+                                        toastMsg,
                                         Toast.LENGTH_SHORT
                                     ).show()
                                 }
@@ -208,7 +211,7 @@ fun ProfesinalHelpScreen(
                         .padding(16.dp)
                 ) {
                     Text(
-                        text = "Káčko",
+                        text = stringResource(R.string.help_kacko_section),
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
                         color = black
@@ -217,7 +220,7 @@ fun ProfesinalHelpScreen(
                     Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = "Káčko funguje na princípe dohody cez Krízovú linku pomoci (www.krizovalinkapomoci.sk), nonstop bezplatne na čísle 0800 500 333 alebo cez e-mail:",
+                        text = stringResource(R.string.help_kacko_desc),
                         fontSize = 15.sp,
                         color = black
                     )
@@ -233,9 +236,10 @@ fun ProfesinalHelpScreen(
                                 item = contact,
                                 onCopyClick = {
                                     clipboardManager.setText(AnnotatedString(contact.email))
+                                    val toastMsg = context.getString(R.string.help_email_copied_toast, contact.email)
                                     Toast.makeText(
                                         context,
-                                        "E-mail ${contact.email} bol skopírovaný",
+                                        toastMsg,
                                         Toast.LENGTH_SHORT
                                     ).show()
                                 }
@@ -262,7 +266,7 @@ fun ProfesinalHelpScreen(
                         .padding(16.dp)
                 ) {
                     Text(
-                        text = "Chat",
+                        text = stringResource(R.string.help_chat_section),
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold,
                         color = black
@@ -457,8 +461,9 @@ private fun ChatCard(
 
 @Composable
 fun IpckoLinkText() {
+    val allAddressesPrefix = stringResource(R.string.help_all_addresses)
     val annotatedString = buildAnnotatedString {
-        append("Všetky adresy: ")
+        append(allAddressesPrefix)
 
         withLink(
             LinkAnnotation.Url(

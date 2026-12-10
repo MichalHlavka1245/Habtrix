@@ -47,9 +47,11 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource as androidPainterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -90,9 +92,9 @@ fun MainScreen(
     //  32000  -> Champion 1
     //  40000  -> Master 1
     //  95000  -> Pro
-    //  110000 -> Paragon
+    //  100000 -> Paragon
     // =========================================================================
-    var testOverrideElo by remember { mutableStateOf<Int?>(100000) }
+    var testOverrideElo by remember { mutableStateOf<Int?>(95000) }
     val activeProfileElo = testOverrideElo ?: totalProfileElo
 
     val currentRank = getRankFromElo(activeProfileElo)
@@ -366,14 +368,18 @@ fun MainScreen(
 
                     // 2. Fire Effect in front of the profile card (popredie)
                     if (fireRes != null) {
+                        val fireOffsetY = getRankFireOffsetY(currentRank)
+                        val fireHeight = getRankFireHeight(currentRank)
+                        val fireWidth = getRankFireWidth(currentRank)
+
                         Image(
                             painter = androidPainterResource(id = fireRes),
                             contentDescription = "Rank Fire",
-                            contentScale = ContentScale.FillWidth,
+                            contentScale = if (currentRank.startsWith("Pro", ignoreCase = true)) ContentScale.Fit else ContentScale.FillWidth,
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .height(180.dp)
-                                .offset(y = (-105).dp)
+                                .width(fireWidth)
+                                .height(fireHeight)
+                                .offset(y = fireOffsetY)
                         )
                     }
                 }
@@ -381,14 +387,14 @@ fun MainScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Aktuálne Elo : $activeProfileElo",
+                    text = stringResource(R.string.main_current_elo, activeProfileElo),
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Normal,
                     color = black
                 )
 
                 Text(
-                    text = "Rank: $currentRank",
+                    text = stringResource(R.string.main_rank, currentRank),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     color = black
@@ -397,7 +403,7 @@ fun MainScreen(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 Text(
-                    text = "Další rank : $nextRankElo",
+                    text = stringResource(R.string.main_next_rank, nextRankElo),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Normal,
                     color = black
@@ -421,7 +427,7 @@ fun MainScreen(
                         .height(48.dp)
                 ) {
                     Text(
-                        text = "Jednotlivé Elo",
+                        text = stringResource(R.string.main_single_elo_button),
                         fontSize = 20.sp,
                         color = black
                     )
@@ -504,7 +510,7 @@ fun MainScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Profilová fotka",
+                        text = stringResource(R.string.main_change_profile_dialog_title),
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold,
                         color = black
@@ -513,7 +519,7 @@ fun MainScreen(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     Text(
-                        text = "Chcete zmeniť profilovú fotku?",
+                        text = stringResource(R.string.main_change_profile_dialog_msg),
                         fontSize = 16.sp,
                         color = black
                     )
@@ -527,7 +533,7 @@ fun MainScreen(
                     ) {
                         TextButton(onClick = { showChangeProfileDialog = false }) {
                             Text(
-                                text = "Zrušiť",
+                                text = stringResource(R.string.btn_cancel),
                                 fontSize = 16.sp,
                                 color = gray_text
                             )
@@ -546,7 +552,7 @@ fun MainScreen(
                             border = BorderStroke(1.dp, black)
                         ) {
                             Text(
-                                text = "Zmeniť",
+                                text = stringResource(R.string.btn_change),
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = black
@@ -584,6 +590,39 @@ fun getRankFireDrawable(rank: String): Int? {
         rank.startsWith("Pro", ignoreCase = true) -> R.drawable.pro_fire
         rank.startsWith("Paragon", ignoreCase = true) -> R.drawable.paragon_fire
         else -> null
+    }
+}
+
+fun getRankFireOffsetY(rank: String): Dp {
+    return when {
+        rank.startsWith("Gold", ignoreCase = true) -> (-150).dp
+        rank.startsWith("Diamond", ignoreCase = true) -> (-175).dp
+        rank.startsWith("Chalenger", ignoreCase = true) -> (-115).dp
+        rank.startsWith("Champion", ignoreCase = true) -> (-175).dp
+        rank.startsWith("Master", ignoreCase = true) -> (-115).dp
+        rank.startsWith("Pro", ignoreCase = true) -> (-115).dp
+        rank.startsWith("Paragon", ignoreCase = true) -> (-115).dp
+        else -> (-115).dp
+    }
+}
+
+fun getRankFireHeight(rank: String): Dp {
+    return when {
+        rank.startsWith("Gold", ignoreCase = true) -> 160.dp
+        rank.startsWith("Diamond", ignoreCase = true) -> 180.dp
+        rank.startsWith("Chalenger", ignoreCase = true) -> 180.dp
+        rank.startsWith("Champion", ignoreCase = true) -> 180.dp
+        rank.startsWith("Master", ignoreCase = true) -> 180.dp
+        rank.startsWith("Pro", ignoreCase = true) -> 135.dp
+        rank.startsWith("Paragon", ignoreCase = true) -> 180.dp
+        else -> 180.dp
+    }
+}
+
+fun getRankFireWidth(rank: String): Dp {
+    return when {
+        rank.startsWith("Pro", ignoreCase = true) -> 410.dp
+        else -> 300.dp
     }
 }
 

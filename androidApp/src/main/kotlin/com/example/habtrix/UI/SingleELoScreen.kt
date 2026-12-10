@@ -35,11 +35,13 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource as androidPainterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.habtrix.Data.Dataclasses.Habit
+import com.example.habtrix.R
 import com.example.habtrix.UI.viewmodels.SingleEloViewModel
 import com.example.habtrix.resources.Res
 import com.example.habtrix.resources.bell
@@ -286,7 +288,7 @@ private fun HabitCard(habit: Habit) {
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Typ: ${habit.type}",
+                        text = stringResource(R.string.single_elo_type, habit.type),
                         fontSize = 14.sp,
                         color = gray_text
                     )
@@ -303,13 +305,13 @@ private fun HabitCard(habit: Habit) {
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                     ) {
                         Text(
-                            text = "Aktuálne Elo: ${habit.elo}",
+                            text = stringResource(R.string.single_elo_current_elo, habit.elo),
                             fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
                             color = black
                         )
                         Text(
-                            text = "Rank: $currentRank",
+                            text = stringResource(R.string.single_elo_rank, currentRank),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Normal,
                             color = black

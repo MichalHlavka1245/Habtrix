@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Habtrix</string>
+
+    <!-- Side Menu -->
+    <string name="menu_notes">Notizen</string>
+    <string name="menu_medical_help">Professionelle Hilfe</string>
+    <string name="menu_backup">Sicherung</string>
+    <string name="menu_profile">Profil</string>
+    <string name="menu_friends_game">Spiel mit Freunden</string>
+    <string name="menu_settings">Einstellungen</string>
+    <string name="menu_tutorial">Anleitung</string>
+
+    <!-- Main Screen -->
+    <string name="main_current_elo">Aktuelles Elo : %1$d</string>
+    <string name="main_rank">Rang: %1$s</string>
+    <string name="main_next_rank">Nächster Rang : %1$d</string>
+    <string name="main_single_elo_button">Einzelnes Elo</string>
+    <string name="main_change_profile_dialog_title">Profilbild</string>
+    <string name="main_change_profile_dialog_msg">Möchten Sie das Profilbild ändern?</string>
+
+    <!-- General Buttons -->
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="btn_change">Ändern</string>
+    <string name="btn_delete">Löschen</string>
+    <string name="btn_save">Speichern</string>
+
+    <!-- Single Elo Screen -->
+    <string name="single_elo_add_habit">+ Gewohnheit hinzufügen</string>
+    <string name="single_elo_empty">Sie haben noch keine Gewohnheiten</string>
+    <string name="single_elo_current_elo">Aktuelles Elo: %1$d</string>
+    <string name="single_elo_rank">Rang: %1$s</string>
+    <string name="single_elo_type">Typ: %1$s</string>
+    <string name="single_elo_initial_tasks">Anfangsaufgaben:</string>
+
+    <!-- Adding Screen -->
+    <string name="adding_title">Titel eingeben</string>
+    <string name="adding_initial_tasks_label">Anfangsaufgaben hinzufügen - optional</string>
+    <string name="adding_select_type">Typ auswählen</string>
+    <string name="adding_type_addiction">Sucht</string>
+    <string name="adding_type_habit">Gewohnheit</string>
+    <string name="adding_button">Hinzufügen</string>
+
+    <!-- Notes Screen -->
+    <string name="notes_screen_title">Notizen</string>
+    <string name="notes_empty">Sie haben keine Notizen</string>
+    <string name="notes_add_button">+ Notiz hinzufügen</string>
+    <string name="notes_dialog_new_title">Neue Notiz</string>
+    <string name="notes_dialog_edit_title">Notiz bearbeiten</string>
+    <string name="notes_dialog_title_placeholder">Titel der Notiz</string>
+    <string name="notes_dialog_content_placeholder">Inhalt der Notiz...</string>
+    <string name="notes_untitled">Ohne Titel</string>
+
+    <!-- Professional Help Screen -->
+    <string name="help_title">Professionelle Hilfe</string>
+    <string name="help_phone_section">Telefon</string>
+    <string name="help_kacko_section">Káčko</string>
+    <string name="help_kacko_desc">Káčko funktioniert auf Basis einer Vereinbarung über die Krisen-Helpline (www.krizovalinkapomoci.sk), rund um die Uhr gebührenfrei unter 0800 500 333 oder per E-Mail:</string>
+    <string name="help_chat_section">Chat</string>
+    <string name="help_all_addresses">Alle Adressen: </string>
+    <string name="help_copied_toast">Nummer %1$s wurde kopiert</string>
+    <string name="help_email_copied_toast">E-Mail %1$s wurde kopiert</string>
+    <string name="help_nonstop_free">Rund um die Uhr gebührenfrei</string>
+    <string name="help_krizova_linka">Krisen-Helpline</string>
+
+    <!-- ToDo Screen -->
+    <string name="todo_title">ToDo</string>
+    <string name="todo_initial_tasks_section">Anfangsaufgaben</string>
+    <string name="todo_confirm_button">Bestätigen</string>
+    <string name="todo_tasks_completed">Alle Anfangsaufgaben sind erledigt!</string>
+    <string name="todo_habit_confirm_section">Gewohnheit / Sucht Bestätigung</string>
+    <string name="todo_no_habits">Sie haben keine Gewohnheiten hinzugefügt.</string>
+    <string name="todo_btn_confirmed">Erledigt</string>
+    <string name="todo_btn_confirm_today">Heute erledigt</string>
+    <string name="todo_toast_earned">Sie haben +%1$d Elo erhalten!</string>
+    <string name="todo_toast_select_first">Tippen Sie zum Auswählen</string>
+    <string name="todo_toast_habit_confirmed">Gewohnheit bestätigt! +%1$d Elo</string>
+
+    <!-- Stats Screen -->
+    <string name="stats_title">Statistiken</string>
+    <string name="stats_overall_section">Gesamtes Elo</string>
+    <string name="stats_total_elo">Gesamtes Elo:</string>
+    <string name="stats_week_gain">Wochengewinn:</string>
+    <string name="stats_month_gain">Monatsgewinn:</string>
+    <string name="stats_daily_streak">Täglicher Streak:</string>
+    <string name="stats_individual_section">Einzelne Gewohnheiten</string>
+    <string name="stats_no_habits">Sie haben noch keine Gewohnheiten.</string>
+    <string name="stats_days_unit">%1$d Tage 🔥</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_reminder_section">Erinnerungszeit</string>
+    <string name="settings_reminder_desc">Stellen Sie die Zeit ein, zu der Sie eine tägliche Erinnerung auf Ihrem Telefon erhalten möchten:</string>
+    <string name="settings_language_section">App-Sprache</string>
+    <string name="settings_save_btn">Einstellungen speichern</string>
+    <string name="settings_toast_saved">Erinnerung auf %1$s eingestellt</string>
+</resources>

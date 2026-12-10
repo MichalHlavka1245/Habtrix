@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Habtrix</string>
+
+    <!-- Side Menu -->
+    <string name="menu_notes">Poznámky</string>
+    <string name="menu_medical_help">Odborná pomoc</string>
+    <string name="menu_backup">Záloha</string>
+    <string name="menu_profile">Profil</string>
+    <string name="menu_friends_game">Hra s priateľmi</string>
+    <string name="menu_settings">Nastavenia</string>
+    <string name="menu_tutorial">Návod</string>
+
+    <!-- Main Screen -->
+    <string name="main_current_elo">Aktuálne Elo : %1$d</string>
+    <string name="main_rank">Rank: %1$s</string>
+    <string name="main_next_rank">Další rank : %1$d</string>
+    <string name="main_single_elo_button">Jednotlivé Elo</string>
+    <string name="main_change_profile_dialog_title">Profilová fotka</string>
+    <string name="main_change_profile_dialog_msg">Chcete zmeniť profilovú fotku?</string>
+
+    <!-- General Buttons -->
+    <string name="btn_cancel">Zrušiť</string>
+    <string name="btn_change">Zmeniť</string>
+    <string name="btn_delete">Zmazať</string>
+    <string name="btn_save">Uložiť</string>
+
+    <!-- Single Elo Screen -->
+    <string name="single_elo_add_habit">+ Pridať Habit</string>
+    <string name="single_elo_empty">Nemáte zatiaľ žiadne Habity</string>
+    <string name="single_elo_current_elo">Aktuálne Elo: %1$d</string>
+    <string name="single_elo_rank">Rank: %1$s</string>
+    <string name="single_elo_type">Typ: %1$s</string>
+    <string name="single_elo_initial_tasks">Začiatočné úlohy:</string>
+
+    <!-- Adding Screen -->
+    <string name="adding_title">Zadajte názov</string>
+    <string name="adding_initial_tasks_label">Pridajte začiatočné úlohy-volitelné</string>
+    <string name="adding_select_type">vyberte typ</string>
+    <string name="adding_type_addiction">Závislosť</string>
+    <string name="adding_type_habit">Návyk</string>
+    <string name="adding_button">Pridať</string>
+
+    <!-- Notes Screen -->
+    <string name="notes_screen_title">Poznámky</string>
+    <string name="notes_empty">Nemáte žiadne poznámky</string>
+    <string name="notes_add_button">+ Pridať poznámku</string>
+    <string name="notes_dialog_new_title">Nová poznámka</string>
+    <string name="notes_dialog_edit_title">Upraviť poznámku</string>
+    <string name="notes_dialog_title_placeholder">Názov poznámky</string>
+    <string name="notes_dialog_content_placeholder">Obsah poznámky...</string>
+    <string name="notes_untitled">Bez názvu</string>
+
+    <!-- Professional Help Screen -->
+    <string name="help_title">Odborná pomoc</string>
+    <string name="help_phone_section">Telefón</string>
+    <string name="help_kacko_section">Káčko</string>
+    <string name="help_kacko_desc">Káčko funguje na princípe dohody cez Krízovú linku pomoci (www.krizovalinkapomoci.sk), nonstop bezplatne na čísle 0800 500 333 alebo cez e-mail:</string>
+    <string name="help_chat_section">Chat</string>
+    <string name="help_all_addresses">Všetky adresy: </string>
+    <string name="help_copied_toast">Číslo %1$s bolo skopírované</string>
+    <string name="help_email_copied_toast">E-mail %1$s bol skopírovaný</string>
+    <string name="help_nonstop_free">Nonstop zadarmo</string>
+    <string name="help_krizova_linka">Krízová linka pomoci</string>
+
+    <!-- ToDo Screen -->
+    <string name="todo_title">ToDo</string>
+    <string name="todo_initial_tasks_section">Začiatočné úlohy</string>
+    <string name="todo_confirm_button">Potvrdiť</string>
+    <string name="todo_tasks_completed">Všetky začiatočné úlohy sú splnené!</string>
+    <string name="todo_habit_confirm_section">Potvrdenie návyku/závislosti</string>
+    <string name="todo_no_habits">Nemáte pridané žiadne habity.</string>
+    <string name="todo_btn_confirmed">Splnené</string>
+    <string name="todo_btn_confirm_today">Dnes splnené</string>
+    <string name="todo_toast_earned">Získali ste +%1$d Elo!</string>
+    <string name="todo_toast_select_first">Označte položku kliknutím</string>
+    <string name="todo_toast_habit_confirmed">Návyk potvrdzený! +%1$d Elo</string>
+
+    <!-- Stats Screen -->
+    <string name="stats_title">Štatistiky</string>
+    <string name="stats_overall_section">Spoločné Elo</string>
+    <string name="stats_total_elo">Celkové Elo:</string>
+    <string name="stats_week_gain">Nárast za týždeň:</string>
+    <string name="stats_month_gain">Nárast za mesiac:</string>
+    <string name="stats_daily_streak">Denný streak:</string>
+    <string name="stats_individual_section">Jednotlivé habity zvlášť</string>
+    <string name="stats_no_habits">Zatiaľ nemáte žiadne habity.</string>
+    <string name="stats_days_unit">%1$d dní 🔥</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Nastavenia</string>
+    <string name="settings_reminder_section">Čas pripomienky</string>
+    <string name="settings_reminder_desc">Nastavte si čas, kedy vám má prísť denná pripomienka do mobilu na kontrolu a splnenie návykov:</string>
+    <string name="settings_language_section">Jazyk aplikácie</string>
+    <string name="settings_save_btn">Uložiť nastavenia</string>
+    <string name="settings_toast_saved">Pripomienka bola nastavená na %1$s</string>
+</resources>

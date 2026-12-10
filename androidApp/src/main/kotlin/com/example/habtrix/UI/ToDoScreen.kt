@@ -5,6 +5,7 @@ import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,10 +37,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.habtrix.R
 import com.example.habtrix.UI.viewmodels.HabitConfirmItem
 import com.example.habtrix.UI.viewmodels.ToDoTask
 import com.example.habtrix.UI.viewmodels.ToDoViewModel
@@ -108,7 +111,7 @@ fun ToDoScreen(
                 }
 
                 Text(
-                    text = "ToDo",
+                    text = stringResource(R.string.todo_title),
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,
                     color = black
@@ -150,7 +153,7 @@ fun ToDoScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Začiatočné úlohy",
+                                text = stringResource(R.string.todo_initial_tasks_section),
                                 fontSize = 20.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = black
@@ -161,15 +164,17 @@ fun ToDoScreen(
                                 onClick = {
                                     val earnedElo = viewModel.confirmSelectedTasks()
                                     if (earnedElo > 0) {
+                                        val toastMsg = context.resources.getString(R.string.todo_toast_earned, earnedElo)
                                         Toast.makeText(
                                             context,
-                                            "Získali ste +$earnedElo Elo!",
+                                            toastMsg,
                                             Toast.LENGTH_SHORT
                                         ).show()
                                     } else {
+                                        val toastMsg = context.resources.getString(R.string.todo_toast_select_first)
                                         Toast.makeText(
                                             context,
-                                            "Označte položku kliknutím",
+                                            toastMsg,
                                             Toast.LENGTH_SHORT
                                         ).show()
                                     }
@@ -192,7 +197,7 @@ fun ToDoScreen(
                                         modifier = Modifier.size(18.dp)
                                     )
                                     Text(
-                                        text = "Potvrdiť",
+                                        text = stringResource(R.string.todo_confirm_button),
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = black
@@ -205,7 +210,7 @@ fun ToDoScreen(
 
                         if (tasks.isEmpty()) {
                             Text(
-                                text = "Všetky začiatočné úlohy sú splnené!",
+                                text = stringResource(R.string.todo_tasks_completed),
                                 fontSize = 15.sp,
                                 color = gray_text,
                                 modifier = Modifier.padding(vertical = 8.dp)
@@ -239,7 +244,7 @@ fun ToDoScreen(
                             .padding(16.dp)
                     ) {
                         Text(
-                            text = "Potvrdenie návyku/závislosti",
+                            text = stringResource(R.string.todo_habit_confirm_section),
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
                             color = black
@@ -249,7 +254,7 @@ fun ToDoScreen(
 
                         if (habitConfirms.isEmpty()) {
                             Text(
-                                text = "Nemáte pridané žiadne habity.",
+                                text = stringResource(R.string.todo_no_habits),
                                 fontSize = 15.sp,
                                 color = gray_text,
                                 modifier = Modifier.padding(vertical = 8.dp)
@@ -265,9 +270,10 @@ fun ToDoScreen(
                                         onConfirm = {
                                             val earnedElo = viewModel.confirmHabitDaily(item.id)
                                             if (earnedElo > 0) {
+                                                val toastMsg = context.getString(R.string.todo_toast_habit_confirmed, earnedElo)
                                                 Toast.makeText(
                                                     context,
-                                                    "Návyk potvrdzený! +$earnedElo Elo",
+                                                    toastMsg,
                                                     Toast.LENGTH_SHORT
                                                 ).show()
                                             }
@@ -438,7 +444,7 @@ private fun HabitConfirmCard(
                         modifier = Modifier.size(16.dp)
                     )
                     Text(
-                        text = if (item.isConfirmedToday) "Splnené" else "potvrdiť",
+                        text = if (item.isConfirmedToday) stringResource(R.string.todo_btn_confirmed) else stringResource(R.string.todo_btn_confirm_today),
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold
                     )

@@ -36,13 +36,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.habtrix.R
 import com.example.habtrix.resources.Res
-import com.example.habtrix.resources.chevron_down
 import com.example.habtrix.resources.back
+import com.example.habtrix.resources.chevron_down
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
@@ -55,7 +57,10 @@ fun AddingScreen(
     val tasks = remember { mutableStateListOf("", "", "", "", "") }
     var selectedType by remember { mutableStateOf<String?>(null) }
     var typeMenuExpanded by remember { mutableStateOf(false) }
-    val types = listOf("Závislosť", "Návyk")
+
+    val typeAddiction = stringResource(R.string.adding_type_addiction)
+    val typeHabit = stringResource(R.string.adding_type_habit)
+    val types = listOf(typeAddiction, typeHabit)
 
     Box(
         modifier = Modifier
@@ -132,7 +137,7 @@ fun AddingScreen(
                         ) {
                             if (name.isEmpty()) {
                                 Text(
-                                    text = "Zadajte názov",
+                                    text = stringResource(R.string.adding_title),
                                     fontSize = 28.sp,
                                     color = gray_text
                                 )
@@ -154,7 +159,7 @@ fun AddingScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Pridajte začiatočné úlohy-volitelné",
+                    text = stringResource(R.string.adding_initial_tasks_label),
                     fontSize = 16.sp,
                     color = gray_text
                 )
@@ -182,7 +187,7 @@ fun AddingScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = selectedType ?: "vyberte typ",
+                            text = selectedType ?: stringResource(R.string.adding_select_type),
                             fontSize = 18.sp,
                             color = if (selectedType == null) gray_text else black
                         )
@@ -230,7 +235,7 @@ fun AddingScreen(
                         .height(64.dp)
                 ) {
                     Text(
-                        text = "Pridať",
+                        text = stringResource(R.string.adding_button),
                         fontSize = 28.sp,
                         color = black
                     )
@@ -273,4 +278,3 @@ private fun AddingTextField(
 fun AddingScreenPreview() {
     AddingScreen()
 }
-

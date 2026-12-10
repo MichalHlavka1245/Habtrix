@@ -1,5 +1,6 @@
 package com.example.habtrix.UI
 
+import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,15 +36,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
-import android.content.Context
-import androidx.compose.ui.platform.LocalContext
 import com.example.habtrix.Data.Dataclasses.Note
+import com.example.habtrix.R
 import com.example.habtrix.UI.viewmodels.NotesViewModel
 import com.example.habtrix.resources.Res
 import com.example.habtrix.resources.back
@@ -101,7 +103,7 @@ fun NotesScreen(
                 }
 
                 Text(
-                    text = "Poznámky",
+                    text = stringResource(R.string.notes_screen_title),
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,
                     color = black
@@ -126,7 +128,7 @@ fun NotesScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "Nemáte žiadne poznámky",
+                        text = stringResource(R.string.notes_empty),
                         fontSize = 20.sp,
                         color = gray_text
                     )
@@ -164,7 +166,7 @@ fun NotesScreen(
                     .height(60.dp)
             ) {
                 Text(
-                    text = "+ Pridať poznámku",
+                    text = stringResource(R.string.notes_add_button),
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     color = black
@@ -176,7 +178,7 @@ fun NotesScreen(
     // Add Note Dialog
     if (isAddingNote) {
         NoteDialog(
-            dialogTitle = "Nová poznámka",
+            dialogTitle = stringResource(R.string.notes_dialog_new_title),
             initialTitle = "",
             initialContent = "",
             onDismiss = { isAddingNote = false },
@@ -190,7 +192,7 @@ fun NotesScreen(
     // Edit Note Dialog
     editingNote?.let { note ->
         NoteDialog(
-            dialogTitle = "Upraviť poznámku",
+            dialogTitle = stringResource(R.string.notes_dialog_edit_title),
             initialTitle = note.title,
             initialContent = note.content,
             onDismiss = { editingNote = null },
@@ -229,7 +231,7 @@ private fun NoteCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = note.title.ifBlank { "Bez názvu" },
+                    text = note.title.ifBlank { stringResource(R.string.notes_untitled) },
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = black,
@@ -310,7 +312,11 @@ private fun NoteDialog(
                                 .padding(horizontal = 12.dp)
                         ) {
                             if (title.isEmpty()) {
-                                Text(text = "Názov poznámky", fontSize = 18.sp, color = gray_text)
+                                Text(
+                                    text = stringResource(R.string.notes_dialog_title_placeholder),
+                                    fontSize = 18.sp,
+                                    color = gray_text
+                                )
                             }
                             innerTextField()
                         }
@@ -336,7 +342,11 @@ private fun NoteDialog(
                                 .padding(12.dp)
                         ) {
                             if (content.isEmpty()) {
-                                Text(text = "Obsah poznámky...", fontSize = 16.sp, color = gray_text)
+                                Text(
+                                    text = stringResource(R.string.notes_dialog_content_placeholder),
+                                    fontSize = 16.sp,
+                                    color = gray_text
+                                )
                             }
                             innerTextField()
                         }
@@ -353,7 +363,12 @@ private fun NoteDialog(
                 ) {
                     if (onDelete != null) {
                         TextButton(onClick = onDelete) {
-                            Text(text = "Zmazať", color = red, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text(
+                                text = stringResource(R.string.btn_delete),
+                                color = red,
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     } else {
                         Spacer(modifier = Modifier.width(1.dp))
@@ -361,7 +376,11 @@ private fun NoteDialog(
 
                     Row {
                         TextButton(onClick = onDismiss) {
-                            Text(text = "Zrušiť", color = gray_text, fontSize = 16.sp)
+                            Text(
+                                text = stringResource(R.string.btn_cancel),
+                                color = gray_text,
+                                fontSize = 16.sp
+                            )
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Button(
@@ -377,7 +396,12 @@ private fun NoteDialog(
                             shape = RoundedCornerShape(12.dp),
                             border = BorderStroke(1.dp, black)
                         ) {
-                            Text(text = "Uložiť", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = black)
+                            Text(
+                                text = stringResource(R.string.btn_save),
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = black
+                            )
                         }
                     }
                 }

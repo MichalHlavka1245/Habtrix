@@ -22,10 +22,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.habtrix.R
 import com.example.habtrix.resources.Res
 import com.example.habtrix.resources.circle_user_round
 import com.example.habtrix.resources.cross
@@ -95,37 +97,37 @@ fun SideMenuScreen(
             ) {
                 SideMenuItem(
                     icon = Res.drawable.pencil,
-                    title = "Poznámky",
+                    title = stringResource(R.string.menu_notes),
                     onClick = onNotesClick
                 )
                 SideMenuItem(
                     icon = Res.drawable.cross,
-                    title = "Odborná pomoc",
+                    title = stringResource(R.string.menu_medical_help),
                     onClick = onMedicalHelpClick
                 )
                 SideMenuItem(
                     icon = Res.drawable.folder_sync,
-                    title = "Záloha",
+                    title = stringResource(R.string.menu_backup),
                     onClick = onBackupClick
                 )
                 SideMenuItem(
                     icon = Res.drawable.circle_user_round,
-                    title = "Profil",
+                    title = stringResource(R.string.menu_profile),
                     onClick = onProfileClick
                 )
                 SideMenuItem(
                     icon = Res.drawable.user_group,
-                    title = "Hra s priateľmi",
+                    title = stringResource(R.string.menu_friends_game),
                     onClick = onFriendsGameClick
                 )
                 SideMenuItem(
                     icon = Res.drawable.settings,
-                    title = "Nastavenia",
+                    title = stringResource(R.string.menu_settings),
                     onClick = onSettingsClick
                 )
                 SideMenuItem(
                     icon = Res.drawable.otaznik,
-                    title = "Návod",
+                    title = stringResource(R.string.menu_tutorial),
                     onClick = onTutorialClick
                 )
             }
