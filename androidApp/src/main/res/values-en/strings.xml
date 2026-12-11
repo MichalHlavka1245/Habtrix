@@ -18,6 +18,7 @@
     <string name="main_single_elo_button">Individual Elo</string>
     <string name="main_change_profile_dialog_title">Profile Picture</string>
     <string name="main_change_profile_dialog_msg">Do you want to change your profile picture?</string>
+    <string name="crop_dialog_title">Edit Photo</string>
 
     <!-- General Buttons -->
     <string name="btn_cancel">Cancel</string>

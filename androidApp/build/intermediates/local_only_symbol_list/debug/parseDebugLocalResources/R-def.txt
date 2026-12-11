@@ -25,6 +25,7 @@ drawable pro
 drawable pro_fire
 drawable silver
 mipmap ic_launcher
+mipmap ic_launcher_foreground
 mipmap ic_launcher_round
 string adding_button
 string adding_initial_tasks_label
@@ -37,6 +38,7 @@ string btn_cancel
 string btn_change
 string btn_delete
 string btn_save
+string crop_dialog_title
 string help_all_addresses
 string help_chat_section
 string help_copied_toast

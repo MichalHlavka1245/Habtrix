@@ -15,3 +15,7 @@ val main_screen_bg = Color(0xFFCCCCCC)
 val profile_card_bg = Color(0xFF757575)
 val bottom_nav_bg = Color(0xFFE0E0E0)
 val bottom_nav_border = Color(0xFFB0B0B0)
+
+val main_screen_bg_dark = Color(0xFF1C1C1C)
+val bottom_nav_bg_dark = Color(0xFF333333)
+val bottom_nav_border_dark = Color(0xFF555555)

@@ -11,6 +11,7 @@
     <string name="btn_change">Zmeniť</string>
     <string name="btn_delete">Zmazať</string>
     <string name="btn_save">Uložiť</string>
+    <string name="crop_dialog_title">Upraviť fotku</string>
     <string name="help_all_addresses">Všetky adresy: </string>
     <string name="help_chat_section">Chat</string>
     <string name="help_copied_toast">Číslo %1$s bolo skopírované</string>

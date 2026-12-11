@@ -18,6 +18,7 @@
     <string name="main_single_elo_button">Jednotlivé Elo</string>
     <string name="main_change_profile_dialog_title">Profilová fotka</string>
     <string name="main_change_profile_dialog_msg">Chcete změnit profilovou fotku?</string>
+    <string name="crop_dialog_title">Upravit fotku</string>
 
     <!-- General Buttons -->
     <string name="btn_cancel">Zrušit</string>

@@ -73,7 +73,7 @@ fun ToDoScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(main_screen_bg)
+            .background(ThemeManager.screenBgColor)
     ) {
         Column(
             modifier = Modifier
@@ -93,8 +93,8 @@ fun ToDoScreen(
                 Surface(
                     onClick = onMenuClick,
                     shape = RectangleShape,
-                    color = white,
-                    border = BorderStroke(1.dp, black),
+                    color = if (ThemeManager.isDarkMode) androidx.compose.ui.graphics.Color(0xFF2C2C2C) else white,
+                    border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
                     modifier = Modifier.size(44.dp)
                 ) {
                     Box(
@@ -105,7 +105,7 @@ fun ToDoScreen(
                     ) {
                         HamburgerIcon(
                             modifier = Modifier.size(24.dp, 18.dp),
-                            color = black
+                            color = ThemeManager.textColor
                         )
                     }
                 }
@@ -114,15 +114,19 @@ fun ToDoScreen(
                     text = stringResource(R.string.todo_title),
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,
-                    color = black
+                    color = ThemeManager.textColor
                 )
 
-                IconButton(onClick = onNotificationClick) {
-                    Icon(
-                        painter = painterResource(Res.drawable.bell),
-                        contentDescription = "Notifications",
-                        modifier = Modifier.size(36.dp)
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    ThemeToggleButton()
+                    IconButton(onClick = onNotificationClick) {
+                        Icon(
+                            painter = painterResource(Res.drawable.bell),
+                            contentDescription = "Notifications",
+                            tint = ThemeManager.iconColor,
+                            modifier = Modifier.size(36.dp)
+                        )
+                    }
                 }
             }
 
@@ -293,8 +297,8 @@ fun ToDoScreen(
                     .padding(4.dp)
                     .height(68.dp),
                 shape = RoundedCornerShape(24.dp),
-                color = bottom_nav_bg,
-                border = BorderStroke(1.dp, bottom_nav_border)
+                color = ThemeManager.bottomNavBgColor,
+                border = BorderStroke(ThemeManager.bottomNavBorderWidth, ThemeManager.bottomNavBorderColor)
             ) {
                 Row(
                     modifier = Modifier.fillMaxSize(),
@@ -304,14 +308,14 @@ fun ToDoScreen(
                     Box(
                         modifier = Modifier
                             .size(40.dp)
-                            .border(3.dp, black, RectangleShape)
+                            .border(3.dp, ThemeManager.iconColor, RectangleShape)
                             .padding(4.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.circle_check),
                             contentDescription = "ToDo",
-                            tint = black,
+                            tint = ThemeManager.iconColor,
                             modifier = Modifier.size(30.dp)
                         )
                     }
@@ -320,7 +324,7 @@ fun ToDoScreen(
                         Icon(
                             painter = painterResource(Res.drawable.chart_no_axes_combined),
                             contentDescription = "Stats",
-                            tint = black,
+                            tint = ThemeManager.iconColor,
                             modifier = Modifier.size(34.dp)
                         )
                     }
@@ -329,7 +333,7 @@ fun ToDoScreen(
                         Icon(
                             painter = painterResource(Res.drawable.circle_user_round),
                             contentDescription = "Main",
-                            tint = black,
+                            tint = ThemeManager.iconColor,
                             modifier = Modifier.size(34.dp)
                         )
                     }

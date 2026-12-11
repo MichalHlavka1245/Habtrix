@@ -82,6 +82,13 @@ public val Res.drawable.folder_sync: DrawableResource by lazy {
       ))
     }
 
+@delegate:ResourceContentHash(614_811_181)
+public val Res.drawable.moon_icon: DrawableResource by lazy {
+      DrawableResource("drawable:moon_icon", setOf(
+        ResourceItem(setOf(), "${MD}drawable/moon_icon.xml", -1, -1),
+      ))
+    }
+
 @delegate:ResourceContentHash(250_318_945)
 public val Res.drawable.otaznik: DrawableResource by lazy {
       DrawableResource("drawable:otaznik", setOf(
@@ -100,6 +107,13 @@ public val Res.drawable.pencil: DrawableResource by lazy {
 public val Res.drawable.settings: DrawableResource by lazy {
       DrawableResource("drawable:settings", setOf(
         ResourceItem(setOf(), "${MD}drawable/settings.xml", -1, -1),
+      ))
+    }
+
+@delegate:ResourceContentHash(-102_204_414)
+public val Res.drawable.sun_color_icon: DrawableResource by lazy {
+      DrawableResource("drawable:sun_color_icon", setOf(
+        ResourceItem(setOf(), "${MD}drawable/sun_color_icon.xml", -1, -1),
       ))
     }
 
@@ -122,8 +136,10 @@ internal fun _collectCommonMainDrawable0Resources(map: MutableMap<String, Drawab
   map.put("compose_multiplatform", Res.drawable.compose_multiplatform)
   map.put("cross", Res.drawable.cross)
   map.put("folder_sync", Res.drawable.folder_sync)
+  map.put("moon_icon", Res.drawable.moon_icon)
   map.put("otaznik", Res.drawable.otaznik)
   map.put("pencil", Res.drawable.pencil)
   map.put("settings", Res.drawable.settings)
+  map.put("sun_color_icon", Res.drawable.sun_color_icon)
   map.put("user_group", Res.drawable.user_group)
 }

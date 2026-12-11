@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -104,7 +105,7 @@ private fun SingleEloContent(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(main_screen_bg)
+            .background(ThemeManager.screenBgColor)
     ) {
         Column(
             modifier = Modifier
@@ -124,8 +125,8 @@ private fun SingleEloContent(
                 Surface(
                     onClick = onMenuClick,
                     shape = RectangleShape,
-                    color = white,
-                    border = BorderStroke(1.dp, black),
+                    color = if (ThemeManager.isDarkMode) Color(0xFF2C2C2C) else white,
+                    border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
                     modifier = Modifier.size(44.dp)
                 ) {
                     Box(
@@ -136,17 +137,21 @@ private fun SingleEloContent(
                     ) {
                         HamburgerIcon(
                             modifier = Modifier.size(24.dp, 18.dp),
-                            color = black
+                            color = ThemeManager.textColor
                         )
                     }
                 }
 
-                IconButton(onClick = onNotificationClick) {
-                    Icon(
-                        painter = painterResource(Res.drawable.bell),
-                        contentDescription = "Notifications",
-                        modifier = Modifier.size(36.dp)
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    ThemeToggleButton()
+                    IconButton(onClick = onNotificationClick) {
+                        Icon(
+                            painter = painterResource(Res.drawable.bell),
+                            contentDescription = "Notifications",
+                            tint = ThemeManager.iconColor,
+                            modifier = Modifier.size(36.dp)
+                        )
+                    }
                 }
             }
 
@@ -217,8 +222,8 @@ private fun SingleEloContent(
                     .padding(4.dp)
                     .height(68.dp),
                 shape = RoundedCornerShape(24.dp),
-                color = bottom_nav_bg,
-                border = BorderStroke(1.dp, bottom_nav_border)
+                color = ThemeManager.bottomNavBgColor,
+                border = BorderStroke(ThemeManager.bottomNavBorderWidth, ThemeManager.bottomNavBorderColor)
             ) {
                 Row(
                     modifier = Modifier.fillMaxSize(),
@@ -230,7 +235,7 @@ private fun SingleEloContent(
                             Icon(
                                 painter = painterResource(Res.drawable.circle_check),
                                 contentDescription = "ToDo",
-                                tint = black,
+                                tint = ThemeManager.iconColor,
                                 modifier = Modifier.size(30.dp)
                             )
                         }
@@ -240,7 +245,7 @@ private fun SingleEloContent(
                         Icon(
                             painter = painterResource(Res.drawable.chart_no_axes_combined),
                             contentDescription = "Stats",
-                            tint = black,
+                            tint = ThemeManager.iconColor,
                             modifier = Modifier.size(34.dp)
                         )
                     }
@@ -249,7 +254,7 @@ private fun SingleEloContent(
                         Icon(
                             painter = painterResource(Res.drawable.circle_user_round),
                             contentDescription = "Main",
-                            tint = black,
+                            tint = ThemeManager.iconColor,
                             modifier = Modifier.size(34.dp)
                         )
                     }

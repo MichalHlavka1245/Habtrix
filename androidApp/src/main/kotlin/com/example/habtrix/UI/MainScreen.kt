@@ -1,15 +1,18 @@
 package com.example.habtrix.UI
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,6 +31,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -40,21 +45,30 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource as androidPainterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.example.habtrix.Data.Models.HabitModel
 import com.example.habtrix.R
 import com.example.habtrix.resources.Res
@@ -62,6 +76,8 @@ import com.example.habtrix.resources.bell
 import com.example.habtrix.resources.chart_no_axes_combined
 import com.example.habtrix.resources.circle_check
 import com.example.habtrix.resources.circle_user_round
+import com.example.habtrix.resources.moon_icon
+import com.example.habtrix.resources.sun_color_icon
 import org.jetbrains.compose.resources.painterResource
 import java.io.File
 
@@ -76,6 +92,7 @@ fun MainScreen(
     val context = LocalContext.current
     var profileBitmap by remember { mutableStateOf<ImageBitmap?>(loadSavedProfileBitmap(context)) }
     var showChangeProfileDialog by remember { mutableStateOf(false) }
+    var rawSelectedBitmap by remember { mutableStateOf<Bitmap?>(null) }
 
     val habitModel = remember(context) { HabitModel(context) }
     val habits by habitModel.habits.collectAsState()
@@ -94,7 +111,7 @@ fun MainScreen(
     //  95000  -> Pro
     //  100000 -> Paragon
     // =========================================================================
-    var testOverrideElo by remember { mutableStateOf<Int?>(9000) }
+    var testOverrideElo by remember { mutableStateOf<Int?>(null) }
     val activeProfileElo = testOverrideElo ?: totalProfileElo
 
     val currentRank = getRankFromElo(activeProfileElo)
@@ -104,9 +121,14 @@ fun MainScreen(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
         uri?.let {
-            val savedImage = saveProfileImage(context, it)
-            if (savedImage != null) {
-                profileBitmap = savedImage
+            try {
+                val inputStream = context.contentResolver.openInputStream(it)
+                val bitmap = BitmapFactory.decodeStream(inputStream)
+                if (bitmap != null) {
+                    rawSelectedBitmap = bitmap
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
     }
@@ -215,7 +237,7 @@ fun MainScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(main_screen_bg)
+            .background(ThemeManager.screenBgColor)
     ) {
         Column(
             modifier = Modifier
@@ -238,8 +260,8 @@ fun MainScreen(
                         onMenuClick()
                     },
                     shape = RectangleShape,
-                    color = white,
-                    border = BorderStroke(1.dp, black),
+                    color = if (ThemeManager.isDarkMode) Color(0xFF2C2C2C) else white,
+                    border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
                     modifier = Modifier.size(44.dp)
                 ) {
                     Box(
@@ -250,17 +272,21 @@ fun MainScreen(
                     ) {
                         HamburgerIcon(
                             modifier = Modifier.size(24.dp, 18.dp),
-                            color = black
+                            color = ThemeManager.textColor
                         )
                     }
                 }
 
-                IconButton(onClick = onNotificationClick) {
-                    Icon(
-                        painter = painterResource(Res.drawable.bell),
-                        contentDescription = "Notifications",
-                        modifier = Modifier.size(36.dp)
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    ThemeToggleButton()
+                    IconButton(onClick = onNotificationClick) {
+                        Icon(
+                            painter = painterResource(Res.drawable.bell),
+                            contentDescription = "Notifications",
+                            tint = ThemeManager.iconColor,
+                            modifier = Modifier.size(36.dp)
+                        )
+                    }
                 }
             }
 
@@ -286,7 +312,7 @@ fun MainScreen(
                                 brush = getRankBackgroundBrush(currentRank),
                                 shape = RoundedCornerShape(20.dp)
                             )
-                            .border(1.5.dp, black, RoundedCornerShape(20.dp)),
+                            .border(1.5.dp, ThemeManager.playerCardBorderColor, RoundedCornerShape(20.dp)),
                         contentAlignment = Alignment.TopCenter
                     ) {
                         Box(
@@ -390,14 +416,14 @@ fun MainScreen(
                     text = stringResource(R.string.main_current_elo, activeProfileElo),
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Normal,
-                    color = black
+                    color = ThemeManager.textColor
                 )
 
                 Text(
                     text = stringResource(R.string.main_rank, currentRank),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = black
+                    color = ThemeManager.textColor
                 )
 
                 Spacer(modifier = Modifier.height(4.dp))
@@ -406,7 +432,7 @@ fun MainScreen(
                     text = stringResource(R.string.main_next_rank, nextRankElo),
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Normal,
-                    color = black
+                    color = ThemeManager.textColor
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -441,8 +467,8 @@ fun MainScreen(
                     .padding(4.dp)
                     .height(68.dp),
                 shape = RoundedCornerShape(24.dp),
-                color = bottom_nav_bg,
-                border = BorderStroke(1.dp, bottom_nav_border)
+                color = ThemeManager.bottomNavBgColor,
+                border = BorderStroke(ThemeManager.bottomNavBorderWidth, ThemeManager.bottomNavBorderColor)
             ) {
                 Row(
                     modifier = Modifier.fillMaxSize(),
@@ -456,7 +482,7 @@ fun MainScreen(
                         Icon(
                             painter = painterResource(Res.drawable.circle_check),
                             contentDescription = "ToDo",
-                            tint = black,
+                            tint = ThemeManager.iconColor,
                             modifier = Modifier.size(34.dp)
                         )
                     }
@@ -468,7 +494,7 @@ fun MainScreen(
                         Icon(
                             painter = painterResource(Res.drawable.chart_no_axes_combined),
                             contentDescription = "Stats",
-                            tint = black,
+                            tint = ThemeManager.iconColor,
                             modifier = Modifier.size(34.dp)
                         )
                     }
@@ -476,14 +502,14 @@ fun MainScreen(
                     Box(
                         modifier = Modifier
                             .size(40.dp)
-                            .border(3.dp, black, RectangleShape)
+                            .border(3.dp, ThemeManager.iconColor, RectangleShape)
                             .padding(4.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.circle_user_round),
                             contentDescription = "Main",
-                            tint = black,
+                            tint = ThemeManager.iconColor,
                             modifier = Modifier.size(30.dp)
                         )
                     }
@@ -563,6 +589,262 @@ fun MainScreen(
             }
         }
     }
+
+    // Interactive Circular Image Crop Dialog
+    rawSelectedBitmap?.let { bitmap ->
+        ImageCropDialog(
+            sourceBitmap = bitmap,
+            onDismiss = { rawSelectedBitmap = null },
+            onCropped = { croppedBitmap ->
+                profileBitmap = croppedBitmap
+                rawSelectedBitmap = null
+            },
+            context = context
+        )
+    }
+}
+
+@Composable
+fun ImageCropDialog(
+    sourceBitmap: Bitmap,
+    onDismiss: () -> Unit,
+    onCropped: (ImageBitmap) -> Unit,
+    context: Context
+) {
+    var scale by remember { mutableStateOf(1f) }
+    var offsetX by remember { mutableStateOf(0f) }
+    var offsetY by remember { mutableStateOf(0f) }
+    val density = LocalDensity.current
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color(0xFF1E1E1E)),
+            color = Color(0xFF1E1E1E)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
+                // Header Title
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 16.dp),
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = stringResource(R.string.crop_dialog_title),
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+
+                // Interactive Crop View Area
+                val containerSizeDp = 300.dp
+                val containerSizePx = with(density) { containerSizeDp.toPx() }
+
+                Box(
+                    modifier = Modifier
+                        .size(containerSizeDp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Color.Black)
+                        .pointerInput(Unit) {
+                            detectTransformGestures { _, pan, zoom, _ ->
+                                scale = (scale * zoom).coerceIn(1f, 4f)
+                                offsetX += pan.x
+                                offsetY += pan.y
+                            }
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    // Render image inside box
+                    Image(
+                        bitmap = sourceBitmap.asImageBitmap(),
+                        contentDescription = "Photo to crop",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .graphicsLayer(
+                                scaleX = scale,
+                                scaleY = scale,
+                                translationX = offsetX,
+                                translationY = offsetY
+                            )
+                    )
+
+                    // Circular Crop Mask Overlay (semi-transparent black outside circle)
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        val circleRadius = size.minDimension / 2f
+                        val center = Offset(size.width / 2f, size.height / 2f)
+
+                        val circlePath = Path().apply {
+                            addOval(Rect(center, circleRadius))
+                        }
+
+                        clipPath(circlePath, clipOp = ClipOp.Difference) {
+                            drawRect(Color.Black.copy(alpha = 0.65f))
+                        }
+
+                        drawCircle(
+                            color = Color.White.copy(alpha = 0.8f),
+                            radius = circleRadius,
+                            center = center,
+                            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.dp.toPx())
+                        )
+                    }
+                }
+
+                // Bottom Zoom Slider with - and +
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "—",
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                            modifier = Modifier
+                                .clickable { scale = (scale - 0.2f).coerceIn(1f, 4f) }
+                                .padding(8.dp)
+                        )
+
+                        Slider(
+                            value = scale,
+                            onValueChange = { scale = it },
+                            valueRange = 1f..4f,
+                            colors = SliderDefaults.colors(
+                                thumbColor = Color(0xFF007AFF),
+                                activeTrackColor = Color.White.copy(alpha = 0.8f),
+                                inactiveTrackColor = Color.Gray
+                            ),
+                            modifier = Modifier.weight(1f)
+                        )
+
+                        Text(
+                            text = "+",
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                            modifier = Modifier
+                                .clickable { scale = (scale + 0.2f).coerceIn(1f, 4f) }
+                                .padding(8.dp)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    // Buttons: Cancel & Save
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 16.dp),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        TextButton(onClick = onDismiss) {
+                            Text(
+                                text = stringResource(R.string.btn_cancel),
+                                fontSize = 18.sp,
+                                color = Color.LightGray
+                            )
+                        }
+
+                        Button(
+                            onClick = {
+                                val croppedBitmap = cropBitmapToCircle(
+                                    sourceBitmap = sourceBitmap,
+                                    scale = scale,
+                                    offsetX = offsetX,
+                                    offsetY = offsetY,
+                                    containerSizePx = containerSizePx
+                                )
+                                val savedImage = saveCroppedBitmap(context, croppedBitmap)
+                                if (savedImage != null) {
+                                    onCropped(savedImage)
+                                }
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color.White,
+                                contentColor = Color.Black
+                            ),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.btn_save),
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.Black
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun cropBitmapToCircle(
+    sourceBitmap: Bitmap,
+    scale: Float,
+    offsetX: Float,
+    offsetY: Float,
+    containerSizePx: Float,
+    outputSizePx: Int = 512
+): Bitmap {
+    val output = Bitmap.createBitmap(outputSizePx, outputSizePx, Bitmap.Config.ARGB_8888)
+    val canvas = android.graphics.Canvas(output)
+
+    val path = android.graphics.Path().apply {
+        addCircle(outputSizePx / 2f, outputSizePx / 2f, outputSizePx / 2f, android.graphics.Path.Direction.CW)
+    }
+    canvas.clipPath(path)
+
+    val factor = outputSizePx.toFloat() / containerSizePx
+    val fitScale = Math.max(containerSizePx / sourceBitmap.width, containerSizePx / sourceBitmap.height)
+    val totalScale = fitScale * scale * factor
+
+    val scaledW = sourceBitmap.width * totalScale
+    val scaledH = sourceBitmap.height * totalScale
+
+    val left = (outputSizePx - scaledW) / 2f + offsetX * factor
+    val top = (outputSizePx - scaledH) / 2f + offsetY * factor
+
+    val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG or android.graphics.Paint.FILTER_BITMAP_FLAG)
+    val rect = android.graphics.RectF(left, top, left + scaledW, top + scaledH)
+    canvas.drawBitmap(sourceBitmap, null, rect, paint)
+
+    return output
+}
+
+private fun saveCroppedBitmap(context: Context, bitmap: Bitmap): ImageBitmap? {
+    return try {
+        val file = File(context.filesDir, "profile_picture.jpg")
+        file.outputStream().use { outputStream ->
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 90, outputStream)
+        }
+        bitmap.asImageBitmap()
+    } catch (e: Exception) {
+        e.printStackTrace()
+        null
+    }
 }
 
 fun getRankWingsDrawable(rank: String): Int? {
@@ -595,12 +877,12 @@ fun getRankFireDrawable(rank: String): Int? {
 
 fun getRankFireOffsetY(rank: String): Dp {
     return when {
-        rank.startsWith("Gold", ignoreCase = true) -> (-145).dp
+        rank.startsWith("Gold", ignoreCase = true) -> (-150).dp
         rank.startsWith("Diamond", ignoreCase = true) -> (-175).dp
         rank.startsWith("Chalenger", ignoreCase = true) -> (-115).dp
         rank.startsWith("Champion", ignoreCase = true) -> (-175).dp
         rank.startsWith("Master", ignoreCase = true) -> (-115).dp
-        rank.startsWith("Pro", ignoreCase = true) -> (-115).dp
+        rank.startsWith("Pro", ignoreCase = true) -> (-90).dp
         rank.startsWith("Paragon", ignoreCase = true) -> (-115).dp
         else -> (-115).dp
     }
@@ -608,21 +890,20 @@ fun getRankFireOffsetY(rank: String): Dp {
 
 fun getRankFireHeight(rank: String): Dp {
     return when {
-        rank.startsWith("Gold", ignoreCase = true) -> 180.dp
+        rank.startsWith("Gold", ignoreCase = true) -> 160.dp
         rank.startsWith("Diamond", ignoreCase = true) -> 180.dp
         rank.startsWith("Chalenger", ignoreCase = true) -> 180.dp
         rank.startsWith("Champion", ignoreCase = true) -> 180.dp
         rank.startsWith("Master", ignoreCase = true) -> 180.dp
-        rank.startsWith("Pro", ignoreCase = true) -> 135.dp
+        rank.startsWith("Pro", ignoreCase = true) -> 90.dp
         rank.startsWith("Paragon", ignoreCase = true) -> 180.dp
         else -> 180.dp
     }
 }
 
 fun getRankFireWidth(rank: String): Dp {
-    return when{
-        rank.startsWith("Gold", ignoreCase = true) -> 200.dp
-        rank.startsWith("Pro", ignoreCase = true) -> 410.dp
+    return when {
+        rank.startsWith("Pro", ignoreCase = true) -> 220.dp
         else -> 300.dp
     }
 }

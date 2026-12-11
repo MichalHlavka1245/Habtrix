@@ -66,7 +66,7 @@ fun NotesScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(main_screen_bg)
+            .background(ThemeManager.screenBgColor)
     ) {
         Column(
             modifier = Modifier
@@ -85,8 +85,8 @@ fun NotesScreen(
                 Surface(
                     onClick = onMenuClick,
                     shape = RectangleShape,
-                    color = white,
-                    border = BorderStroke(1.dp, black),
+                    color = if (ThemeManager.isDarkMode) androidx.compose.ui.graphics.Color(0xFF2C2C2C) else white,
+                    border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
                     modifier = Modifier.size(44.dp)
                 ) {
                     Box(
@@ -97,7 +97,7 @@ fun NotesScreen(
                     ) {
                         HamburgerIcon(
                             modifier = Modifier.size(24.dp, 18.dp),
-                            color = black
+                            color = ThemeManager.textColor
                         )
                     }
                 }
@@ -106,16 +106,19 @@ fun NotesScreen(
                     text = stringResource(R.string.notes_screen_title),
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,
-                    color = black
+                    color = ThemeManager.textColor
                 )
 
-                IconButton(onClick = onBackClick) {
-                    Icon(
-                        painter = painterResource(Res.drawable.back),
-                        contentDescription = "Späť",
-                        tint = black,
-                        modifier = Modifier.size(36.dp)
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    ThemeToggleButton()
+                    IconButton(onClick = onBackClick) {
+                        Icon(
+                            painter = painterResource(Res.drawable.back),
+                            contentDescription = "Späť",
+                            tint = ThemeManager.iconColor,
+                            modifier = Modifier.size(36.dp)
+                        )
+                    }
                 }
             }
 

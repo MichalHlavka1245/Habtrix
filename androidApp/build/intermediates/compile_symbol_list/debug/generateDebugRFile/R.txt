@@ -23,6 +23,7 @@ int drawable pro 0x0
 int drawable pro_fire 0x0
 int drawable silver 0x0
 int mipmap ic_launcher 0x0
+int mipmap ic_launcher_foreground 0x0
 int mipmap ic_launcher_round 0x0
 int string adding_button 0x0
 int string adding_initial_tasks_label 0x0
@@ -35,6 +36,7 @@ int string btn_cancel 0x0
 int string btn_change 0x0
 int string btn_delete 0x0
 int string btn_save 0x0
+int string crop_dialog_title 0x0
 int string help_all_addresses 0x0
 int string help_chat_section 0x0
 int string help_copied_toast 0x0

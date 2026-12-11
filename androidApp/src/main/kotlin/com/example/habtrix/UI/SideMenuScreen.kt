@@ -53,7 +53,7 @@ fun SideMenuScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(gray_bg)
+            .background(ThemeManager.screenBgColor)
     ) {
         Column(
             modifier = Modifier
@@ -66,14 +66,14 @@ fun SideMenuScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 4.dp, bottom = 12.dp),
-                horizontalArrangement = Arrangement.Start,
+                horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Surface(
                     onClick = onMenuClick,
                     shape = RectangleShape,
-                    color = white,
-                    border = BorderStroke(1.dp, black),
+                    color = if (ThemeManager.isDarkMode) androidx.compose.ui.graphics.Color(0xFF2C2C2C) else white,
+                    border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
                     modifier = Modifier.size(44.dp)
                 ) {
                     Box(
@@ -84,10 +84,12 @@ fun SideMenuScreen(
                     ) {
                         HamburgerIcon(
                             modifier = Modifier.size(24.dp, 18.dp),
-                            color = black
+                            color = ThemeManager.textColor
                         )
                     }
                 }
+
+                ThemeToggleButton()
             }
 
             // Menu Items List
@@ -144,8 +146,8 @@ private fun SideMenuItem(
     Surface(
         onClick = onClick,
         shape = RectangleShape,
-        color = gray_gradient,
-        border = BorderStroke(1.5.dp, black),
+        color = if (ThemeManager.isDarkMode) androidx.compose.ui.graphics.Color(0xFF2C2C2C) else gray_gradient,
+        border = BorderStroke(1.5.dp, ThemeManager.cardBorderColor),
         modifier = Modifier
             .fillMaxWidth()
             .height(58.dp)
@@ -159,7 +161,7 @@ private fun SideMenuItem(
             Icon(
                 painter = painterResource(icon),
                 contentDescription = title,
-                tint = black,
+                tint = ThemeManager.iconColor,
                 modifier = Modifier.size(36.dp)
             )
             Spacer(modifier = Modifier.width(16.dp))
@@ -167,7 +169,7 @@ private fun SideMenuItem(
                 text = title,
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Normal,
-                color = black
+                color = ThemeManager.textColor
             )
         }
     }
