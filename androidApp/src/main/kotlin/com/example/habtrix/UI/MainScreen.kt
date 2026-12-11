@@ -94,7 +94,7 @@ fun MainScreen(
     //  95000  -> Pro
     //  100000 -> Paragon
     // =========================================================================
-    var testOverrideElo by remember { mutableStateOf<Int?>(95000) }
+    var testOverrideElo by remember { mutableStateOf<Int?>(9000) }
     val activeProfileElo = testOverrideElo ?: totalProfileElo
 
     val currentRank = getRankFromElo(activeProfileElo)
@@ -595,7 +595,7 @@ fun getRankFireDrawable(rank: String): Int? {
 
 fun getRankFireOffsetY(rank: String): Dp {
     return when {
-        rank.startsWith("Gold", ignoreCase = true) -> (-150).dp
+        rank.startsWith("Gold", ignoreCase = true) -> (-145).dp
         rank.startsWith("Diamond", ignoreCase = true) -> (-175).dp
         rank.startsWith("Chalenger", ignoreCase = true) -> (-115).dp
         rank.startsWith("Champion", ignoreCase = true) -> (-175).dp
@@ -608,7 +608,7 @@ fun getRankFireOffsetY(rank: String): Dp {
 
 fun getRankFireHeight(rank: String): Dp {
     return when {
-        rank.startsWith("Gold", ignoreCase = true) -> 160.dp
+        rank.startsWith("Gold", ignoreCase = true) -> 180.dp
         rank.startsWith("Diamond", ignoreCase = true) -> 180.dp
         rank.startsWith("Chalenger", ignoreCase = true) -> 180.dp
         rank.startsWith("Champion", ignoreCase = true) -> 180.dp
@@ -620,7 +620,8 @@ fun getRankFireHeight(rank: String): Dp {
 }
 
 fun getRankFireWidth(rank: String): Dp {
-    return when {
+    return when{
+        rank.startsWith("Gold", ignoreCase = true) -> 200.dp
         rank.startsWith("Pro", ignoreCase = true) -> 410.dp
         else -> 300.dp
     }
