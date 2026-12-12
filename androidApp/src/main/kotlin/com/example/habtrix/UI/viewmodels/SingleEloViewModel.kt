@@ -20,8 +20,4 @@ class SingleEloViewModel(
     fun addHabit(name: String, tasks: List<String>, type: String) {
         habitModel.addHabit(name = name, tasks = tasks, type = type, elo = 0)
     }
-
-    fun deleteHabit(habit: Habit) {
-        habitModel.deleteHabit(habit)
-    }
 }

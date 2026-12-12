@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.habtrix.androidApp-mergeDebugResources-39:/values-ar/values-ar.xml",
+            "outputFile": "com.example.habtrix.androidApp-mergeDebugResources-43:/values-ar/values-ar.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\hlavk\\.gradle\\caches\\9.5.1\\transforms\\3810d546e2b0e82638ad0d95b3448240\\transformed\\core-1.18.0\\res\\values-ar\\values-ar.xml",
+                    "source": "C:\\Users\\hlavk\\.gradle\\caches\\9.5.1\\transforms\\8947abfc1203aac9bf892e9ba912c161\\transformed\\core-1.18.0\\res\\values-ar\\values-ar.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9",
                         "startColumns": "4,4,4,4,4,4,4,4",
@@ -21,7 +21,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\hlavk\\.gradle\\caches\\9.5.1\\transforms\\e6299558ba0f71007ed88aa6da1c21c7\\transformed\\ui\\res\\values-ar\\values-ar.xml",
+                    "source": "C:\\Users\\hlavk\\.gradle\\caches\\9.5.1\\transforms\\3a9f00731a496a10ec261688f2374fd8\\transformed\\ui\\res\\values-ar\\values-ar.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -38,24 +38,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\hlavk\\.gradle\\caches\\9.5.1\\transforms\\d31b4316630871594a341f0854ef1cb8\\transformed\\foundation\\res\\values-ar\\values-ar.xml",
-                    "from": {
-                        "startLines": "2,3,4",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "55,165,249",
-                        "endColumns": "109,83,85",
-                        "endOffsets": "160,244,330"
-                    },
-                    "to": {
-                        "startLines": "2,102,103",
-                        "startColumns": "4,4,4",
-                        "startOffsets": "105,10485,10569",
-                        "endColumns": "109,83,85",
-                        "endOffsets": "210,10564,10650"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\hlavk\\.gradle\\caches\\9.5.1\\transforms\\1669a123b45221084c057fe0f2bd2b4a\\transformed\\material3\\res\\values-ar\\values-ar.xml",
+                    "source": "C:\\Users\\hlavk\\.gradle\\caches\\9.5.1\\transforms\\c520be024fe1c5ec58a57f56592ab005\\transformed\\material3\\res\\values-ar\\values-ar.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -69,6 +52,23 @@
                         "startOffsets": "1666,1784,1901,2011,2127,2225,2327,2432,2555,2692,2813,2956,3043,3148,3240,3340,3458,3584,3694,3840,3984,4121,4273,4399,4519,4642,4760,4853,4951,5074,5198,5298,5401,5509,5654,5804,5911,6013,6093,6187,6280,6397,6504,6609,6715,6804,6889,6977,7077,7174,7253,7353,7437,7538,7641,7748,7851,7950,8048,8135,8241,8347,8447,8547,8676,8755,8876,8990,9091,9184,9291",
                         "endColumns": "117,116,109,115,97,101,104,122,136,120,142,86,104,91,99,117,125,109,145,143,136,151,125,119,122,117,92,97,122,123,99,102,107,144,149,106,101,79,93,92,116,106,104,105,88,84,87,99,96,78,99,83,100,102,106,102,98,97,86,105,105,99,99,128,78,120,113,100,92,106,106",
                         "endOffsets": "1779,1896,2006,2122,2220,2322,2427,2550,2687,2808,2951,3038,3143,3235,3335,3453,3579,3689,3835,3979,4116,4268,4394,4514,4637,4755,4848,4946,5069,5193,5293,5396,5504,5649,5799,5906,6008,6088,6182,6275,6392,6499,6604,6710,6799,6884,6972,7072,7169,7248,7348,7432,7533,7636,7743,7846,7945,8043,8130,8236,8342,8442,8542,8671,8750,8871,8985,9086,9179,9286,9393"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\hlavk\\.gradle\\caches\\9.5.1\\transforms\\7433cf910ac76b017eb22546d6c7b641\\transformed\\foundation\\res\\values-ar\\values-ar.xml",
+                    "from": {
+                        "startLines": "2,3,4",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,165,249",
+                        "endColumns": "109,83,85",
+                        "endOffsets": "160,244,330"
+                    },
+                    "to": {
+                        "startLines": "2,102,103",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "105,10485,10569",
+                        "endColumns": "109,83,85",
+                        "endOffsets": "210,10564,10650"
                     }
                 }
             ]

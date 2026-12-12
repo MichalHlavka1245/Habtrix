@@ -20,6 +20,9 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.components.resources)
 
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+
     implementation(libs.compose.uiToolingPreview)
     debugImplementation(libs.compose.uiTooling)
 }

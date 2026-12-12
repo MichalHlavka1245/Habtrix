@@ -1,218 +1,166 @@
 [
     {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-xxhdpi_ic_launcher_foreground.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-xxhdpi/ic_launcher_foreground.webp"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-xxxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-xxxhdpi/ic_launcher_foreground.webp"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\mipmap-xxxhdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\mipmap-xxxhdpi\\ic_launcher.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-xxhdpi/ic_launcher.webp"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_master_fire.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\master_fire.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-xhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-xhdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-xhdpi/ic_launcher_round.webp"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_diamond_fire_3.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/diamond_fire_3.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_diamond_fire.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\diamond_fire.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_diamond2x.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/diamond2x.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_diamond_1_5.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\diamond_1_5.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-hdpi/ic_launcher.webp"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable-xxxhdpi_diamondfire3.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable-xxxhdpi\\diamondfire3.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_diamond_3.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/diamond_3.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_silver.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\silver.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_pro.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/pro.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\mipmap-anydpi-v26\\ic_launcher.xml"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-hdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-hdpi/ic_launcher_round.webp"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_diamond.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/diamond.png"
     },
     {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-mdpi_ic_launcher_foreground.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-mdpi/ic_launcher_foreground.webp"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_chalenger_fire.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/chalenger_fire.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_paragon.webp.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\paragon.webp"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_pro_fire.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/pro_fire.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_gold_fire.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\gold_fire.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-mdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_diamond.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\diamond.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_diamond_fire.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/diamond_fire.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_pro.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\pro.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-xxxhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_diamond_3.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\diamond_3.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-hdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-hdpi/ic_launcher_foreground.webp"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_paragon_fire.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\paragon_fire.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_champion.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/champion.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\mipmap-xhdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\mipmap-xhdpi\\ic_launcher_round.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_paragon_fire.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/paragon_fire.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\mipmap-mdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\mipmap-mdpi\\ic_launcher_round.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-hdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-xxxhdpi_ic_launcher_foreground.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-xxxhdpi/ic_launcher_foreground.webp"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable-xxxhdpi_diamondfire3.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable-xxxhdpi/diamondfire3.png"
     },
     {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-mdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-mdpi/ic_launcher_round.webp"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable-v24_ic_launcher_foreground.xml.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable-v24/ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-xxhdpi/ic_launcher_round.webp"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-xxhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-hdpi_ic_launcher_foreground.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-hdpi/ic_launcher_foreground.webp"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_gold_fire.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/gold_fire.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_pro_fire.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\pro_fire.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_master_fire.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/master_fire.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\mipmap-mdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\mipmap-mdpi\\ic_launcher.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-xhdpi/ic_launcher.webp"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\mipmap-xxhdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\mipmap-xxhdpi\\ic_launcher_round.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_chaleneger.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/chaleneger.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\mipmap-xhdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\mipmap-xhdpi\\ic_launcher.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_champion_fire.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/champion_fire.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_diamond_fire_3.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\diamond_fire_3.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_master.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/master.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable-v24_ic_launcher_foreground.xml.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable-v24\\ic_launcher_foreground.xml"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-mdpi/ic_launcher.webp"
     },
     {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-mdpi_ic_launcher.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-mdpi/ic_launcher.webp"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-xhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-xhdpi/ic_launcher_foreground.webp"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\mipmap-xxhdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\mipmap-xxhdpi\\ic_launcher.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_bronze__1_.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/bronze__1_.png"
     },
     {
-        "merged": "com.example.habtrix.androidApp-debug-41:/drawable_ic_launcher_background.xml.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/drawable/ic_launcher_background.xml"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-xxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-xxhdpi/ic_launcher_foreground.webp"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_champion_fire.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\champion_fire.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-mdpi_ic_launcher_foreground.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-mdpi/ic_launcher_foreground.webp"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\mipmap-hdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\mipmap-hdpi\\ic_launcher_round.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_diamond_1_5.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/diamond_1_5.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\mipmap-xxxhdpi_ic_launcher_round.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\mipmap-xxxhdpi\\ic_launcher_round.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/ic_launcher_background.xml"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_ic_launcher_background.xml.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\ic_launcher_background.xml"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_diamond_fire1_5.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/diamond_fire1_5.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\mipmap-hdpi_ic_launcher.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\mipmap-hdpi\\ic_launcher.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_gold.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/gold.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_gold.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\gold.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-anydpi-v26/ic_launcher_round.xml"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_chalenger_fire.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\chalenger_fire.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/mipmap-xxxhdpi/ic_launcher.webp"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_chaleneger.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\chaleneger.png"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_silver.png.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/silver.png"
     },
     {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_diamond2x.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\diamond2x.png"
-    },
-    {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-xhdpi_ic_launcher_foreground.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-xhdpi/ic_launcher_foreground.webp"
-    },
-    {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-anydpi-v26/ic_launcher_round.xml"
-    },
-    {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_bronze__1_.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\bronze__1_.png"
-    },
-    {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_master.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\master.png"
-    },
-    {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_champion.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\champion.png"
-    },
-    {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-xxxhdpi_ic_launcher.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-xxxhdpi/ic_launcher.webp"
-    },
-    {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
-    },
-    {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-hdpi_ic_launcher.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-hdpi/ic_launcher.webp"
-    },
-    {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-xhdpi_ic_launcher.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-xhdpi/ic_launcher.webp"
-    },
-    {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-xxxhdpi/ic_launcher_round.webp"
-    },
-    {
-        "merged": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-debug-41:\\drawable_diamond_fire1_5.png.flat",
-        "source": "C:\\Users\\hlavk\\.gradle\\daemon\\9.5.1\\com.example.habtrix.androidApp-main-43:\\drawable\\diamond_fire1_5.png"
-    },
-    {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-xxhdpi_ic_launcher.webp.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-xxhdpi/ic_launcher.webp"
-    },
-    {
-        "merged": "com.example.habtrix.androidApp-debug-41:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "com.example.habtrix.androidApp-main-43:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "com.example.habtrix.androidApp-debug-45:/drawable_paragon.webp.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/drawable/paragon.webp"
     }
 ]
