@@ -55,6 +55,12 @@ object ThemeManager {
     val playerCardBorderColor: Color
         get() = if (isDarkMode) white else black
 
+    val outerCardBorderColor: Color
+        get() = if (isDarkMode) cyan_border_stroke_dark else black
+
+    val outerCardBorderWidth: Dp
+        get() = if (isDarkMode) 2.dp else 1.5.dp
+
     val cardBgColor: Color
         get() = if (isDarkMode) Color(0xFF2C2C2C) else white
 

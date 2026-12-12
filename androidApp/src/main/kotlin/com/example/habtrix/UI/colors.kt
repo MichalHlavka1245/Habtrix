@@ -18,4 +18,5 @@ val bottom_nav_border = Color(0xFFB0B0B0)
 
 val main_screen_bg_dark = Color(0xFF1C1C1C)
 val bottom_nav_bg_dark = Color(0xFF333333)
-val bottom_nav_border_dark = Color(0xFF555555)
+
+val cyan_border_stroke_dark=Color(0xFF00FFFF)

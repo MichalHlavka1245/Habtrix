@@ -163,7 +163,7 @@ fun NotesScreen(
                 ),
                 shape = RoundedCornerShape(20.dp),
                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp),
-                border = BorderStroke(1.dp, black),
+                border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(60.dp)
@@ -220,7 +220,7 @@ private fun NoteCard(
         onClick = onClick,
         shape = RoundedCornerShape(20.dp),
         color = white,
-        border = BorderStroke(1.5.dp, black),
+        border = BorderStroke(1.5.dp, ThemeManager.cardBorderColor),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
@@ -277,7 +277,7 @@ private fun NoteDialog(
         Surface(
             shape = RoundedCornerShape(20.dp),
             color = white,
-            border = BorderStroke(2.dp, black),
+            border = BorderStroke(2.dp, ThemeManager.cardBorderColor),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp)
@@ -306,7 +306,7 @@ private fun NoteDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp)
-                        .border(1.dp, black, RoundedCornerShape(12.dp)),
+                        .border(1.dp, ThemeManager.cardBorderColor, RoundedCornerShape(12.dp)),
                     decorationBox = { innerTextField ->
                         Box(
                             contentAlignment = Alignment.CenterStart,
@@ -336,7 +336,7 @@ private fun NoteDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(120.dp)
-                        .border(1.dp, black, RoundedCornerShape(12.dp)),
+                        .border(1.dp, ThemeManager.cardBorderColor, RoundedCornerShape(12.dp)),
                     decorationBox = { innerTextField ->
                         Box(
                             contentAlignment = Alignment.TopStart,
@@ -397,7 +397,7 @@ private fun NoteDialog(
                                 contentColor = black
                             ),
                             shape = RoundedCornerShape(12.dp),
-                            border = BorderStroke(1.dp, black)
+                            border = BorderStroke(1.dp, ThemeManager.cardBorderColor)
                         ) {
                             Text(
                                 text = stringResource(R.string.btn_save),

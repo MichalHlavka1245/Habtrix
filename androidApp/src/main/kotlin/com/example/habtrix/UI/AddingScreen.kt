@@ -183,7 +183,7 @@ fun AddingScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(48.dp)
-                            .border(1.dp, black, RoundedCornerShape(24.dp))
+                            .border(1.dp, ThemeManager.cardBorderColor, RoundedCornerShape(24.dp))
                             .clickable { typeMenuExpanded = true }
                             .padding(horizontal = 16.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -232,7 +232,7 @@ fun AddingScreen(
                         contentColor = black
                     ),
                     shape = RoundedCornerShape(24.dp),
-                    border = BorderStroke(1.dp, black),
+                    border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(64.dp)
@@ -262,7 +262,7 @@ private fun AddingTextField(
         modifier = modifier
             .fillMaxWidth()
             .height(48.dp)
-            .border(1.dp, black, RoundedCornerShape(24.dp)),
+            .border(1.dp, ThemeManager.cardBorderColor, RoundedCornerShape(24.dp)),
         decorationBox = { innerTextField ->
             Box(
                 contentAlignment = Alignment.CenterStart,

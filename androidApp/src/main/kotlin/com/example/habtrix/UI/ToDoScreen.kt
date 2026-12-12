@@ -143,7 +143,7 @@ fun ToDoScreen(
                 Surface(
                     shape = RoundedCornerShape(20.dp),
                     color = white,
-                    border = BorderStroke(1.5.dp, black),
+                    border = BorderStroke(ThemeManager.outerCardBorderWidth, ThemeManager.outerCardBorderColor),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
@@ -239,7 +239,7 @@ fun ToDoScreen(
                 Surface(
                     shape = RoundedCornerShape(20.dp),
                     color = white,
-                    border = BorderStroke(1.5.dp, black),
+                    border = BorderStroke(ThemeManager.outerCardBorderWidth, ThemeManager.outerCardBorderColor),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(

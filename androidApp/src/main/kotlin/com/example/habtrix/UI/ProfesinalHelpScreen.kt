@@ -160,7 +160,7 @@ fun ProfesinalHelpScreen(
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = white,
-                border = BorderStroke(1.5.dp, black),
+                border = BorderStroke(1.5.dp, ThemeManager.cardBorderColor),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -205,7 +205,7 @@ fun ProfesinalHelpScreen(
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = white,
-                border = BorderStroke(1.5.dp, black),
+                border = BorderStroke(1.5.dp, ThemeManager.cardBorderColor),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -260,7 +260,7 @@ fun ProfesinalHelpScreen(
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = white,
-                border = BorderStroke(1.5.dp, black),
+                border = BorderStroke(1.5.dp, ThemeManager.cardBorderColor),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -315,7 +315,7 @@ private fun TelephoneCard(
         onClick = onClick,
         shape = RoundedCornerShape(12.dp),
         color = gray_gradient,
-        border = BorderStroke(1.dp, black),
+        border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -363,7 +363,7 @@ private fun KackoCard(
         onClick = onCopyClick,
         shape = RoundedCornerShape(12.dp),
         color = gray_gradient,
-        border = BorderStroke(1.dp, black),
+        border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -414,7 +414,7 @@ private fun ChatCard(
         onClick = onClick,
         shape = RoundedCornerShape(12.dp),
         color = gray_gradient,
-        border = BorderStroke(1.dp, black),
+        border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(

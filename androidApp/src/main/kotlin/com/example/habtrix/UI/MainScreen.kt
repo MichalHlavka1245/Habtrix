@@ -447,6 +447,7 @@ fun MainScreen(
                         contentColor = black
                     ),
                     shape = RoundedCornerShape(50),
+                    border = BorderStroke(if (ThemeManager.isDarkMode) 2.dp else 1.dp, ThemeManager.outerCardBorderColor),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp),
                     modifier = Modifier
                         .width(250.dp)

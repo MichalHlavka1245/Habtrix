@@ -172,7 +172,7 @@ private fun SingleEloContent(
                         containerColor = white,
                         contentColor = black
                     ),
-                    border = BorderStroke(1.dp, black),
+                    border = BorderStroke(if (ThemeManager.isDarkMode) 2.dp else 1.dp, ThemeManager.outerCardBorderColor),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -271,7 +271,7 @@ private fun HabitCard(habit: Habit) {
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = white,
-        border = BorderStroke(1.5.dp, black),
+        border = BorderStroke(ThemeManager.outerCardBorderWidth, ThemeManager.outerCardBorderColor),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(

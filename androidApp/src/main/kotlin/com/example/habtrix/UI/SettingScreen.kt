@@ -149,7 +149,7 @@ fun SettingScreen(
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = white,
-                border = BorderStroke(1.5.dp, black),
+                border = BorderStroke(1.5.dp, ThemeManager.cardBorderColor),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -184,7 +184,7 @@ fun SettingScreen(
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
                                 color = gray_gradient,
-                                border = BorderStroke(1.dp, black),
+                                border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
                                 modifier = Modifier
                                     .width(100.dp)
                                     .height(50.dp)
@@ -241,7 +241,7 @@ fun SettingScreen(
                             Surface(
                                 shape = RoundedCornerShape(12.dp),
                                 color = gray_gradient,
-                                border = BorderStroke(1.dp, black),
+                                border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
                                 modifier = Modifier
                                     .width(100.dp)
                                     .height(50.dp)
@@ -294,7 +294,7 @@ fun SettingScreen(
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = white,
-                border = BorderStroke(1.5.dp, black),
+                border = BorderStroke(1.5.dp, ThemeManager.cardBorderColor),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -319,7 +319,7 @@ fun SettingScreen(
                         Surface(
                             shape = RoundedCornerShape(12.dp),
                             color = gray_gradient,
-                            border = BorderStroke(1.dp, black),
+                            border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(54.dp)
@@ -406,7 +406,7 @@ fun SettingScreen(
                     contentColor = black
                 ),
                 shape = RoundedCornerShape(16.dp),
-                border = BorderStroke(1.dp, black),
+                border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(54.dp)
