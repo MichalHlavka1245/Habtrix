@@ -56,6 +56,7 @@ string main_next_rank
 string main_rank
 string main_single_elo_button
 string menu_backup
+string menu_friends
 string menu_friends_game
 string menu_medical_help
 string menu_notes

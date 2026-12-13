@@ -17,6 +17,9 @@ local.properties
 *.keystore
 google-services.json
 GoogleService-Info.plist
+serviceAccountKey.json
+backend/src/main/resources/*.json
+!backend/src/main/resources/application.yml
 
 # IntelliJ IDEA / Android Studio
 .idea/

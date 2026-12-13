@@ -140,6 +140,27 @@ fun MainScreen(
     var showToDo by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
     var showStats by remember { mutableStateOf(false) }
+    var showFriends by remember { mutableStateOf(false) }
+    var showAuth by remember { mutableStateOf(false) }
+
+    if (showAuth) {
+        AuthScreen(
+            onAuthSuccess = { showAuth = false },
+            onBackClick = { showAuth = false }
+        )
+        return
+    }
+
+    if (showFriends) {
+        FriendsScreen(
+            onMenuClick = {
+                showFriends = false
+                showSideMenu = true
+            },
+            onBackClick = { showFriends = false }
+        )
+        return
+    }
 
     if (showStats) {
         StatsScreen(
@@ -210,6 +231,14 @@ fun MainScreen(
             onMedicalHelpClick = {
                 showSideMenu = false
                 showMedicalHelp = true
+            },
+            onProfileClick = {
+                showSideMenu = false
+                showFriends = true
+            },
+            onFriendsGameClick = {
+                showSideMenu = false
+                showFriends = true
             },
             onSettingsClick = {
                 showSideMenu = false

@@ -114,7 +114,7 @@ fun SideMenuScreen(
                 )
                 SideMenuItem(
                     icon = Res.drawable.circle_user_round,
-                    title = stringResource(R.string.menu_profile),
+                    title = stringResource(R.string.menu_friends),
                     onClick = onProfileClick
                 )
                 SideMenuItem(
