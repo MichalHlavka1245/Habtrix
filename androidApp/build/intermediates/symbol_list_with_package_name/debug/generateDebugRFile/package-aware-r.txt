@@ -33,6 +33,21 @@ string adding_title
 string adding_type_addiction
 string adding_type_habit
 string app_name
+string auth_create_account_subtitle
+string auth_create_account_title
+string auth_forgot_password
+string auth_google_continue
+string auth_google_drive_info
+string auth_log_into_account
+string auth_logging_in
+string auth_login_gate_title
+string auth_or_divider
+string auth_password_label
+string auth_register_button
+string auth_repeat_password_label
+string auth_stay_signed
+string auth_success_title
+string auth_username_label
 string btn_cancel
 string btn_change
 string btn_delete
@@ -57,6 +72,7 @@ string main_single_elo_button
 string menu_backup
 string menu_friends
 string menu_friends_game
+string menu_logout
 string menu_medical_help
 string menu_notes
 string menu_profile
@@ -102,3 +118,4 @@ string todo_title
 string todo_toast_earned
 string todo_toast_habit_confirmed
 string todo_toast_select_first
+xml network_security_config

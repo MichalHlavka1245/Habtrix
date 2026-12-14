@@ -22,7 +22,6 @@ import org.springframework.stereotype.Component
 import org.springframework.web.filter.OncePerRequestFilter
 import java.nio.charset.StandardCharsets
 import java.util.Date
-import java.util.UUID
 
 @Component
 class JwtTokenProvider(
@@ -33,12 +32,12 @@ class JwtTokenProvider(
         Keys.hmacShaKeyFor(secretKey.toByteArray(StandardCharsets.UTF_8))
     }
 
-    fun createToken(userId: UUID, email: String): String {
+    fun createToken(userId: String, email: String): String {
         val now = Date()
         val validity = Date(now.time + validityInMilliseconds)
 
         return Jwts.builder()
-            .subject(userId.toString())
+            .subject(userId)
             .claim("email", email)
             .issuedAt(now)
             .expiration(validity)
@@ -46,13 +45,13 @@ class JwtTokenProvider(
             .compact()
     }
 
-    fun getUserIdFromToken(token: String): UUID {
+    fun getUserIdFromToken(token: String): String {
         val claims: Claims = Jwts.parser()
             .verifyWith(key)
             .build()
             .parseSignedClaims(token)
             .payload
-        return UUID.fromString(claims.subject)
+        return claims.subject
     }
 
     fun validateToken(token: String): Boolean {

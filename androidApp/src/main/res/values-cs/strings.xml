@@ -11,6 +11,7 @@
     <string name="menu_friends_game">Hra s přáteli</string>
     <string name="menu_settings">Nastavení</string>
     <string name="menu_tutorial">Návod</string>
+    <string name="menu_logout">Odhlásit se</string>
 
     <!-- Main Screen -->
     <string name="main_current_elo">Aktuální Elo : %1$d</string>
@@ -96,4 +97,21 @@
     <string name="settings_language_section">Jazyk aplikace</string>
     <string name="settings_save_btn">Uložit nastavení</string>
     <string name="settings_toast_saved">Připomínka byla nastavena na %1$s</string>
+
+    <!-- Auth & Login Screen -->
+    <string name="auth_create_account_title">Vytvořit nový účet</string>
+    <string name="auth_create_account_subtitle">Začněte vytvořením bezplatného účtu.</string>
+    <string name="auth_register_button">Registrovat se</string>
+    <string name="auth_or_divider">nebo</string>
+    <string name="auth_google_continue">Pokračovat přes Google</string>
+    <string name="auth_google_drive_info">Pokud se zaregistrujete přes Google, můžete si zálohovat postup.</string>
+    <string name="auth_login_gate_title">Přihlášení</string>
+    <string name="auth_log_into_account">Přihlásit se do účtu</string>
+    <string name="auth_username_label">Uživatelské jméno / E-mail</string>
+    <string name="auth_password_label">Heslo</string>
+    <string name="auth_repeat_password_label">Zopakovat heslo</string>
+    <string name="auth_stay_signed">Zůstat přihlášen</string>
+    <string name="auth_forgot_password">Zapomněli jste heslo?</string>
+    <string name="auth_success_title">Váš účet byl úspěšně vytvořen!</string>
+    <string name="auth_logging_in">Přihlašování...</string>
 </resources>

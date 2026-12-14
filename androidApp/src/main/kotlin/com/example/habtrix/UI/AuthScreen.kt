@@ -42,7 +42,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.habtrix.Data.Database.HabtrixDatabaseHelper
+import com.example.habtrix.Data.Database.LocalUser
 import com.example.habtrix.Network.ApiClient
+import com.example.habtrix.Network.AuthResult
 import com.example.habtrix.R
 import com.example.habtrix.resources.Res
 import com.example.habtrix.resources.back
@@ -54,6 +57,7 @@ fun AuthScreen(
     onBackClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val dbHelper = remember(context) { HabtrixDatabaseHelper(context.applicationContext) }
     var isRegisterTab by remember { mutableStateOf(false) }
 
     var email by remember { mutableStateOf("") }
@@ -188,8 +192,18 @@ fun AuthScreen(
                                         email = email.trim(),
                                         pass = password,
                                         fullName = fullName.ifBlank { "Habtrix Užívateľ" },
-                                        onSuccess = { token ->
-                                            ApiClient.saveAuthToken(context, token)
+                                        onSuccess = { result ->
+                                            ApiClient.saveAuthToken(context, result.token)
+                                            dbHelper.saveUser(
+                                                LocalUser(
+                                                    id = result.userId,
+                                                    email = result.email,
+                                                    fullName = result.fullName,
+                                                    totalElo = result.totalElo,
+                                                    currentRank = result.currentRank,
+                                                    passwordHash = HabtrixDatabaseHelper.hashPassword(email, password)
+                                                )
+                                            )
                                             isLoading = false
                                             Toast.makeText(context, "Registrácia úspešná!", Toast.LENGTH_SHORT).show()
                                             onAuthSuccess()
@@ -203,8 +217,18 @@ fun AuthScreen(
                                     ApiClient.login(
                                         email = email.trim(),
                                         pass = password,
-                                        onSuccess = { token ->
-                                            ApiClient.saveAuthToken(context, token)
+                                        onSuccess = { result ->
+                                            ApiClient.saveAuthToken(context, result.token)
+                                            dbHelper.saveUser(
+                                                LocalUser(
+                                                    id = result.userId,
+                                                    email = result.email,
+                                                    fullName = result.fullName,
+                                                    totalElo = result.totalElo,
+                                                    currentRank = result.currentRank,
+                                                    passwordHash = HabtrixDatabaseHelper.hashPassword(email, password)
+                                                )
+                                            )
                                             isLoading = false
                                             Toast.makeText(context, "Prihlásenie úspešné!", Toast.LENGTH_SHORT).show()
                                             onAuthSuccess()
@@ -239,8 +263,17 @@ fun AuthScreen(
                         onClick = {
                             ApiClient.googleAuth(
                                 idToken = "google_test_id_token",
-                                onSuccess = { token ->
-                                    ApiClient.saveAuthToken(context, token)
+                                onSuccess = { result ->
+                                    ApiClient.saveAuthToken(context, result.token)
+                                    dbHelper.saveUser(
+                                        LocalUser(
+                                            id = result.userId,
+                                            email = result.email,
+                                            fullName = result.fullName,
+                                            totalElo = result.totalElo,
+                                            currentRank = result.currentRank
+                                        )
+                                    )
                                     Toast.makeText(context, "Prihlásený cez Google!", Toast.LENGTH_SHORT).show()
                                     onAuthSuccess()
                                 },

@@ -3,12 +3,14 @@ package com.example.habtrix.Data.Repositaries
 import android.content.Context
 import com.example.habtrix.Data.Dataclasses.Note
 import com.example.habtrix.Data.Database.HabtrixDatabaseHelper
+import com.example.habtrix.Data.Repositories.FirestoreSync
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class NotesRepository(context: Context? = null) {
-    private var dbHelper: HabtrixDatabaseHelper? = context?.applicationContext?.let { HabtrixDatabaseHelper(it) }
+    private var appContext: Context? = context?.applicationContext
+    private var dbHelper: HabtrixDatabaseHelper? = appContext?.let { HabtrixDatabaseHelper(it) }
 
     private val _notes = MutableStateFlow<List<Note>>(emptyList())
     val notes: StateFlow<List<Note>> = _notes.asStateFlow()
@@ -18,6 +20,7 @@ class NotesRepository(context: Context? = null) {
     }
 
     fun initContext(context: Context) {
+        appContext = context.applicationContext
         if (dbHelper == null) {
             dbHelper = HabtrixDatabaseHelper(context.applicationContext)
             reloadFromDatabase()
@@ -34,6 +37,7 @@ class NotesRepository(context: Context? = null) {
         dbHelper?.let { db ->
             db.addNote(title, content)
             reloadFromDatabase()
+            appContext?.let { FirestoreSync.pushNow(it) }
         }
     }
 
@@ -41,6 +45,7 @@ class NotesRepository(context: Context? = null) {
         dbHelper?.let { db ->
             db.updateNote(id, newTitle, newContent)
             reloadFromDatabase()
+            appContext?.let { FirestoreSync.pushNow(it) }
         }
     }
 

@@ -1,7 +1,5 @@
 package com.example.habtrix.backend.dto
 
-import java.util.UUID
-
 // Auth DTOs
 data class RegisterRequest(
     val email: String,
@@ -21,7 +19,7 @@ data class GoogleAuthRequest(
 
 data class AuthResponse(
     val token: String,
-    val userId: UUID,
+    val userId: String,
     val email: String,
     val fullName: String,
     val totalElo: Int,
@@ -30,7 +28,7 @@ data class AuthResponse(
 
 // Friends DTOs
 data class FriendUserDTO(
-    val id: UUID,
+    val id: String,
     val email: String,
     val fullName: String,
     val totalElo: Int,
@@ -48,10 +46,10 @@ data class JoinLobbyRequest(
 )
 
 data class LobbyResponseDTO(
-    val id: UUID,
+    val id: String,
     val name: String,
     val inviteCode: String,
-    val ownerId: UUID,
+    val ownerId: String,
     val sharedElo: Int,
     val currentRank: String,
     val sharedStreak: Int,
@@ -83,7 +81,7 @@ data class SyncConfirmDTO(
 )
 
 data class SyncNoteDTO(
-    val id: UUID,
+    val id: String,
     val title: String,
     val content: String,
     val timestamp: Long

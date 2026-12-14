@@ -8,6 +8,7 @@ val ligth_gray = Color(0xFFFEFEFE)
 val gray_bg = Color(0xFFC4C4C4)
 val gray = Color(0xFF7D7C7C)
 val red = Color(0xFFFF0000)
+val green = Color(0xFF2E7D32)
 val gray_gradient = Color(0xFFD9D9D9)
 val gray_text = Color(0xFF686868)
 

@@ -32,6 +32,21 @@ int string adding_title 0x0
 int string adding_type_addiction 0x0
 int string adding_type_habit 0x0
 int string app_name 0x0
+int string auth_create_account_subtitle 0x0
+int string auth_create_account_title 0x0
+int string auth_forgot_password 0x0
+int string auth_google_continue 0x0
+int string auth_google_drive_info 0x0
+int string auth_log_into_account 0x0
+int string auth_logging_in 0x0
+int string auth_login_gate_title 0x0
+int string auth_or_divider 0x0
+int string auth_password_label 0x0
+int string auth_register_button 0x0
+int string auth_repeat_password_label 0x0
+int string auth_stay_signed 0x0
+int string auth_success_title 0x0
+int string auth_username_label 0x0
 int string btn_cancel 0x0
 int string btn_change 0x0
 int string btn_delete 0x0
@@ -56,6 +71,7 @@ int string main_single_elo_button 0x0
 int string menu_backup 0x0
 int string menu_friends 0x0
 int string menu_friends_game 0x0
+int string menu_logout 0x0
 int string menu_medical_help 0x0
 int string menu_notes 0x0
 int string menu_profile 0x0
@@ -101,3 +117,4 @@ int string todo_title 0x0
 int string todo_toast_earned 0x0
 int string todo_toast_habit_confirmed 0x0
 int string todo_toast_select_first 0x0
+int xml network_security_config 0x0

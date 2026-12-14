@@ -11,6 +11,7 @@
     <string name="menu_friends_game">Spiel mit Freunden</string>
     <string name="menu_settings">Einstellungen</string>
     <string name="menu_tutorial">Anleitung</string>
+    <string name="menu_logout">Abmelden</string>
 
     <!-- Main Screen -->
     <string name="main_current_elo">Aktuelles Elo : %1$d</string>
@@ -96,4 +97,21 @@
     <string name="settings_language_section">App-Sprache</string>
     <string name="settings_save_btn">Einstellungen speichern</string>
     <string name="settings_toast_saved">Erinnerung auf %1$s eingestellt</string>
+
+    <!-- Auth & Login Screen -->
+    <string name="auth_create_account_title">Neues Konto erstellen</string>
+    <string name="auth_create_account_subtitle">Beginnen Sie mit der Erstellung eines kostenlosen Kontos.</string>
+    <string name="auth_register_button">Registrieren</string>
+    <string name="auth_or_divider">oder</string>
+    <string name="auth_google_continue">Weiter mit Google</string>
+    <string name="auth_google_drive_info">Wenn Sie sich über Google registrieren, können Sie Ihren Fortschritt sichern.</string>
+    <string name="auth_login_gate_title">Anmeldung</string>
+    <string name="auth_log_into_account">Im Konto anmelden</string>
+    <string name="auth_username_label">Benutzername / E-Mail</string>
+    <string name="auth_password_label">Passwort</string>
+    <string name="auth_repeat_password_label">Passwort wiederholen</string>
+    <string name="auth_stay_signed">Angemeldet bleiben</string>
+    <string name="auth_forgot_password">Passwort vergessen?</string>
+    <string name="auth_success_title">Ihr Konto wurde erfolgreich erstellt!</string>
+    <string name="auth_logging_in">Anmeldung...</string>
 </resources>

@@ -10,16 +10,30 @@ import com.example.habtrix.Data.Dataclasses.Note
 import com.example.habtrix.Data.Dataclasses.OverallUserStats
 import com.example.habtrix.UI.viewmodels.HabitConfirmItem
 import com.example.habtrix.UI.viewmodels.ToDoTask
+import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.UUID
 
+data class LocalUser(
+    val id: String,
+    val email: String,
+    val fullName: String,
+    val totalElo: Int = 0,
+    val currentRank: String = "Bronze 1",
+    /** Lokálny hash hesla – slúži len na offline overenie, nikdy nie je odoslaný na server. */
+    val passwordHash: String? = null,
+    /** true = registrácia sa nepodarila zapísať do Firestore a čaká na synchronizáciu. */
+    val pendingSync: Boolean = false
+)
+
 class HabtrixDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
 
     companion object {
         private const val DATABASE_NAME = "habtrix_database.db"
-        private const val DATABASE_VERSION = 1
+        // v2: tabuľka users, v3: hash hesla + príznak nesynchronizovanej registrácie
+        private const val DATABASE_VERSION = 3
 
         // Table Habits
         private const val TABLE_HABITS = "habits"
@@ -62,6 +76,35 @@ class HabtrixDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABA
         private const val COLUMN_LOG_HABIT_NAME = "habit_name"
         private const val COLUMN_LOG_ELO_DELTA = "elo_delta"
         private const val COLUMN_LOG_TIMESTAMP = "timestamp"
+
+        // Table Users (lokálna kópia profilu z Firestore)
+        private const val TABLE_USERS = "users"
+        private const val COLUMN_USER_ID = "id"
+        private const val COLUMN_USER_EMAIL = "email"
+        private const val COLUMN_USER_FULL_NAME = "full_name"
+        private const val COLUMN_USER_ELO = "total_elo"
+        private const val COLUMN_USER_RANK = "current_rank"
+        private const val COLUMN_USER_PASSWORD_HASH = "password_hash"
+        private const val COLUMN_USER_PENDING_SYNC = "pending_sync"
+
+        private const val CREATE_USERS_TABLE = """
+            CREATE TABLE IF NOT EXISTS $TABLE_USERS (
+                $COLUMN_USER_ID TEXT PRIMARY KEY,
+                $COLUMN_USER_EMAIL TEXT NOT NULL,
+                $COLUMN_USER_FULL_NAME TEXT NOT NULL,
+                $COLUMN_USER_ELO INTEGER DEFAULT 0,
+                $COLUMN_USER_RANK TEXT DEFAULT 'Bronze 1',
+                $COLUMN_USER_PASSWORD_HASH TEXT,
+                $COLUMN_USER_PENDING_SYNC INTEGER DEFAULT 0
+            )
+        """
+
+        /** Jednosmerný hash pre lokálne overenie – heslo sa nikdy neukladá v plain texte. */
+        fun hashPassword(email: String, password: String): String {
+            val input = (email.trim().lowercase() + ":" + password).toByteArray(Charsets.UTF_8)
+            return MessageDigest.getInstance("SHA-256").digest(input)
+                .joinToString("") { "%02x".format(it) }
+        }
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -122,15 +165,110 @@ class HabtrixDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABA
         db.execSQL(createTasksTable)
         db.execSQL(createConfirmsTable)
         db.execSQL(createEloLogsTable)
+        db.execSQL(CREATE_USERS_TABLE)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_HABITS")
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_NOTES")
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_TODO_TASKS")
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_HABIT_CONFIRMS")
-        db.execSQL("DROP TABLE IF EXISTS $TABLE_ELO_LOGS")
-        onCreate(db)
+        // Nemažeme existujúce dáta – len pridávame nové stĺpce/tabuľky.
+        // Kontrola existencie je nutná: ak sa upgraduje z v1 rovno na v3, CREATE_USERS_TABLE
+        // už obsahuje nové stĺpce a nasledujúci ALTER by spadol na "duplicate column name".
+        if (oldVersion < 2 && !tableExists(db, TABLE_USERS)) {
+            db.execSQL(CREATE_USERS_TABLE)
+        }
+        if (!tableExists(db, TABLE_USERS)) {
+            db.execSQL(CREATE_USERS_TABLE)
+        }
+        if (oldVersion < 3) {
+            if (!columnExists(db, TABLE_USERS, COLUMN_USER_PASSWORD_HASH)) {
+                db.execSQL("ALTER TABLE $TABLE_USERS ADD COLUMN $COLUMN_USER_PASSWORD_HASH TEXT")
+            }
+            if (!columnExists(db, TABLE_USERS, COLUMN_USER_PENDING_SYNC)) {
+                db.execSQL("ALTER TABLE $TABLE_USERS ADD COLUMN $COLUMN_USER_PENDING_SYNC INTEGER DEFAULT 0")
+            }
+        }
+    }
+
+    private fun tableExists(db: SQLiteDatabase, name: String): Boolean {
+        val cursor = db.rawQuery(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?",
+            arrayOf(name)
+        )
+        return cursor.use { it.moveToFirst() }
+    }
+
+    private fun columnExists(db: SQLiteDatabase, table: String, column: String): Boolean {
+        val cursor = db.rawQuery("PRAGMA table_info($table)", null)
+        return cursor.use {
+            val nameIndex = it.getColumnIndex("name")
+            if (nameIndex < 0) return@use false
+            while (it.moveToNext()) {
+                if (it.getString(nameIndex) == column) return@use true
+            }
+            false
+        }
+    }
+
+    // =========================================================================
+    // USER OPERATIONS (lokálna kópia profilu)
+    // =========================================================================
+
+    fun saveUser(user: LocalUser) {
+        val values = ContentValues().apply {
+            put(COLUMN_USER_ID, user.id)
+            put(COLUMN_USER_EMAIL, user.email.trim())
+            put(COLUMN_USER_FULL_NAME, user.fullName)
+            put(COLUMN_USER_ELO, user.totalElo)
+            put(COLUMN_USER_RANK, user.currentRank)
+            put(COLUMN_USER_PASSWORD_HASH, user.passwordHash)
+            put(COLUMN_USER_PENDING_SYNC, if (user.pendingSync) 1 else 0)
+        }
+        writableDatabase.insertWithOnConflict(
+            TABLE_USERS, null, values, SQLiteDatabase.CONFLICT_REPLACE
+        )
+    }
+
+    fun getLocalUser(): LocalUser? {
+        val cursor = readableDatabase.query(TABLE_USERS, null, null, null, null, null, null)
+        return cursor.use { it.toLocalUser() }
+    }
+
+    fun findLocalUserByEmail(email: String): LocalUser? {
+        val cursor = readableDatabase.query(
+            TABLE_USERS,
+            null,
+            "LOWER($COLUMN_USER_EMAIL) = ?",
+            arrayOf(email.trim().lowercase()),
+            null, null, null
+        )
+        return cursor.use { it.toLocalUser() }
+    }
+
+    /** Overenie registrácie/prihlásenia z lokálnej DB, keď Firestore/backend nie je dostupný. */
+    fun verifyLocalCredentials(email: String, password: String): LocalUser? {
+        val user = findLocalUserByEmail(email) ?: return null
+        val expectedHash = hashPassword(email, password)
+        return if (user.passwordHash == expectedHash) user else null
+    }
+
+    private fun android.database.Cursor.toLocalUser(): LocalUser? {
+        if (!moveToFirst()) return null
+        fun stringOrNull(name: String): String? {
+            val index = getColumnIndex(name)
+            return if (index >= 0 && !isNull(index)) getString(index) else null
+        }
+        fun intOr(name: String, default: Int): Int {
+            val index = getColumnIndex(name)
+            return if (index >= 0 && !isNull(index)) getInt(index) else default
+        }
+        return LocalUser(
+            id = stringOrNull(COLUMN_USER_ID) ?: return null,
+            email = stringOrNull(COLUMN_USER_EMAIL) ?: return null,
+            fullName = stringOrNull(COLUMN_USER_FULL_NAME) ?: "",
+            totalElo = intOr(COLUMN_USER_ELO, 0),
+            currentRank = stringOrNull(COLUMN_USER_RANK) ?: "Bronze 1",
+            passwordHash = stringOrNull(COLUMN_USER_PASSWORD_HASH),
+            pendingSync = intOr(COLUMN_USER_PENDING_SYNC, 0) == 1
+        )
     }
 
     // =========================================================================
@@ -352,6 +490,30 @@ class HabtrixDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABA
             db.endTransaction()
         }
         return 100
+    }
+
+    /** Všetky potvrdené návyky pre odoslanie do Firestore (endpoint je idempotentný). */
+    fun getSyncConfirms(): List<com.example.habtrix.Network.SyncConfirmData> {
+        val result = mutableListOf<com.example.habtrix.Network.SyncConfirmData>()
+        val cursor = readableDatabase.query(
+            TABLE_HABIT_CONFIRMS,
+            arrayOf(COLUMN_CONFIRM_HABIT_NAME, COLUMN_CONFIRM_DATE),
+            null, null, null, null, null
+        )
+        cursor.use {
+            if (it.moveToFirst()) {
+                do {
+                    result.add(
+                        com.example.habtrix.Network.SyncConfirmData(
+                            habitName = it.getString(it.getColumnIndexOrThrow(COLUMN_CONFIRM_HABIT_NAME)),
+                            date = it.getString(it.getColumnIndexOrThrow(COLUMN_CONFIRM_DATE)),
+                            eloEarned = 100
+                        )
+                    )
+                } while (it.moveToNext())
+            }
+        }
+        return result
     }
 
     // =========================================================================

@@ -37,6 +37,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,6 +63,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource as androidPainterResource
 import androidx.compose.ui.res.stringResource
+import com.example.habtrix.Network.ApiClient
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -141,10 +143,30 @@ fun MainScreen(
     var showSettings by remember { mutableStateOf(false) }
     var showStats by remember { mutableStateOf(false) }
     var showFriends by remember { mutableStateOf(false) }
-    var showAuth by remember { mutableStateOf(false) }
+    // Nespúšťame appku iba na základe lokálneho tokenu – najprv ho overíme voči Firestore.
+    var showAuth by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) {
+        val token = ApiClient.getAuthToken(context)
+        if (token.isNullOrBlank()) return@LaunchedEffect
+        if (token.startsWith("offline_")) {
+            // Offline prihlásenie bolo overené lokálnou DB – neposielame /me.
+            showAuth = false
+            return@LaunchedEffect
+        }
+        ApiClient.getCurrentUser(
+            token = token,
+            onSuccess = { showAuth = false },
+            onError = { message ->
+                if (message.contains("HTTP 40")) {
+                    ApiClient.clearAuthToken(context)
+                    showAuth = true
+                }
+            }
+        )
+    }
 
     if (showAuth) {
-        AuthScreen(
+        LoginScreen(
             onAuthSuccess = { showAuth = false },
             onBackClick = { showAuth = false }
         )
@@ -243,6 +265,11 @@ fun MainScreen(
             onSettingsClick = {
                 showSideMenu = false
                 showSettings = true
+            },
+            onLogoutClick = {
+                ApiClient.clearAuthToken(context)
+                showSideMenu = false
+                showAuth = true
             }
         )
         return

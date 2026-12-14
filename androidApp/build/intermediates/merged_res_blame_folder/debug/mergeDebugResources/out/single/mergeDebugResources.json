@@ -1,5 +1,9 @@
 [
     {
+        "merged": "com.example.habtrix.androidApp-debug-45:/xml_network_security_config.xml.flat",
+        "source": "com.example.habtrix.androidApp-main-47:/xml/network_security_config.xml"
+    },
+    {
         "merged": "com.example.habtrix.androidApp-debug-45:/mipmap-xxxhdpi_ic_launcher_foreground.webp.flat",
         "source": "com.example.habtrix.androidApp-main-47:/mipmap-xxxhdpi/ic_launcher_foreground.webp"
     },

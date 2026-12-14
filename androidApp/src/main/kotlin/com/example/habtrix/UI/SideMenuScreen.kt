@@ -48,7 +48,8 @@ fun SideMenuScreen(
     onProfileClick: () -> Unit = {},
     onFriendsGameClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
-    onTutorialClick: () -> Unit = {}
+    onTutorialClick: () -> Unit = {},
+    onLogoutClick: () -> Unit = {}
 ) {
     Box(
         modifier = Modifier
@@ -131,6 +132,11 @@ fun SideMenuScreen(
                     icon = Res.drawable.otaznik,
                     title = stringResource(R.string.menu_tutorial),
                     onClick = onTutorialClick
+                )
+                SideMenuItem(
+                    icon = Res.drawable.circle_user_round,
+                    title = stringResource(R.string.menu_logout),
+                    onClick = onLogoutClick
                 )
             }
         }

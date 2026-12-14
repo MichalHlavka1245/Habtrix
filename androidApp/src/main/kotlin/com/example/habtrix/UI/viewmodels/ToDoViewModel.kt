@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import com.example.habtrix.Data.Database.HabtrixDatabaseHelper
 import com.example.habtrix.Data.Models.HabitModel
+import com.example.habtrix.Data.Repositories.FirestoreSync
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -29,7 +30,8 @@ class ToDoViewModel(
     private val habitModel: HabitModel = HabitModel(context)
 ) : ViewModel() {
 
-    private var dbHelper: HabtrixDatabaseHelper? = context?.applicationContext?.let { HabtrixDatabaseHelper(it) }
+    private var appContext: Context? = context?.applicationContext
+    private var dbHelper: HabtrixDatabaseHelper? = appContext?.let { HabtrixDatabaseHelper(it) }
 
     private val _tasks = MutableStateFlow<List<ToDoTask>>(emptyList())
     val tasks: StateFlow<List<ToDoTask>> = _tasks.asStateFlow()
@@ -42,6 +44,7 @@ class ToDoViewModel(
     }
 
     fun initContext(context: Context) {
+        appContext = context.applicationContext
         habitModel.initContext(context)
         if (dbHelper == null) {
             dbHelper = HabtrixDatabaseHelper(context.applicationContext)
@@ -69,6 +72,7 @@ class ToDoViewModel(
             earned = db.confirmSelectedTasks()
             _tasks.value = db.getUncompletedToDoTasks()
             habitModel.reloadFromDatabase()
+            appContext?.let { FirestoreSync.pushNow(it) }
         }
         return earned
     }
@@ -79,6 +83,7 @@ class ToDoViewModel(
             earned = db.confirmHabitDaily(id)
             _habitConfirms.value = db.getHabitConfirmItems()
             habitModel.reloadFromDatabase()
+            appContext?.let { FirestoreSync.pushNow(it) }
         }
         return earned
     }

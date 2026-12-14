@@ -11,6 +11,7 @@
     <string name="menu_friends_game">Play with Friends</string>
     <string name="menu_settings">Settings</string>
     <string name="menu_tutorial">Guide</string>
+    <string name="menu_logout">Log Out</string>
 
     <!-- Main Screen -->
     <string name="main_current_elo">Current Elo : %1$d</string>
@@ -96,4 +97,21 @@
     <string name="settings_language_section">App Language</string>
     <string name="settings_save_btn">Save Settings</string>
     <string name="settings_toast_saved">Reminder set to %1$s</string>
+
+    <!-- Auth & Login Screen -->
+    <string name="auth_create_account_title">Create new account</string>
+    <string name="auth_create_account_subtitle">Begin with creating new free account.</string>
+    <string name="auth_register_button">Register</string>
+    <string name="auth_or_divider">or</string>
+    <string name="auth_google_continue">Continue with Google</string>
+    <string name="auth_google_drive_info">If you registered through Google, you can back up your progress to drive</string>
+    <string name="auth_login_gate_title">Login</string>
+    <string name="auth_log_into_account">Log into account</string>
+    <string name="auth_username_label">Username / Email</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_repeat_password_label">Repeat password</string>
+    <string name="auth_stay_signed">Stay signed</string>
+    <string name="auth_forgot_password">Forgot password?</string>
+    <string name="auth_success_title">Your account was successfully created!</string>
+    <string name="auth_logging_in">Logging in...</string>
 </resources>

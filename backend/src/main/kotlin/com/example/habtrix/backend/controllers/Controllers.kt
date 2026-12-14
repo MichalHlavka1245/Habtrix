@@ -17,7 +17,6 @@ import com.example.habtrix.backend.services.LobbyService
 import com.example.habtrix.backend.services.SyncService
 import org.springframework.http.ResponseEntity
 import org.springframework.security.core.context.SecurityContextHolder
-import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
@@ -25,7 +24,6 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
-import java.util.UUID
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -46,6 +44,14 @@ class AuthController(
     fun googleAuth(@RequestBody request: GoogleAuthRequest): ResponseEntity<AuthResponse> {
         return ResponseEntity.ok(authService.googleAuth(request))
     }
+
+    /** Overí, že token stále patrí existujúcemu užívateľovi vo Firestore. */
+    @GetMapping("/me")
+    fun me(): ResponseEntity<AuthResponse> {
+        val userId = SecurityContextHolder.getContext().authentication?.principal as? String
+            ?: throw IllegalArgumentException("Nie si prihlásený")
+        return ResponseEntity.ok(authService.getProfile(userId))
+    }
 }
 
 @RestController
@@ -53,8 +59,8 @@ class AuthController(
 class FriendsController(
     private val friendService: FriendService
 ) {
-    private fun getCurrentUserId(): UUID {
-        return SecurityContextHolder.getContext().authentication.principal as UUID
+    private fun getCurrentUserId(): String {
+        return SecurityContextHolder.getContext().authentication.principal as String
     }
 
     @GetMapping("/search")
@@ -63,13 +69,13 @@ class FriendsController(
     }
 
     @PostMapping("/request/{targetUserId}")
-    fun sendFriendRequest(@PathVariable targetUserId: UUID): ResponseEntity<String> {
+    fun sendFriendRequest(@PathVariable targetUserId: String): ResponseEntity<String> {
         friendService.sendFriendRequest(getCurrentUserId(), targetUserId)
         return ResponseEntity.ok("Žiadosť o priateľstvo odoslaná")
     }
 
     @PostMapping("/accept/{requestId}")
-    fun acceptFriendRequest(@PathVariable requestId: UUID): ResponseEntity<String> {
+    fun acceptFriendRequest(@PathVariable requestId: String): ResponseEntity<String> {
         friendService.acceptFriendRequest(getCurrentUserId(), requestId)
         return ResponseEntity.ok("Žiadosť akceptovaná")
     }
@@ -85,8 +91,8 @@ class FriendsController(
 class LobbyController(
     private val lobbyService: LobbyService
 ) {
-    private fun getCurrentUserId(): UUID {
-        return SecurityContextHolder.getContext().authentication.principal as UUID
+    private fun getCurrentUserId(): String {
+        return SecurityContextHolder.getContext().authentication.principal as String
     }
 
     @PostMapping("/create")
@@ -100,13 +106,13 @@ class LobbyController(
     }
 
     @GetMapping("/{lobbyId}")
-    fun getLobbyDetails(@PathVariable lobbyId: UUID): ResponseEntity<LobbyResponseDTO> {
+    fun getLobbyDetails(@PathVariable lobbyId: String): ResponseEntity<LobbyResponseDTO> {
         return ResponseEntity.ok(lobbyService.getLobbyDetails(lobbyId))
     }
 
     @PostMapping("/{lobbyId}/habits")
     fun createLobbyHabit(
-        @PathVariable lobbyId: UUID,
+        @PathVariable lobbyId: String,
         @RequestBody request: CreateLobbyHabitRequest
     ): ResponseEntity<String> {
         lobbyService.createLobbyHabit(lobbyId, request)
@@ -119,8 +125,8 @@ class LobbyController(
 class SyncController(
     private val syncService: SyncService
 ) {
-    private fun getCurrentUserId(): UUID {
-        return SecurityContextHolder.getContext().authentication.principal as UUID
+    private fun getCurrentUserId(): String {
+        return SecurityContextHolder.getContext().authentication.principal as String
     }
 
     @PostMapping("/push")
