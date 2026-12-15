@@ -1,5 +1,6 @@
 package com.example.habtrix.UI
 
+import com.example.habtrix.Data.Dataclasses.habitTypeLabel
 import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -293,7 +294,7 @@ private fun HabitCard(habit: Habit) {
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = stringResource(R.string.single_elo_type, habit.type),
+                        text = stringResource(R.string.single_elo_type, habitTypeLabel(habit.type)),
                         fontSize = 14.sp,
                         color = gray_text
                     )

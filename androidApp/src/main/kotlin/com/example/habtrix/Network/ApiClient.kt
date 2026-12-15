@@ -261,6 +261,24 @@ object ApiClient {
         JSONObject(sendPostRequest("/api/v1/lobbies/join", json.toString(), token))
     }
 
+    /** Lobby, v ktorých som členom. */
+    fun getMyLobbies(
+        token: String,
+        onSuccess: (JSONArray) -> Unit,
+        onError: (String) -> Unit
+    ) = runForUi(onSuccess, onError) {
+        JSONArray(sendGetRequest("/api/v1/lobbies", token))
+    }
+
+    fun getLobbyDetails(
+        token: String,
+        lobbyId: String,
+        onSuccess: (JSONObject) -> Unit,
+        onError: (String) -> Unit
+    ) = runForUi(onSuccess, onError) {
+        JSONObject(sendGetRequest("/api/v1/lobbies/$lobbyId", token))
+    }
+
     /** Spustí [call] na pozadí a výsledok/chybu doručí na hlavné vlákno. */
     private fun <T> runForUi(
         onSuccess: (T) -> Unit,

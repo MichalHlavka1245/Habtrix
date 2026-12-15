@@ -1,5 +1,7 @@
 package com.example.habtrix.UI
 
+import com.example.habtrix.Data.Dataclasses.HabitType
+import com.example.habtrix.Data.Dataclasses.label
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -55,12 +57,9 @@ fun AddingScreen(
 ) {
     var name by remember { mutableStateOf("") }
     val tasks = remember { mutableStateListOf("", "", "", "", "") }
-    var selectedType by remember { mutableStateOf<String?>(null) }
+    var selectedType by remember { mutableStateOf<HabitType?>(null) }
     var typeMenuExpanded by remember { mutableStateOf(false) }
 
-    val typeAddiction = stringResource(R.string.adding_type_addiction)
-    val typeHabit = stringResource(R.string.adding_type_habit)
-    val types = listOf(typeAddiction, typeHabit)
 
     Box(
         modifier = Modifier
@@ -190,7 +189,7 @@ fun AddingScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = selectedType ?: stringResource(R.string.adding_select_type),
+                            text = selectedType?.label() ?: stringResource(R.string.adding_select_type),
                             fontSize = 18.sp,
                             color = if (selectedType == null) gray_text else black
                         )
@@ -206,9 +205,9 @@ fun AddingScreen(
                         expanded = typeMenuExpanded,
                         onDismissRequest = { typeMenuExpanded = false }
                     ) {
-                        types.forEach { type ->
+                        HabitType.entries.forEach { type ->
                             DropdownMenuItem(
-                                text = { Text(type) },
+                                text = { Text(type.label()) },
                                 onClick = {
                                     selectedType = type
                                     typeMenuExpanded = false
@@ -224,7 +223,8 @@ fun AddingScreen(
                     onClick = {
                         val type = selectedType
                         if (name.isNotBlank() && type != null) {
-                            onAddClick(name.trim(), tasks.filter { it.isNotBlank() }, type)
+                            // ukladáme kľúč (ADDICTION/HABIT), nie preložený text
+                            onAddClick(name.trim(), tasks.filter { it.isNotBlank() }, type.key)
                         }
                     },
                     colors = ButtonDefaults.buttonColors(

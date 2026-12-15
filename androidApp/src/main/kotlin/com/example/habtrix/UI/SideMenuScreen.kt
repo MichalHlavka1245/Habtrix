@@ -108,11 +108,7 @@ fun SideMenuScreen(
                     title = stringResource(R.string.menu_medical_help),
                     onClick = onMedicalHelpClick
                 )
-                SideMenuItem(
-                    icon = Res.drawable.folder_sync,
-                    title = stringResource(R.string.menu_backup),
-                    onClick = onBackupClick
-                )
+
                 SideMenuItem(
                     icon = Res.drawable.circle_user_round,
                     title = stringResource(R.string.menu_friends),

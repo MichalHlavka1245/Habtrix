@@ -143,6 +143,7 @@ fun MainScreen(
     var showSettings by remember { mutableStateOf(false) }
     var showStats by remember { mutableStateOf(false) }
     var showFriends by remember { mutableStateOf(false) }
+    var friendsInitialTab by remember { mutableStateOf(0) } // 0 = Priatelia, 1 = Hra v Lobby
     // Nespúšťame appku iba na základe lokálneho tokenu – najprv ho overíme voči Firestore.
     var showAuth by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
@@ -179,7 +180,8 @@ fun MainScreen(
                 showFriends = false
                 showSideMenu = true
             },
-            onBackClick = { showFriends = false }
+            onBackClick = { showFriends = false },
+            initialTab = friendsInitialTab
         )
         return
     }
@@ -256,10 +258,12 @@ fun MainScreen(
             },
             onProfileClick = {
                 showSideMenu = false
+                friendsInitialTab = 0
                 showFriends = true
             },
             onFriendsGameClick = {
                 showSideMenu = false
+                friendsInitialTab = 1 // "Play with Friends" otvorí rovno lobby
                 showFriends = true
             },
             onSettingsClick = {
@@ -935,12 +939,12 @@ fun getRankFireDrawable(rank: String): Int? {
 
 fun getRankFireOffsetY(rank: String): Dp {
     return when {
-        rank.startsWith("Gold", ignoreCase = true) -> (-150).dp
+        rank.startsWith("Gold", ignoreCase = true) -> (-140).dp
         rank.startsWith("Diamond", ignoreCase = true) -> (-175).dp
         rank.startsWith("Chalenger", ignoreCase = true) -> (-115).dp
         rank.startsWith("Champion", ignoreCase = true) -> (-175).dp
         rank.startsWith("Master", ignoreCase = true) -> (-115).dp
-        rank.startsWith("Pro", ignoreCase = true) -> (-90).dp
+        rank.startsWith("Pro", ignoreCase = true) -> (-80).dp
         rank.startsWith("Paragon", ignoreCase = true) -> (-115).dp
         else -> (-115).dp
     }
@@ -961,6 +965,7 @@ fun getRankFireHeight(rank: String): Dp {
 
 fun getRankFireWidth(rank: String): Dp {
     return when {
+        rank.startsWith("Gold", ignoreCase = true) -> 180.dp
         rank.startsWith("Pro", ignoreCase = true) -> 220.dp
         else -> 300.dp
     }

@@ -224,9 +224,13 @@ class LobbyService(
     }
 
     fun createLobby(currentUserId: String, request: CreateLobbyRequest): LobbyResponseDTO {
-        val code = generateInviteCode()
+        val name = request.name.trim()
+        if (name.isBlank()) throw IllegalArgumentException("Zadaj názov lobby")
+        if (name.length > 40) throw IllegalArgumentException("Názov lobby môže mať najviac 40 znakov")
+        var code = generateInviteCode()
+        while (lobbyRepository.findByInviteCode(code) != null) code = generateInviteCode()
         val lobby = LobbyDocument(
-            name = request.name,
+            name = name,
             inviteCode = code,
             ownerId = currentUserId
         )
@@ -243,7 +247,7 @@ class LobbyService(
     }
 
     fun joinLobby(currentUserId: String, request: JoinLobbyRequest): LobbyResponseDTO {
-        val lobby = lobbyRepository.findByInviteCode(request.inviteCode.uppercase())
+        val lobby = lobbyRepository.findByInviteCode(request.inviteCode.trim().uppercase())
             ?: throw IllegalArgumentException("Neplatný pozvánkový kód")
 
         if (!lobbyMemberRepository.existsByLobbyIdAndUserId(lobby.id, currentUserId)) {
@@ -267,11 +271,12 @@ class LobbyService(
             if (u != null) {
                 FriendUserDTO(
                     id = u.id,
-                    email = u.email,
+                    email = "", // ostatní členovia vidia len tag, nie e-mail
                     fullName = u.fullName,
                     totalElo = u.totalElo,
                     currentRank = u.currentRank,
-                    friendshipStatus = m.role
+                    friendshipStatus = m.role,
+                    friendTag = u.friendTag.orEmpty()
                 )
             } else null
         }
@@ -286,6 +291,24 @@ class LobbyService(
             sharedStreak = lobby.sharedStreak,
             members = memberDTOs
         )
+    }
+
+    /** Lobby, v ktorých je užívateľ členom (vlastník alebo pripojený cez kód). */
+    fun getMyLobbies(currentUserId: String): List<LobbyResponseDTO> =
+        lobbyMemberRepository.findByUserId(currentUserId)
+            .sortedByDescending { it.joinedAt }
+            .mapNotNull { m -> runCatching { getLobbyDetails(m.lobbyId) }.getOrNull() }
+
+    /** Detail vidia len členovia lobby. */
+    fun getLobbyDetailsForMember(currentUserId: String, lobbyId: String): LobbyResponseDTO {
+        requireMember(currentUserId, lobbyId)
+        return getLobbyDetails(lobbyId)
+    }
+
+    fun requireMember(currentUserId: String, lobbyId: String) {
+        if (!lobbyMemberRepository.existsByLobbyIdAndUserId(lobbyId, currentUserId)) {
+            throw IllegalArgumentException("Nie si členom tohto lobby")
+        }
     }
 
     fun createLobbyHabit(lobbyId: String, request: CreateLobbyHabitRequest) {

@@ -96,15 +96,19 @@ data class LobbyItem(
 @Composable
 fun FriendsScreen(
     onMenuClick: () -> Unit = {},
-    onBackClick: () -> Unit = {}
+    onBackClick: () -> Unit = {},
+    /** 0 = Priatelia, 1 = Hra v Lobby */
+    initialTab: Int = 0
 ) {
     val context = LocalContext.current
-    var selectedTab by remember { mutableStateOf(0) } // 0 = Priatelia, 1 = Lobby
+    var selectedTab by remember { mutableStateOf(initialTab) } // 0 = Priatelia, 1 = Lobby
+    /** Otvorené lobby – po vytvorení/pripojení sa sem rovno prepneme. */
+    var openLobby by remember { mutableStateOf<LobbyDetail?>(null) }
 
     val friendsList = remember { mutableStateListOf<FriendItem>() }
     val searchResults = remember { mutableStateListOf<FriendItem>() }
     val incomingRequests = remember { mutableStateListOf<FriendRequestItem>() }
-    val lobbyList = remember { mutableStateListOf<LobbyItem>() }
+    val lobbyList = remember { mutableStateListOf<LobbyDetail>() }
 
     var searchQuery by remember { mutableStateOf("") }
     var newLobbyName by remember { mutableStateOf("") }
@@ -160,15 +164,41 @@ fun FriendsScreen(
         if (searchResults.isNotEmpty()) runSearch()
     }
 
+    fun loadLobbies() {
+        if (token == null) return
+        ApiClient.getMyLobbies(
+            token = token,
+            onSuccess = { array ->
+                lobbyList.clear()
+                for (i in 0 until array.length()) lobbyList.add(parseLobbyDetail(array.getJSONObject(i)))
+            },
+            onError = toast
+        )
+    }
+
     LaunchedEffect(token) {
         if (token != null) {
             loadFriends()
+            loadLobbies()
             ApiClient.getCurrentUser(
                 token = token,
                 onSuccess = { me -> myTag = me.friendTag },
                 onError = { }
             )
         }
+    }
+
+    openLobby?.let { lobby ->
+        LobbyDetailScreen(
+            lobbyId = lobby.id,
+            initial = lobby,
+            onBackClick = {
+                openLobby = null
+                selectedTab = 1
+                loadLobbies()
+            }
+        )
+        return
     }
 
     Box(
@@ -423,9 +453,9 @@ fun FriendsScreen(
                                             token = token,
                                             name = newLobbyName.trim(),
                                             onSuccess = { obj ->
-                                                val code = obj.getString("inviteCode")
-                                                Toast.makeText(context, "Lobby vytvorené! Kód: $code", Toast.LENGTH_LONG).show()
                                                 newLobbyName = ""
+                                                toast("Lobby vytvorené!")
+                                                openLobby = parseLobbyDetail(obj) // rovno do lobby
                                             },
                                             onError = { msg -> Toast.makeText(context, msg, Toast.LENGTH_SHORT).show() }
                                         )
@@ -474,9 +504,9 @@ fun FriendsScreen(
                                             token = token,
                                             code = joinCode.trim(),
                                             onSuccess = { obj ->
-                                                val name = obj.getString("name")
-                                                Toast.makeText(context, "Pripojený do lobby: $name", Toast.LENGTH_LONG).show()
                                                 joinCode = ""
+                                                toast("Pripojený do lobby ${obj.optString("name")}")
+                                                openLobby = parseLobbyDetail(obj) // rovno do lobby
                                             },
                                             onError = { msg -> Toast.makeText(context, msg, Toast.LENGTH_SHORT).show() }
                                         )
@@ -489,6 +519,16 @@ fun FriendsScreen(
                             ) {
                                 Text("Pripojiť sa", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = black)
                             }
+                        }
+                    }
+
+                    // Moje lobby – ťuknutím sa otvorí
+                    Text("Moje lobby", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = ThemeManager.textColor)
+                    if (lobbyList.isEmpty()) {
+                        Text("Zatiaľ nie si v žiadnom lobby.", fontSize = 15.sp, color = gray_text)
+                    } else {
+                        lobbyList.forEach { lobby ->
+                            LobbyRowCard(lobby = lobby, onClick = { openLobby = lobby })
                         }
                     }
                 }
@@ -589,6 +629,38 @@ private fun FriendCard(
                         Text(action.label, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LobbyRowCard(lobby: LobbyDetail, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(12.dp),
+        color = gray_gradient,
+        border = BorderStroke(1.dp, black),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(lobby.name, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = black)
+                Text(
+                    "Kód ${lobby.inviteCode} · ${lobby.members.size} " +
+                        if (lobby.members.size == 1) "člen" else if (lobby.members.size in 2..4) "členovia" else "členov",
+                    fontSize = 13.sp,
+                    color = gray_text
+                )
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Text("${lobby.sharedElo} Elo", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = black)
+                Text("Otvoriť ›", fontSize = 12.sp, color = gray_text)
             }
         }
     }

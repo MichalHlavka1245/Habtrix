@@ -1,5 +1,6 @@
 package com.example.habtrix.UI
 
+import com.example.habtrix.Data.Dataclasses.habitTypeLabel
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
@@ -419,7 +420,7 @@ private fun HabitConfirmCard(
                     color = black
                 )
                 Text(
-                    text = "Typ: ${item.type}",
+                    text = stringResource(R.string.single_elo_type, habitTypeLabel(item.type)),
                     fontSize = 13.sp,
                     color = gray_text
                 )

@@ -133,9 +133,15 @@ class LobbyController(
         return ResponseEntity.ok(lobbyService.joinLobby(getCurrentUserId(), request))
     }
 
+    /** Moje lobby. */
+    @GetMapping("", "/mine")
+    fun getMyLobbies(): ResponseEntity<List<LobbyResponseDTO>> {
+        return ResponseEntity.ok(lobbyService.getMyLobbies(getCurrentUserId()))
+    }
+
     @GetMapping("/{lobbyId}")
     fun getLobbyDetails(@PathVariable lobbyId: String): ResponseEntity<LobbyResponseDTO> {
-        return ResponseEntity.ok(lobbyService.getLobbyDetails(lobbyId))
+        return ResponseEntity.ok(lobbyService.getLobbyDetailsForMember(getCurrentUserId(), lobbyId))
     }
 
     @PostMapping("/{lobbyId}/habits")
@@ -143,6 +149,7 @@ class LobbyController(
         @PathVariable lobbyId: String,
         @RequestBody request: CreateLobbyHabitRequest
     ): ResponseEntity<String> {
+        lobbyService.requireMember(getCurrentUserId(), lobbyId)
         lobbyService.createLobbyHabit(lobbyId, request)
         return ResponseEntity.ok("Zdieľaný habit vytvorený")
     }
