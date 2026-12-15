@@ -34,6 +34,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import com.example.habtrix.Network.ApiClient
+import com.example.habtrix.Network.GoogleSignInCancelled
+import com.example.habtrix.Network.GoogleSignInHelper
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -87,6 +92,24 @@ fun LoginScreen(
     var isPasswordVisible by remember { mutableStateOf(false) }
     var isRepeatPasswordVisible by remember { mutableStateOf(false) }
     var localErrorMessage by remember { mutableStateOf<String?>(null) }
+
+    // Skutočné Google prihlásenie: výber účtu -> Firebase Auth -> Firebase ID token -> backend.
+    val scope = rememberCoroutineScope()
+    val startGoogleSignIn: () -> Unit = {
+        userModel.processIntent(UserAuthIntent.GoogleStarted)
+        scope.launch {
+            try {
+                val firebaseIdToken = GoogleSignInHelper.signInForFirebaseIdToken(context)
+                userModel.processIntent(UserAuthIntent.GoogleAuth(firebaseIdToken))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: GoogleSignInCancelled) {
+                userModel.processIntent(UserAuthIntent.GoogleFailed(null))
+            } catch (e: Exception) {
+                userModel.processIntent(UserAuthIntent.GoogleFailed(e.message ?: "Google prihlásenie zlyhalo"))
+            }
+        }
+    }
 
     // Auto-advance on successful login. Volá sa v LaunchedEffect, nie priamo počas
     // composition – zápis stavu rodiča počas composition Compose neprekreslí spoľahlivo
@@ -169,10 +192,8 @@ fun LoginScreen(
 
                     // Google Auth Button
                     Button(
-                        onClick = {
-                            val googleEmail = if (email.isNotBlank()) email.trim() else "google_user@habtrix.com"
-                            userModel.processIntent(UserAuthIntent.GoogleAuth(googleEmail))
-                        },
+                        onClick = startGoogleSignIn,
+                        enabled = !authState.isLoading,
                         colors = ButtonDefaults.buttonColors(containerColor = white, contentColor = black),
                         border = BorderStroke(1.dp, gray_bg),
                         shape = RoundedCornerShape(12.dp),
@@ -187,6 +208,8 @@ fun LoginScreen(
                             color = black
                         )
                     }
+
+                    GoogleErrorText(authState.errorMessage)
 
                     Spacer(modifier = Modifier.height(30.dp))
 
@@ -420,10 +443,8 @@ fun LoginScreen(
                     Spacer(modifier = Modifier.height(20.dp))
 
                     Button(
-                        onClick = {
-                            val googleEmail = if (email.isNotBlank()) email.trim() else "google_user@habtrix.com"
-                            userModel.processIntent(UserAuthIntent.GoogleAuth(googleEmail))
-                        },
+                        onClick = startGoogleSignIn,
+                        enabled = !authState.isLoading,
                         colors = ButtonDefaults.buttonColors(containerColor = white, contentColor = black),
                         border = BorderStroke(1.dp, gray_bg),
                         shape = RoundedCornerShape(12.dp),
@@ -433,6 +454,8 @@ fun LoginScreen(
                     ) {
                         Text("Continue with Google", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = black)
                     }
+
+                    GoogleErrorText(authState.errorMessage)
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))
@@ -631,5 +654,18 @@ private fun AuthTextField(
                 }
             }
         }
+    )
+}
+
+@Composable
+private fun GoogleErrorText(message: String?) {
+    if (message == null) return
+    Spacer(modifier = Modifier.height(10.dp))
+    Text(
+        text = message,
+        fontSize = 13.sp,
+        color = red,
+        fontWeight = FontWeight.Bold,
+        textAlign = TextAlign.Center
     )
 }

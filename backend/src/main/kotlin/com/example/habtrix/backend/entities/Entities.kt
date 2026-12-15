@@ -14,6 +14,8 @@ data class UserDocument(
     var totalElo: Int = 0,
     var currentRank: String = "Bronze 1",
     var fcmToken: String? = null,
+    /** Verejný identifikátor na pridanie priateľa, napr. "jozko#4821" (vždy malými písmenami). */
+    var friendTag: String? = null,
     var createdAt: Long = System.currentTimeMillis()
 )
 

@@ -23,17 +23,37 @@ data class AuthResponse(
     val email: String,
     val fullName: String,
     val totalElo: Int,
-    val currentRank: String
+    val currentRank: String,
+    val friendTag: String = ""
 )
 
 // Friends DTOs
 data class FriendUserDTO(
     val id: String,
+    /** Vyplnený len pri priateľoch – cudzím ľuďom vo vyhľadávaní e-mail neukazujeme. */
     val email: String,
     val fullName: String,
     val totalElo: Int,
     val currentRank: String,
-    val friendshipStatus: String
+    /** NONE, PENDING_SENT, PENDING_RECEIVED, ACCEPTED (v lobby: OWNER / MEMBER). */
+    val friendshipStatus: String,
+    val friendTag: String = "",
+    /** Id žiadosti, ak existuje (na prijatie/odmietnutie). */
+    val requestId: String? = null
+)
+
+data class FriendRequestByTagRequest(
+    val tag: String
+)
+
+data class FriendRequestDTO(
+    val requestId: String,
+    val from: FriendUserDTO,
+    val createdAt: Long
+)
+
+data class MessageResponse(
+    val message: String
 )
 
 // Lobby DTOs

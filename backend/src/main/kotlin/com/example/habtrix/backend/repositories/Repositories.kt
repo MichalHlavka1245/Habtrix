@@ -25,6 +25,14 @@ class UserRepository(private val firestore: Firestore) {
         return if (!query.isEmpty) query.documents[0].toObject(UserDocument::class.java) else null
     }
 
+    fun findByFriendTag(tag: String): UserDocument? {
+        val query = firestore.collection(collectionName).whereEqualTo("friendTag", tag).limit(1).get().get()
+        return if (!query.isEmpty) query.documents[0].toObject(UserDocument::class.java) else null
+    }
+
+    fun findAll(): List<UserDocument> =
+        firestore.collection(collectionName).get().get().documents.mapNotNull { it.toObject(UserDocument::class.java) }
+
     fun existsByEmail(email: String): Boolean {
         return findByEmail(email) != null
     }
@@ -70,9 +78,25 @@ class FriendshipRepository(private val firestore: Firestore) {
     }
 
     fun findBetweenUsers(u1: String, u2: String): FriendshipDocument? {
-        val snapshot = firestore.collection(collectionName).get().get()
-        return snapshot.documents.mapNotNull { it.toObject(FriendshipDocument::class.java) }
-            .firstOrNull { (it.userId1 == u1 && it.userId2 == u2) || (it.userId1 == u2 && it.userId2 == u1) }
+        fun query(a: String, b: String) = firestore.collection(collectionName)
+            .whereEqualTo("userId1", a)
+            .whereEqualTo("userId2", b)
+            .limit(1)
+            .get().get()
+            .documents.firstOrNull()?.toObject(FriendshipDocument::class.java)
+        return query(u1, u2) ?: query(u2, u1)
+    }
+
+    /** Žiadosti čakajúce na [userId] (on je príjemca = userId2). */
+    fun findPendingIncoming(userId: String): List<FriendshipDocument> =
+        firestore.collection(collectionName)
+            .whereEqualTo("userId2", userId)
+            .whereEqualTo("status", "PENDING")
+            .get().get()
+            .documents.mapNotNull { it.toObject(FriendshipDocument::class.java) }
+
+    fun delete(id: String) {
+        firestore.collection(collectionName).document(id).delete().get()
     }
 }
 

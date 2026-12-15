@@ -52,6 +52,12 @@ int string btn_change 0x0
 int string btn_delete 0x0
 int string btn_save 0x0
 int string crop_dialog_title 0x0
+int string default_web_client_id 0x0
+int string gcm_defaultSenderId 0x0
+int string google_api_key 0x0
+int string google_app_id 0x0
+int string google_crash_reporting_api_key 0x0
+int string google_storage_bucket 0x0
 int string help_all_addresses 0x0
 int string help_chat_section 0x0
 int string help_copied_toast 0x0
@@ -85,6 +91,7 @@ int string notes_dialog_title_placeholder 0x0
 int string notes_empty 0x0
 int string notes_screen_title 0x0
 int string notes_untitled 0x0
+int string project_id 0x0
 int string settings_language_section 0x0
 int string settings_reminder_desc 0x0
 int string settings_reminder_section 0x0

@@ -88,8 +88,8 @@ class LobbyModel(private val context: Context) {
         ApiClient.sendFriendRequest(
             token = token,
             targetUserId = targetUserId,
-            onSuccess = {
-                _state.value = _state.value.copy(successMessage = "Žiadosť odoslaná!")
+            onSuccess = { message ->
+                _state.value = _state.value.copy(successMessage = message)
             },
             onError = { msg ->
                 _state.value = _state.value.copy(errorMessage = msg)
@@ -148,7 +148,9 @@ class LobbyModel(private val context: Context) {
                     email = obj.optString("email", ""),
                     rank = obj.optString("currentRank", "Bronze 1"),
                     totalElo = obj.optInt("totalElo", 0),
-                    status = obj.optString("friendshipStatus", "NONE")
+                    status = obj.optString("friendshipStatus", "NONE"),
+                    friendTag = obj.optString("friendTag", ""),
+                    requestId = obj.optString("requestId", "").ifBlank { null }
                 )
             )
         }

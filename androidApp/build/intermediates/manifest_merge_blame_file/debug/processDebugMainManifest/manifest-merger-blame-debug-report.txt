@@ -30,185 +30,462 @@
 17    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 17-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:10:5-81
 17-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:10:22-78
-18
-19    <permission
-19-->[androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\8947abfc1203aac9bf892e9ba912c161\transformed\core-1.18.0\AndroidManifest.xml:22:5-24:47
-20        android:name="com.example.habtrix.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-20-->[androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\8947abfc1203aac9bf892e9ba912c161\transformed\core-1.18.0\AndroidManifest.xml:23:9-81
-21        android:protectionLevel="signature" />
-21-->[androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\8947abfc1203aac9bf892e9ba912c161\transformed\core-1.18.0\AndroidManifest.xml:24:9-44
-22
-23    <uses-permission android:name="com.example.habtrix.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-23-->[androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\8947abfc1203aac9bf892e9ba912c161\transformed\core-1.18.0\AndroidManifest.xml:26:5-97
-23-->[androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\8947abfc1203aac9bf892e9ba912c161\transformed\core-1.18.0\AndroidManifest.xml:26:22-94
-24
-25    <application
-25-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:12:5-40:19
-26        android:allowBackup="true"
-26-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:13:9-35
-27        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-27-->[androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\8947abfc1203aac9bf892e9ba912c161\transformed\core-1.18.0\AndroidManifest.xml:28:18-86
-28        android:debuggable="true"
-29        android:extractNativeLibs="false"
-29-->INJECTED
-30        android:icon="@mipmap/ic_launcher"
-30-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:14:9-43
-31        android:label="@string/app_name"
-31-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:15:9-41
-32        android:networkSecurityConfig="@xml/network_security_config"
-32-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:17:9-69
-33        android:roundIcon="@mipmap/ic_launcher_round"
-33-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:18:9-54
-34        android:supportsRtl="true"
-34-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:19:9-35
-35        android:theme="@android:style/Theme.Material.Light.NoActionBar"
-35-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:20:9-72
-36        android:usesCleartextTraffic="true" >
-36-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:16:9-44
-37        <activity
-37-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:22:9-30:20
-38            android:name="com.example.habtrix.MainActivity"
-38-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:23:13-41
-39            android:exported="true" >
-39-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:24:13-36
-40            <intent-filter>
-40-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:25:13-29:29
-41                <action android:name="android.intent.action.MAIN" />
-41-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:26:17-69
-41-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:26:25-66
-42
-43                <category android:name="android.intent.category.LAUNCHER" />
-43-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:28:17-77
-43-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:28:27-74
-44            </intent-filter>
-45        </activity>
-46
-47        <receiver
-47-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:32:9-38:20
-48            android:name="com.example.habtrix.notifications.HabitReminderReceiver"
-48-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:33:13-64
-49            android:exported="false" >
-49-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:34:13-37
-50            <intent-filter>
-50-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:35:13-37:29
-51                <action android:name="android.intent.action.BOOT_COMPLETED" />
-51-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:36:17-79
-51-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:36:25-76
-52            </intent-filter>
-53        </receiver>
-54
-55        <provider
-55-->[org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\267a74170f37ef9df18c4b2d16bf1db9\transformed\library-release\AndroidManifest.xml:8:9-13:20
-56            android:name="org.jetbrains.compose.resources.AndroidContextProvider"
-56-->[org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\267a74170f37ef9df18c4b2d16bf1db9\transformed\library-release\AndroidManifest.xml:9:13-82
-57            android:authorities="com.example.habtrix.resources.AndroidContextProvider"
-57-->[org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\267a74170f37ef9df18c4b2d16bf1db9\transformed\library-release\AndroidManifest.xml:10:13-84
-58            android:enabled="true"
-58-->[org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\267a74170f37ef9df18c4b2d16bf1db9\transformed\library-release\AndroidManifest.xml:11:13-35
-59            android:exported="false" >
-59-->[org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\267a74170f37ef9df18c4b2d16bf1db9\transformed\library-release\AndroidManifest.xml:12:13-37
-60        </provider>
-61
-62        <activity
-62-->[org.jetbrains.compose.ui:ui-tooling-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\392bbea1348bdbdf1eedaf757feb62aa\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
-63            android:name="org.jetbrains.androidx.compose.ui.tooling.PreviewActivity"
-63-->[org.jetbrains.compose.ui:ui-tooling-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\392bbea1348bdbdf1eedaf757feb62aa\transformed\ui-tooling\AndroidManifest.xml:24:13-85
-64            android:exported="true" />
-64-->[org.jetbrains.compose.ui:ui-tooling-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\392bbea1348bdbdf1eedaf757feb62aa\transformed\ui-tooling\AndroidManifest.xml:25:13-36
-65        <activity
-65-->[androidx.compose.ui:ui-tooling-android:1.12.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\8a0e2a0fc73bbd02c6daddeaab0ee8a9\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
-66            android:name="androidx.compose.ui.tooling.PreviewActivity"
-66-->[androidx.compose.ui:ui-tooling-android:1.12.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\8a0e2a0fc73bbd02c6daddeaab0ee8a9\transformed\ui-tooling\AndroidManifest.xml:24:13-71
-67            android:exported="true" />
-67-->[androidx.compose.ui:ui-tooling-android:1.12.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\8a0e2a0fc73bbd02c6daddeaab0ee8a9\transformed\ui-tooling\AndroidManifest.xml:25:13-36
-68
-69        <provider
-69-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\5cd75f0b4c96d9984ffac6d890b8b076\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
-70            android:name="androidx.startup.InitializationProvider"
-70-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\5cd75f0b4c96d9984ffac6d890b8b076\transformed\emoji2-1.4.0\AndroidManifest.xml:25:13-67
-71            android:authorities="com.example.habtrix.androidx-startup"
-71-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\5cd75f0b4c96d9984ffac6d890b8b076\transformed\emoji2-1.4.0\AndroidManifest.xml:26:13-68
-72            android:exported="false" >
-72-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\5cd75f0b4c96d9984ffac6d890b8b076\transformed\emoji2-1.4.0\AndroidManifest.xml:27:13-37
-73            <meta-data
-73-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\5cd75f0b4c96d9984ffac6d890b8b076\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
-74                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-74-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\5cd75f0b4c96d9984ffac6d890b8b076\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
-75                android:value="androidx.startup" />
-75-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\5cd75f0b4c96d9984ffac6d890b8b076\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
-76            <meta-data
-76-->[androidx.lifecycle:lifecycle-process:2.11.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\b17045f07f9ea28dba4ba595eee4c811\transformed\lifecycle-process-2.11.0\AndroidManifest.xml:29:13-31:52
-77                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-77-->[androidx.lifecycle:lifecycle-process:2.11.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\b17045f07f9ea28dba4ba595eee4c811\transformed\lifecycle-process-2.11.0\AndroidManifest.xml:30:17-78
-78                android:value="androidx.startup" />
-78-->[androidx.lifecycle:lifecycle-process:2.11.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\b17045f07f9ea28dba4ba595eee4c811\transformed\lifecycle-process-2.11.0\AndroidManifest.xml:31:17-49
-79            <meta-data
-79-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
-80                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-80-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
-81                android:value="androidx.startup" />
-81-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
-82        </provider>
-83
-84        <uses-library
-84-->[androidx.window:window:1.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\79d4356beb324c2a8471a1305185d671\transformed\window-1.5.0\AndroidManifest.xml:23:9-25:40
-85            android:name="androidx.window.extensions"
-85-->[androidx.window:window:1.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\79d4356beb324c2a8471a1305185d671\transformed\window-1.5.0\AndroidManifest.xml:24:13-54
-86            android:required="false" />
-86-->[androidx.window:window:1.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\79d4356beb324c2a8471a1305185d671\transformed\window-1.5.0\AndroidManifest.xml:25:13-37
-87        <uses-library
-87-->[androidx.window:window:1.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\79d4356beb324c2a8471a1305185d671\transformed\window-1.5.0\AndroidManifest.xml:26:9-28:40
-88            android:name="androidx.window.sidecar"
-88-->[androidx.window:window:1.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\79d4356beb324c2a8471a1305185d671\transformed\window-1.5.0\AndroidManifest.xml:27:13-51
-89            android:required="false" />
-89-->[androidx.window:window:1.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\79d4356beb324c2a8471a1305185d671\transformed\window-1.5.0\AndroidManifest.xml:28:13-37
+18    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+18-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:23:5-79
+18-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:23:22-76
+19    <uses-permission android:name="android.permission.USE_BIOMETRIC" /> <!-- suppress DeprecatedClassUsageInspection -->
+19-->[androidx.biometric:biometric:1.1.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\27f48e6bd80d6ccd30216285847c1d69\transformed\biometric-1.1.0\AndroidManifest.xml:24:5-72
+19-->[androidx.biometric:biometric:1.1.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\27f48e6bd80d6ccd30216285847c1d69\transformed\biometric-1.1.0\AndroidManifest.xml:24:22-69
+20    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+20-->[androidx.biometric:biometric:1.1.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\27f48e6bd80d6ccd30216285847c1d69\transformed\biometric-1.1.0\AndroidManifest.xml:27:5-74
+20-->[androidx.biometric:biometric:1.1.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\27f48e6bd80d6ccd30216285847c1d69\transformed\biometric-1.1.0\AndroidManifest.xml:27:22-71
+21    <uses-permission android:name="android.permission.WAKE_LOCK" />
+21-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:25:5-68
+21-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:25:22-65
+22    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" />
+22-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:26:5-110
+22-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:26:22-107
+23    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+23-->[com.google.android.gms:play-services-measurement-impl:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\2d7451c0060597df63be020b700f4b65\transformed\play-services-measurement-impl-24.0.0\AndroidManifest.xml:27:5-79
+23-->[com.google.android.gms:play-services-measurement-impl:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\2d7451c0060597df63be020b700f4b65\transformed\play-services-measurement-impl-24.0.0\AndroidManifest.xml:27:22-76
+24    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" />
+24-->[com.google.android.gms:play-services-measurement-api:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\483cc6a96004049cd91b1bec7d6d1852\transformed\play-services-measurement-api-24.0.0\AndroidManifest.xml:26:5-88
+24-->[com.google.android.gms:play-services-measurement-api:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\483cc6a96004049cd91b1bec7d6d1852\transformed\play-services-measurement-api-24.0.0\AndroidManifest.xml:26:22-85
+25    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" />
+25-->[com.google.android.gms:play-services-measurement-api:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\483cc6a96004049cd91b1bec7d6d1852\transformed\play-services-measurement-api-24.0.0\AndroidManifest.xml:27:5-82
+25-->[com.google.android.gms:play-services-measurement-api:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\483cc6a96004049cd91b1bec7d6d1852\transformed\play-services-measurement-api-24.0.0\AndroidManifest.xml:27:22-79
+26    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+26-->[com.google.android.recaptcha:recaptcha:18.6.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\8ed47e8bff3e929c67158340af44621c\transformed\recaptcha-18.6.1\AndroidManifest.xml:9:5-98
+26-->[com.google.android.recaptcha:recaptcha:18.6.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\8ed47e8bff3e929c67158340af44621c\transformed\recaptcha-18.6.1\AndroidManifest.xml:9:22-95
+27
+28    <permission
+28-->[androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\270f8901f4c14ac4d90a5b45ab975756\transformed\core-1.18.0\AndroidManifest.xml:22:5-24:47
+29        android:name="com.example.habtrix.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+29-->[androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\270f8901f4c14ac4d90a5b45ab975756\transformed\core-1.18.0\AndroidManifest.xml:23:9-81
+30        android:protectionLevel="signature" />
+30-->[androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\270f8901f4c14ac4d90a5b45ab975756\transformed\core-1.18.0\AndroidManifest.xml:24:9-44
+31
+32    <uses-permission android:name="com.example.habtrix.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+32-->[androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\270f8901f4c14ac4d90a5b45ab975756\transformed\core-1.18.0\AndroidManifest.xml:26:5-97
+32-->[androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\270f8901f4c14ac4d90a5b45ab975756\transformed\core-1.18.0\AndroidManifest.xml:26:22-94
+33
+34    <application
+34-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:12:5-40:19
+35        android:allowBackup="true"
+35-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:13:9-35
+36        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+36-->[androidx.core:core:1.18.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\270f8901f4c14ac4d90a5b45ab975756\transformed\core-1.18.0\AndroidManifest.xml:28:18-86
+37        android:debuggable="true"
+38        android:extractNativeLibs="false"
+38-->INJECTED
+39        android:icon="@mipmap/ic_launcher"
+39-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:14:9-43
+40        android:label="@string/app_name"
+40-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:15:9-41
+41        android:networkSecurityConfig="@xml/network_security_config"
+41-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:17:9-69
+42        android:roundIcon="@mipmap/ic_launcher_round"
+42-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:18:9-54
+43        android:supportsRtl="true"
+43-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:19:9-35
+44        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+44-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:20:9-72
+45        android:usesCleartextTraffic="true" >
+45-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:16:9-44
+46        <activity
+46-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:22:9-30:20
+47            android:name="com.example.habtrix.MainActivity"
+47-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:23:13-41
+48            android:exported="true" >
+48-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:24:13-36
+49            <intent-filter>
+49-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:25:13-29:29
+50                <action android:name="android.intent.action.MAIN" />
+50-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:26:17-69
+50-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:26:25-66
+51
+52                <category android:name="android.intent.category.LAUNCHER" />
+52-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:28:17-77
+52-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:28:27-74
+53            </intent-filter>
+54        </activity>
+55
+56        <receiver
+56-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:32:9-38:20
+57            android:name="com.example.habtrix.notifications.HabitReminderReceiver"
+57-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:33:13-64
+58            android:exported="false" >
+58-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:34:13-37
+59            <intent-filter>
+59-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:35:13-37:29
+60                <action android:name="android.intent.action.BOOT_COMPLETED" />
+60-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:36:17-79
+60-->C:\Users\hlavk\AndroidStudioProjects\Habtrix\androidApp\src\main\AndroidManifest.xml:36:25-76
+61            </intent-filter>
+62        </receiver>
+63
+64        <activity
+64-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:26:9-43:20
+65            android:name="com.google.firebase.auth.internal.GenericIdpActivity"
+65-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:27:13-80
+66            android:excludeFromRecents="true"
+66-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:28:13-46
+67            android:exported="true"
+67-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:29:13-36
+68            android:launchMode="singleTask"
+68-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:30:13-44
+69            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+69-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:31:13-72
+70            <intent-filter>
+70-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:32:13-42:29
+71                <action android:name="android.intent.action.VIEW" />
+71-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:33:17-69
+71-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:33:25-66
+72
+73                <category android:name="android.intent.category.DEFAULT" />
+73-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:35:17-76
+73-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:35:27-73
+74                <category android:name="android.intent.category.BROWSABLE" />
+74-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:36:17-78
+74-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:36:27-75
+75
+76                <data
+76-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:38:17-41:51
+77                    android:host="firebase.auth"
+77-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:39:21-49
+78                    android:path="/"
+78-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:40:21-37
+79                    android:scheme="genericidp" />
+79-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:41:21-48
+80            </intent-filter>
+81        </activity>
+82        <activity
+82-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:44:9-61:20
+83            android:name="com.google.firebase.auth.internal.RecaptchaActivity"
+83-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:45:13-79
+84            android:excludeFromRecents="true"
+84-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:46:13-46
+85            android:exported="true"
+85-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:47:13-36
+86            android:launchMode="singleTask"
+86-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:48:13-44
+87            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+87-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:49:13-72
+88            <intent-filter>
+88-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:50:13-60:29
+89                <action android:name="android.intent.action.VIEW" />
+89-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:33:17-69
+89-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:33:25-66
 90
-91        <service
-91-->[androidx.room:room-runtime:2.6.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\b2488d8bca9aee4b9de23d7744044b18\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
-92            android:name="androidx.room.MultiInstanceInvalidationService"
-92-->[androidx.room:room-runtime:2.6.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\b2488d8bca9aee4b9de23d7744044b18\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
-93            android:directBootAware="true"
-93-->[androidx.room:room-runtime:2.6.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\b2488d8bca9aee4b9de23d7744044b18\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
-94            android:exported="false" />
-94-->[androidx.room:room-runtime:2.6.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\b2488d8bca9aee4b9de23d7744044b18\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
-95
-96        <receiver
-96-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
-97            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-97-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
-98            android:directBootAware="false"
-98-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
-99            android:enabled="true"
-99-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
-100            android:exported="true"
-100-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
-101            android:permission="android.permission.DUMP" >
-101-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
-102            <intent-filter>
-102-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
-103                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-103-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
-103-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
-104            </intent-filter>
-105            <intent-filter>
-105-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
-106                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-106-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
-106-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
-107            </intent-filter>
-108            <intent-filter>
-108-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
-109                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-109-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
-109-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
-110            </intent-filter>
-111            <intent-filter>
-111-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
-112                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-112-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
-112-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\0dd2256314d8f51a1306adc7dfa62458\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
-113            </intent-filter>
-114        </receiver>
-115    </application>
-116
-117</manifest>
+91                <category android:name="android.intent.category.DEFAULT" />
+91-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:35:17-76
+91-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:35:27-73
+92                <category android:name="android.intent.category.BROWSABLE" />
+92-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:36:17-78
+92-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:36:27-75
+93
+94                <data
+94-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:38:17-41:51
+95                    android:host="firebase.auth"
+95-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:39:21-49
+96                    android:path="/"
+96-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:40:21-37
+97                    android:scheme="recaptcha" />
+97-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:41:21-48
+98            </intent-filter>
+99        </activity>
+100
+101        <service
+101-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:63:9-69:19
+102            android:name="com.google.firebase.components.ComponentDiscoveryService"
+102-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:64:13-84
+103            android:directBootAware="true"
+103-->[com.google.firebase:firebase-common:23.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\555bc92f35c164a6991f8d4c843a11d0\transformed\firebase-common-23.0.0\AndroidManifest.xml:32:13-43
+104            android:exported="false" >
+104-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:65:13-37
+105            <meta-data
+105-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:66:13-68:85
+106                android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar"
+106-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:67:17-109
+107                android:value="com.google.firebase.components.ComponentRegistrar" />
+107-->[com.google.firebase:firebase-auth:25.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\fb4ebcb7d531712ddec32e7651390937\transformed\firebase-auth-25.0.0\AndroidManifest.xml:68:17-82
+108            <meta-data
+108-->[com.google.android.gms:play-services-measurement-api:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\483cc6a96004049cd91b1bec7d6d1852\transformed\play-services-measurement-api-24.0.0\AndroidManifest.xml:33:13-35:85
+109                android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar"
+109-->[com.google.android.gms:play-services-measurement-api:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\483cc6a96004049cd91b1bec7d6d1852\transformed\play-services-measurement-api-24.0.0\AndroidManifest.xml:34:17-139
+110                android:value="com.google.firebase.components.ComponentRegistrar" />
+110-->[com.google.android.gms:play-services-measurement-api:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\483cc6a96004049cd91b1bec7d6d1852\transformed\play-services-measurement-api-24.0.0\AndroidManifest.xml:35:17-82
+111            <meta-data
+111-->[com.google.firebase:firebase-installations:20.0.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\1cc1d75731f8ed0854600725769521f3\transformed\firebase-installations-20.0.1\AndroidManifest.xml:15:13-17:85
+112                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+112-->[com.google.firebase:firebase-installations:20.0.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\1cc1d75731f8ed0854600725769521f3\transformed\firebase-installations-20.0.1\AndroidManifest.xml:16:17-127
+113                android:value="com.google.firebase.components.ComponentRegistrar" />
+113-->[com.google.firebase:firebase-installations:20.0.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\1cc1d75731f8ed0854600725769521f3\transformed\firebase-installations-20.0.1\AndroidManifest.xml:17:17-82
+114            <meta-data
+114-->[com.google.firebase:firebase-common:23.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\555bc92f35c164a6991f8d4c843a11d0\transformed\firebase-common-23.0.0\AndroidManifest.xml:35:13-37:85
+115                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+115-->[com.google.firebase:firebase-common:23.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\555bc92f35c164a6991f8d4c843a11d0\transformed\firebase-common-23.0.0\AndroidManifest.xml:36:17-109
+116                android:value="com.google.firebase.components.ComponentRegistrar" />
+116-->[com.google.firebase:firebase-common:23.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\555bc92f35c164a6991f8d4c843a11d0\transformed\firebase-common-23.0.0\AndroidManifest.xml:37:17-82
+117        </service>
+118        <service
+118-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:24:9-32:19
+119            android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
+119-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:25:13-94
+120            android:enabled="true"
+120-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:26:13-35
+121            android:exported="false" >
+121-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:27:13-37
+122            <meta-data
+122-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:29:13-31:104
+123                android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY"
+123-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:30:17-76
+124                android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl" />
+124-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:31:17-101
+125        </service>
+126
+127        <activity
+127-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:34:9-41:20
+128            android:name="androidx.credentials.playservices.controllers.identityauth.HiddenActivity"
+128-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:35:13-101
+129            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+129-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:36:13-87
+130            android:enabled="true"
+130-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:37:13-35
+131            android:exported="false"
+131-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:38:13-37
+132            android:fitsSystemWindows="true"
+132-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:39:13-45
+133            android:theme="@style/Theme.Hidden" >
+133-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:40:13-48
+134        </activity>
+135        <activity
+135-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:42:9-49:20
+136            android:name="androidx.credentials.playservices.controllers.identitycredentials.IdentityCredentialApiHiddenActivity"
+136-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:43:13-129
+137            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+137-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:44:13-87
+138            android:enabled="true"
+138-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:45:13-35
+139            android:exported="false"
+139-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:46:13-37
+140            android:fitsSystemWindows="true"
+140-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:47:13-45
+141            android:theme="@style/Theme.Hidden" >
+141-->[androidx.credentials:credentials-play-services-auth:1.6.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\857e83220f0a303c2b9728fe82675c73\transformed\credentials-play-services-auth-1.6.0\AndroidManifest.xml:48:13-48
+142        </activity>
+143
+144        <provider
+144-->[org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\83b13ff3c65a2ad995638c7d7e161887\transformed\library-release\AndroidManifest.xml:8:9-13:20
+145            android:name="org.jetbrains.compose.resources.AndroidContextProvider"
+145-->[org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\83b13ff3c65a2ad995638c7d7e161887\transformed\library-release\AndroidManifest.xml:9:13-82
+146            android:authorities="com.example.habtrix.resources.AndroidContextProvider"
+146-->[org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\83b13ff3c65a2ad995638c7d7e161887\transformed\library-release\AndroidManifest.xml:10:13-84
+147            android:enabled="true"
+147-->[org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\83b13ff3c65a2ad995638c7d7e161887\transformed\library-release\AndroidManifest.xml:11:13-35
+148            android:exported="false" >
+148-->[org.jetbrains.compose.components:components-resources-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\83b13ff3c65a2ad995638c7d7e161887\transformed\library-release\AndroidManifest.xml:12:13-37
+149        </provider>
+150
+151        <activity
+151-->[org.jetbrains.compose.ui:ui-tooling-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\c6c2e6c8f1b65747d2d1860e33eb91be\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
+152            android:name="org.jetbrains.androidx.compose.ui.tooling.PreviewActivity"
+152-->[org.jetbrains.compose.ui:ui-tooling-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\c6c2e6c8f1b65747d2d1860e33eb91be\transformed\ui-tooling\AndroidManifest.xml:24:13-85
+153            android:exported="true" />
+153-->[org.jetbrains.compose.ui:ui-tooling-android:1.12.2] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\c6c2e6c8f1b65747d2d1860e33eb91be\transformed\ui-tooling\AndroidManifest.xml:25:13-36
+154        <activity
+154-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7b58c59b1cb60d57f96165d9b45ae15b\transformed\play-services-auth-21.1.1\AndroidManifest.xml:23:9-27:75
+155            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+155-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7b58c59b1cb60d57f96165d9b45ae15b\transformed\play-services-auth-21.1.1\AndroidManifest.xml:24:13-93
+156            android:excludeFromRecents="true"
+156-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7b58c59b1cb60d57f96165d9b45ae15b\transformed\play-services-auth-21.1.1\AndroidManifest.xml:25:13-46
+157            android:exported="false"
+157-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7b58c59b1cb60d57f96165d9b45ae15b\transformed\play-services-auth-21.1.1\AndroidManifest.xml:26:13-37
+158            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+158-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7b58c59b1cb60d57f96165d9b45ae15b\transformed\play-services-auth-21.1.1\AndroidManifest.xml:27:13-72
+159        <!--
+160            Service handling Google Sign-In user revocation. For apps that do not integrate with
+161            Google Sign-In, this service will never be started.
+162        -->
+163        <service
+163-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7b58c59b1cb60d57f96165d9b45ae15b\transformed\play-services-auth-21.1.1\AndroidManifest.xml:33:9-37:51
+164            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+164-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7b58c59b1cb60d57f96165d9b45ae15b\transformed\play-services-auth-21.1.1\AndroidManifest.xml:34:13-89
+165            android:exported="true"
+165-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7b58c59b1cb60d57f96165d9b45ae15b\transformed\play-services-auth-21.1.1\AndroidManifest.xml:35:13-36
+166            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+166-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7b58c59b1cb60d57f96165d9b45ae15b\transformed\play-services-auth-21.1.1\AndroidManifest.xml:36:13-107
+167            android:visibleToInstantApps="true" />
+167-->[com.google.android.gms:play-services-auth:21.1.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7b58c59b1cb60d57f96165d9b45ae15b\transformed\play-services-auth-21.1.1\AndroidManifest.xml:37:13-48
+168
+169        <receiver
+169-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:29:9-33:20
+170            android:name="com.google.android.gms.measurement.AppMeasurementReceiver"
+170-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:30:13-85
+171            android:enabled="true"
+171-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:31:13-35
+172            android:exported="false" >
+172-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:32:13-37
+173        </receiver>
+174
+175        <service
+175-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:35:9-38:40
+176            android:name="com.google.android.gms.measurement.AppMeasurementService"
+176-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:36:13-84
+177            android:enabled="true"
+177-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:37:13-35
+178            android:exported="false" />
+178-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:38:13-37
+179        <service
+179-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:39:9-43:72
+180            android:name="com.google.android.gms.measurement.AppMeasurementJobService"
+180-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:40:13-87
+181            android:enabled="true"
+181-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:41:13-35
+182            android:exported="false"
+182-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:42:13-37
+183            android:permission="android.permission.BIND_JOB_SERVICE" />
+183-->[com.google.android.gms:play-services-measurement:24.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\f4a74aa7f83496b92240a23c36472caa\transformed\play-services-measurement-24.0.0\AndroidManifest.xml:43:13-69
+184
+185        <activity
+185-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7af838b7acc31f59d26a3b6096f91e6b\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+186            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+186-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7af838b7acc31f59d26a3b6096f91e6b\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+187            android:exported="false"
+187-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7af838b7acc31f59d26a3b6096f91e6b\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+188            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+188-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\7af838b7acc31f59d26a3b6096f91e6b\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+189
+190        <provider
+190-->[com.google.firebase:firebase-common:23.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\555bc92f35c164a6991f8d4c843a11d0\transformed\firebase-common-23.0.0\AndroidManifest.xml:23:9-28:39
+191            android:name="com.google.firebase.provider.FirebaseInitProvider"
+191-->[com.google.firebase:firebase-common:23.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\555bc92f35c164a6991f8d4c843a11d0\transformed\firebase-common-23.0.0\AndroidManifest.xml:24:13-77
+192            android:authorities="com.example.habtrix.firebaseinitprovider"
+192-->[com.google.firebase:firebase-common:23.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\555bc92f35c164a6991f8d4c843a11d0\transformed\firebase-common-23.0.0\AndroidManifest.xml:25:13-72
+193            android:directBootAware="true"
+193-->[com.google.firebase:firebase-common:23.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\555bc92f35c164a6991f8d4c843a11d0\transformed\firebase-common-23.0.0\AndroidManifest.xml:26:13-43
+194            android:exported="false"
+194-->[com.google.firebase:firebase-common:23.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\555bc92f35c164a6991f8d4c843a11d0\transformed\firebase-common-23.0.0\AndroidManifest.xml:27:13-37
+195            android:initOrder="100" />
+195-->[com.google.firebase:firebase-common:23.0.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\555bc92f35c164a6991f8d4c843a11d0\transformed\firebase-common-23.0.0\AndroidManifest.xml:28:13-36
+196
+197        <activity
+197-->[androidx.compose.ui:ui-tooling-android:1.12.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\e161431eb897d76d77b8505c372140e0\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
+198            android:name="androidx.compose.ui.tooling.PreviewActivity"
+198-->[androidx.compose.ui:ui-tooling-android:1.12.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\e161431eb897d76d77b8505c372140e0\transformed\ui-tooling\AndroidManifest.xml:24:13-71
+199            android:exported="true" />
+199-->[androidx.compose.ui:ui-tooling-android:1.12.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\e161431eb897d76d77b8505c372140e0\transformed\ui-tooling\AndroidManifest.xml:25:13-36
+200
+201        <provider
+201-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\d2289d179417a68476335860da4565f1\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
+202            android:name="androidx.startup.InitializationProvider"
+202-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\d2289d179417a68476335860da4565f1\transformed\emoji2-1.4.0\AndroidManifest.xml:25:13-67
+203            android:authorities="com.example.habtrix.androidx-startup"
+203-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\d2289d179417a68476335860da4565f1\transformed\emoji2-1.4.0\AndroidManifest.xml:26:13-68
+204            android:exported="false" >
+204-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\d2289d179417a68476335860da4565f1\transformed\emoji2-1.4.0\AndroidManifest.xml:27:13-37
+205            <meta-data
+205-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\d2289d179417a68476335860da4565f1\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+206                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+206-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\d2289d179417a68476335860da4565f1\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+207                android:value="androidx.startup" />
+207-->[androidx.emoji2:emoji2:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\d2289d179417a68476335860da4565f1\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+208            <meta-data
+208-->[androidx.lifecycle:lifecycle-process:2.11.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\94708dc285593b8da11693a476d1a24d\transformed\lifecycle-process-2.11.0\AndroidManifest.xml:29:13-31:52
+209                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+209-->[androidx.lifecycle:lifecycle-process:2.11.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\94708dc285593b8da11693a476d1a24d\transformed\lifecycle-process-2.11.0\AndroidManifest.xml:30:17-78
+210                android:value="androidx.startup" />
+210-->[androidx.lifecycle:lifecycle-process:2.11.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\94708dc285593b8da11693a476d1a24d\transformed\lifecycle-process-2.11.0\AndroidManifest.xml:31:17-49
+211            <meta-data
+211-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+212                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+212-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+213                android:value="androidx.startup" />
+213-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+214        </provider>
+215
+216        <uses-library
+216-->[androidx.privacysandbox.ads:ads-adservices:1.1.0-beta11] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\cd0c7f15d4019ca7a4b36b030406c202\transformed\ads-adservices-1.1.0-beta11\AndroidManifest.xml:23:9-25:40
+217            android:name="android.ext.adservices"
+217-->[androidx.privacysandbox.ads:ads-adservices:1.1.0-beta11] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\cd0c7f15d4019ca7a4b36b030406c202\transformed\ads-adservices-1.1.0-beta11\AndroidManifest.xml:24:13-50
+218            android:required="false" />
+218-->[androidx.privacysandbox.ads:ads-adservices:1.1.0-beta11] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\cd0c7f15d4019ca7a4b36b030406c202\transformed\ads-adservices-1.1.0-beta11\AndroidManifest.xml:25:13-37
+219        <uses-library
+219-->[androidx.window:window:1.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\a6bee15a0e70ed16ee8370e04573b0dc\transformed\window-1.5.0\AndroidManifest.xml:23:9-25:40
+220            android:name="androidx.window.extensions"
+220-->[androidx.window:window:1.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\a6bee15a0e70ed16ee8370e04573b0dc\transformed\window-1.5.0\AndroidManifest.xml:24:13-54
+221            android:required="false" />
+221-->[androidx.window:window:1.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\a6bee15a0e70ed16ee8370e04573b0dc\transformed\window-1.5.0\AndroidManifest.xml:25:13-37
+222        <uses-library
+222-->[androidx.window:window:1.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\a6bee15a0e70ed16ee8370e04573b0dc\transformed\window-1.5.0\AndroidManifest.xml:26:9-28:40
+223            android:name="androidx.window.sidecar"
+223-->[androidx.window:window:1.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\a6bee15a0e70ed16ee8370e04573b0dc\transformed\window-1.5.0\AndroidManifest.xml:27:13-51
+224            android:required="false" />
+224-->[androidx.window:window:1.5.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\a6bee15a0e70ed16ee8370e04573b0dc\transformed\window-1.5.0\AndroidManifest.xml:28:13-37
+225
+226        <service
+226-->[androidx.room:room-runtime:2.6.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\e0b21ce698a1b89a70f08f10f3bebfda\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+227            android:name="androidx.room.MultiInstanceInvalidationService"
+227-->[androidx.room:room-runtime:2.6.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\e0b21ce698a1b89a70f08f10f3bebfda\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+228            android:directBootAware="true"
+228-->[androidx.room:room-runtime:2.6.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\e0b21ce698a1b89a70f08f10f3bebfda\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+229            android:exported="false" />
+229-->[androidx.room:room-runtime:2.6.1] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\e0b21ce698a1b89a70f08f10f3bebfda\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+230
+231        <meta-data
+231-->[com.google.android.gms:play-services-basement:18.10.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\1d83bb0b49ec34bec6d685d885b09ff2\transformed\play-services-basement-18.10.0\AndroidManifest.xml:21:9-23:69
+232            android:name="com.google.android.gms.version"
+232-->[com.google.android.gms:play-services-basement:18.10.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\1d83bb0b49ec34bec6d685d885b09ff2\transformed\play-services-basement-18.10.0\AndroidManifest.xml:22:13-58
+233            android:value="@integer/google_play_services_version" />
+233-->[com.google.android.gms:play-services-basement:18.10.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\1d83bb0b49ec34bec6d685d885b09ff2\transformed\play-services-basement-18.10.0\AndroidManifest.xml:23:13-66
+234
+235        <receiver
+235-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+236            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+236-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+237            android:directBootAware="false"
+237-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+238            android:enabled="true"
+238-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+239            android:exported="true"
+239-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+240            android:permission="android.permission.DUMP" >
+240-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+241            <intent-filter>
+241-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+242                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+242-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+242-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+243            </intent-filter>
+244            <intent-filter>
+244-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+245                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+245-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+245-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+246            </intent-filter>
+247            <intent-filter>
+247-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+248                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+248-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+248-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+249            </intent-filter>
+250            <intent-filter>
+250-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+251                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+251-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+251-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\23724a79d59b942311c9eab9e0657577\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+252            </intent-filter>
+253        </receiver> <!-- The activities will be merged into the manifest of the hosting app. -->
+254        <activity
+254-->[com.google.android.play:core-common:2.0.3] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\6966a74ce4a00fc375c9be1077818249\transformed\core-common-2.0.3\AndroidManifest.xml:14:9-18:65
+255            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
+255-->[com.google.android.play:core-common:2.0.3] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\6966a74ce4a00fc375c9be1077818249\transformed\core-common-2.0.3\AndroidManifest.xml:15:13-93
+256            android:exported="false"
+256-->[com.google.android.play:core-common:2.0.3] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\6966a74ce4a00fc375c9be1077818249\transformed\core-common-2.0.3\AndroidManifest.xml:16:13-37
+257            android:stateNotNeeded="true"
+257-->[com.google.android.play:core-common:2.0.3] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\6966a74ce4a00fc375c9be1077818249\transformed\core-common-2.0.3\AndroidManifest.xml:17:13-42
+258            android:theme="@style/Theme.PlayCore.Transparent" />
+258-->[com.google.android.play:core-common:2.0.3] C:\Users\hlavk\.gradle\caches\9.5.1\transforms\6966a74ce4a00fc375c9be1077818249\transformed\core-common-2.0.3\AndroidManifest.xml:18:13-62
+259    </application>
+260
+261</manifest>

@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.example.habtrix" />
+                  <option name="mobileSdkAppId" value="1:564969059811:android:fe387e3cccab9c086e9cd6" />
+                  <option name="projectId" value="habtrix-4008f" />
+                  <option name="projectNumber" value="564969059811" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

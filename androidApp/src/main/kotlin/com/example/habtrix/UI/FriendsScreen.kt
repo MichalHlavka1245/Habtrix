@@ -1,5 +1,7 @@
 package com.example.habtrix.UI
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
@@ -60,7 +62,26 @@ data class FriendItem(
     val email: String,
     val rank: String,
     val totalElo: Int,
-    val status: String
+    /** NONE, PENDING_SENT, PENDING_RECEIVED, ACCEPTED */
+    val status: String,
+    val friendTag: String = "",
+    val requestId: String? = null
+)
+
+data class FriendRequestItem(
+    val requestId: String,
+    val from: FriendItem
+)
+
+fun parseFriendItem(obj: JSONObject) = FriendItem(
+    id = obj.optString("id", ""),
+    fullName = obj.optString("fullName", ""),
+    email = obj.optString("email", ""),
+    rank = obj.optString("currentRank", "Bronze 1"),
+    totalElo = obj.optInt("totalElo", 0),
+    status = obj.optString("friendshipStatus", "NONE"),
+    friendTag = obj.optString("friendTag", ""),
+    requestId = obj.optString("requestId", "").ifBlank { null }
 )
 
 data class LobbyItem(
@@ -82,35 +103,70 @@ fun FriendsScreen(
 
     val friendsList = remember { mutableStateListOf<FriendItem>() }
     val searchResults = remember { mutableStateListOf<FriendItem>() }
+    val incomingRequests = remember { mutableStateListOf<FriendRequestItem>() }
     val lobbyList = remember { mutableStateListOf<LobbyItem>() }
 
     var searchQuery by remember { mutableStateOf("") }
     var newLobbyName by remember { mutableStateOf("") }
     var joinCode by remember { mutableStateOf("") }
+    var myTag by remember { mutableStateOf("") }
 
     val token = remember(context) { ApiClient.getAuthToken(context) }
+    val toast: (String) -> Unit = { Toast.makeText(context, it, Toast.LENGTH_SHORT).show() }
+
+    fun loadFriends() {
+        if (token == null) return
+        ApiClient.getFriendsList(
+            token = token,
+            onSuccess = { array ->
+                friendsList.clear()
+                for (i in 0 until array.length()) friendsList.add(parseFriendItem(array.getJSONObject(i)))
+            },
+            onError = toast
+        )
+        ApiClient.getIncomingFriendRequests(
+            token = token,
+            onSuccess = { array ->
+                incomingRequests.clear()
+                for (i in 0 until array.length()) {
+                    val obj = array.getJSONObject(i)
+                    incomingRequests.add(
+                        FriendRequestItem(obj.getString("requestId"), parseFriendItem(obj.getJSONObject("from")))
+                    )
+                }
+            },
+            onError = toast
+        )
+    }
+
+    fun runSearch() {
+        if (token == null || searchQuery.isBlank()) return
+        ApiClient.searchFriends(
+            token = token,
+            query = searchQuery.trim(),
+            onSuccess = { array ->
+                searchResults.clear()
+                for (i in 0 until array.length()) searchResults.add(parseFriendItem(array.getJSONObject(i)))
+                if (array.length() == 0) toast("Nikoho sme nenašli")
+            },
+            onError = toast
+        )
+    }
+
+    /** Po každej akcii obnovíme zoznamy, aby sedeli stavy tlačidiel. */
+    val afterAction: (String) -> Unit = { message ->
+        toast(message)
+        loadFriends()
+        if (searchResults.isNotEmpty()) runSearch()
+    }
 
     LaunchedEffect(token) {
         if (token != null) {
-            ApiClient.getFriendsList(
+            loadFriends()
+            ApiClient.getCurrentUser(
                 token = token,
-                onSuccess = { array ->
-                    friendsList.clear()
-                    for (i in 0 until array.length()) {
-                        val obj = array.getJSONObject(i)
-                        friendsList.add(
-                            FriendItem(
-                                id = obj.getString("id"),
-                                fullName = obj.getString("fullName"),
-                                email = obj.getString("email"),
-                                rank = obj.getString("currentRank"),
-                                totalElo = obj.getInt("totalElo"),
-                                status = obj.optString("friendshipStatus", "ACCEPTED")
-                            )
-                        )
-                    }
-                },
-                onError = { /* fallback */ }
+                onSuccess = { me -> myTag = me.friendTag },
+                onError = { }
             )
         }
     }
@@ -211,118 +267,118 @@ fun FriendsScreen(
 
             if (selectedTab == 0) {
                 // TAB 0: Priatelia & Vyhľadávanie
-                Column(modifier = Modifier.fillMaxSize()) {
-                    // Search bar for new friends
-                    Surface(
-                        shape = RoundedCornerShape(14.dp),
-                        color = white,
-                        border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            BasicTextField(
-                                value = searchQuery,
-                                onValueChange = { searchQuery = it },
-                                singleLine = true,
-                                textStyle = TextStyle(fontSize = 16.sp, color = black),
-                                modifier = Modifier.weight(1f),
-                                decorationBox = { inner ->
-                                    if (searchQuery.isEmpty()) {
-                                        Text("Hľadať priateľov...", fontSize = 16.sp, color = gray_text)
-                                    }
-                                    inner()
-                                }
-                            )
-
-                            Button(
-                                onClick = {
-                                    if (token != null && searchQuery.isNotBlank()) {
-                                        ApiClient.searchFriends(
-                                            token = token,
-                                            query = searchQuery.trim(),
-                                            onSuccess = { array ->
-                                                searchResults.clear()
-                                                for (i in 0 until array.length()) {
-                                                    val obj = array.getJSONObject(i)
-                                                    searchResults.add(
-                                                        FriendItem(
-                                                            id = obj.getString("id"),
-                                                            fullName = obj.getString("fullName"),
-                                                            email = obj.getString("email"),
-                                                            rank = obj.getString("currentRank"),
-                                                            totalElo = obj.getInt("totalElo"),
-                                                            status = obj.optString("friendshipStatus", "NONE")
-                                                        )
-                                                    )
-                                                }
-                                            },
-                                            onError = { msg ->
-                                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
-                                            }
-                                        )
-                                    }
-                                },
-                                colors = ButtonDefaults.buttonColors(containerColor = white, contentColor = black),
-                                shape = RoundedCornerShape(10.dp),
-                                border = BorderStroke(1.dp, black)
-                            ) {
-                                Text("Hľadať", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = black)
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    item {
+                        MyTagCard(
+                            tag = myTag,
+                            onCopy = {
+                                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                clipboard.setPrimaryClip(ClipData.newPlainText("Habtrix tag", myTag))
+                                toast("Tag skopírovaný: $myTag")
                             }
-                        }
+                        )
                     }
 
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    if (searchResults.isNotEmpty()) {
-                        Text("Výsledky vyhľadávania:", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = ThemeManager.textColor)
-                        Spacer(modifier = Modifier.height(8.dp))
-                        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            items(searchResults) { friend ->
-                                FriendCard(
-                                    friend = friend,
-                                    onAddClick = {
-                                        if (token != null) {
-                                            ApiClient.sendFriendRequest(
-                                                token = token,
-                                                targetUserId = friend.id,
-                                                onSuccess = {
-                                                    Toast.makeText(context, "Žiadosť odoslaná!", Toast.LENGTH_SHORT).show()
-                                                },
-                                                onError = { msg -> Toast.makeText(context, msg, Toast.LENGTH_SHORT).show() }
-                                            )
+                    item {
+                        // Vyhľadanie podľa tagu (meno#1234) alebo mena
+                        Surface(
+                            shape = RoundedCornerShape(14.dp),
+                            color = white,
+                            border = BorderStroke(1.dp, ThemeManager.cardBorderColor),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                BasicTextField(
+                                    value = searchQuery,
+                                    onValueChange = { searchQuery = it },
+                                    singleLine = true,
+                                    textStyle = TextStyle(fontSize = 16.sp, color = black),
+                                    modifier = Modifier.weight(1f),
+                                    decorationBox = { inner ->
+                                        if (searchQuery.isEmpty()) {
+                                            Text("Tag (meno#1234) alebo meno", fontSize = 16.sp, color = gray_text)
                                         }
+                                        inner()
                                     }
                                 )
+
+                                Button(
+                                    onClick = { runSearch() },
+                                    colors = ButtonDefaults.buttonColors(containerColor = white, contentColor = black),
+                                    shape = RoundedCornerShape(10.dp),
+                                    border = BorderStroke(1.dp, black)
+                                ) {
+                                    Text("Hľadať", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = black)
+                                }
                             }
                         }
-                        Spacer(modifier = Modifier.height(16.dp))
                     }
 
-                    Text("Moje priatelia:", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = ThemeManager.textColor)
-                    Spacer(modifier = Modifier.height(8.dp))
+                    if (searchResults.isNotEmpty()) {
+                        item { SectionTitle("Výsledky vyhľadávania") }
+                        items(searchResults, key = { "s_" + it.id }) { user ->
+                            val action: FriendAction? = when (user.status) {
+                                "NONE" -> FriendAction("+ Pridať") {
+                                    ApiClient.sendFriendRequest(token ?: return@FriendAction, user.id, afterAction, toast)
+                                }
+                                "PENDING_RECEIVED" -> user.requestId?.let { id ->
+                                    FriendAction("Prijať") {
+                                        ApiClient.acceptFriendRequest(token ?: return@FriendAction, id, afterAction, toast)
+                                    }
+                                }
+                                "PENDING_SENT" -> FriendAction("Odoslané", enabled = false) {}
+                                "ACCEPTED" -> FriendAction("Priateľ", enabled = false) {}
+                                else -> null
+                            }
+                            FriendCard(friend = user, actions = listOfNotNull(action))
+                        }
+                    }
 
+                    if (incomingRequests.isNotEmpty()) {
+                        item { SectionTitle("Žiadosti o priateľstvo (${incomingRequests.size})") }
+                        items(incomingRequests, key = { "r_" + it.requestId }) { request ->
+                            FriendCard(
+                                friend = request.from,
+                                actions = listOf(
+                                    FriendAction("Prijať") {
+                                        ApiClient.acceptFriendRequest(token ?: return@FriendAction, request.requestId, afterAction, toast)
+                                    },
+                                    FriendAction("Odmietnuť") {
+                                        ApiClient.declineFriendRequest(token ?: return@FriendAction, request.requestId, afterAction, toast)
+                                    }
+                                )
+                            )
+                        }
+                    }
+
+                    item { SectionTitle("Moji priatelia") }
                     if (friendsList.isEmpty()) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .weight(1f),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("Zatiaľ nemáte žiadnych priateľov", fontSize = 16.sp, color = gray_text)
+                        item {
+                            Text(
+                                "Zatiaľ nemáte žiadnych priateľov. Pošli kamarátovi svoj tag.",
+                                fontSize = 16.sp,
+                                color = gray_text,
+                                modifier = Modifier.padding(vertical = 12.dp)
+                            )
                         }
                     } else {
-                        LazyColumn(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            items(friendsList) { friend ->
-                                FriendCard(friend = friend, onAddClick = null)
-                            }
+                        items(friendsList, key = { "f_" + it.id }) { friend ->
+                            FriendCard(
+                                friend = friend,
+                                actions = listOf(
+                                    FriendAction("Odstrániť") {
+                                        ApiClient.removeFriend(token ?: return@FriendAction, friend.id, afterAction, toast)
+                                    }
+                                )
+                            )
                         }
                     }
                 }
@@ -441,10 +497,64 @@ fun FriendsScreen(
     }
 }
 
+private class FriendAction(
+    val label: String,
+    val enabled: Boolean = true,
+    val onClick: () -> Unit
+)
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(
+        text,
+        fontSize = 17.sp,
+        fontWeight = FontWeight.Bold,
+        color = ThemeManager.textColor,
+        modifier = Modifier.padding(top = 6.dp)
+    )
+}
+
+@Composable
+private fun MyTagCard(tag: String, onCopy: () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = gray_gradient,
+        border = BorderStroke(1.dp, black),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Tvoj tag", fontSize = 13.sp, color = gray_text)
+                Text(
+                    if (tag.isBlank()) "načítavam…" else tag,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = black
+                )
+                Text("Pošli ho kamarátovi, nech ťa pridá", fontSize = 12.sp, color = gray_text)
+            }
+            Button(
+                onClick = onCopy,
+                enabled = tag.isNotBlank(),
+                colors = ButtonDefaults.buttonColors(containerColor = white, contentColor = black),
+                border = BorderStroke(1.dp, black),
+                shape = RoundedCornerShape(8.dp)
+            ) {
+                Text("Kopírovať", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
 @Composable
 private fun FriendCard(
     friend: FriendItem,
-    onAddClick: (() -> Unit)?
+    actions: List<FriendAction>
 ) {
     Surface(
         shape = RoundedCornerShape(12.dp),
@@ -461,21 +571,22 @@ private fun FriendCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(friend.fullName, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = black)
-                Text(friend.email, fontSize = 13.sp, color = gray_text)
+                if (friend.friendTag.isNotBlank()) {
+                    Text(friend.friendTag, fontSize = 13.sp, color = gray_text)
+                }
+                Text("${friend.totalElo} Elo · ${friend.rank}", fontSize = 13.sp, color = gray_text)
             }
 
             Column(horizontalAlignment = Alignment.End) {
-                Text("${friend.totalElo} Elo", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = black)
-                Text(friend.rank, fontSize = 12.sp, color = gray_text)
-                if (onAddClick != null) {
-                    Spacer(modifier = Modifier.height(4.dp))
+                actions.forEach { action ->
                     Button(
-                        onClick = onAddClick,
+                        onClick = action.onClick,
+                        enabled = action.enabled,
                         colors = ButtonDefaults.buttonColors(containerColor = white, contentColor = black),
                         border = BorderStroke(1.dp, black),
                         shape = RoundedCornerShape(8.dp)
                     ) {
-                        Text("+ Pridať", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        Text(action.label, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }

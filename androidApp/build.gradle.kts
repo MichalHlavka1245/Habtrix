@@ -3,6 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.googleServices) // číta google-services.json (default_web_client_id, ...)
 }
 
 kotlin {
@@ -11,6 +12,16 @@ kotlin {
     }
 }
 dependencies {
+    // Firebase (verzie riadi BoM)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.auth)
+
+    // Google prihlásenie cez Credential Manager
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.playServicesAuth)
+    implementation(libs.googleid)
+
     implementation(project(":shared"))
 
     implementation(libs.androidx.activity.compose)

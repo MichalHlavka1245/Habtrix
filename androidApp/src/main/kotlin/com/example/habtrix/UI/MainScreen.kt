@@ -268,6 +268,7 @@ fun MainScreen(
             },
             onLogoutClick = {
                 ApiClient.clearAuthToken(context)
+                com.example.habtrix.Network.GoogleSignInHelper.signOut()
                 showSideMenu = false
                 showAuth = true
             }

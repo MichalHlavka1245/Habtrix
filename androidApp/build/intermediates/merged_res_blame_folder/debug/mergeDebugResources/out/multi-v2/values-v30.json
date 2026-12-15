@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.habtrix.androidApp-mergeDebugResources-43:/values-v30/values-v30.xml",
+            "outputFile": "com.example.habtrix.androidApp-mergeDebugResources-62:/values-v30/values-v30.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\hlavk\\.gradle\\caches\\9.5.1\\transforms\\c520be024fe1c5ec58a57f56592ab005\\transformed\\material3\\res\\values-v30\\values-v30.xml",
+                    "source": "C:\\Users\\hlavk\\.gradle\\caches\\9.5.1\\transforms\\33290d5b59f2c0de70bead95b5934704\\transformed\\material3\\res\\values-v30\\values-v30.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

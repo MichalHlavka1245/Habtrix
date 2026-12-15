@@ -20,7 +20,8 @@ import org.springframework.stereotype.Service
  */
 @Service
 class FirebaseAuthSyncService(
-    private val userRepository: UserRepository
+    private val userRepository: UserRepository,
+    private val friendTagService: FriendTagService
 ) {
     private val logger = LoggerFactory.getLogger(FirebaseAuthSyncService::class.java)
 
@@ -86,5 +87,17 @@ class FirebaseAuthSyncService(
             skipped,
             failed
         )
+    }
+
+    /** Starší užívatelia z čias pred tagmi dostanú friendTag hneď pri štarte backendu. */
+    @EventListener(ApplicationReadyEvent::class)
+    fun backfillFriendTags() {
+        try {
+            val missing = userRepository.findAll().filter { it.friendTag.isNullOrBlank() }
+            missing.forEach { friendTagService.ensureTag(it) }
+            logger.info("Friend tags backfill finished: assigned={}", missing.size)
+        } catch (e: Exception) {
+            logger.error("Friend tags backfill failed: {}", e.message, e)
+        }
     }
 }

@@ -13,8 +13,6 @@ import com.example.habtrix.backend.dto.SyncPullResponse
 import com.example.habtrix.backend.dto.SyncPushRequest
 import com.example.habtrix.backend.entities.AuthProvider
 import com.example.habtrix.backend.entities.EloLogDocument
-import com.example.habtrix.backend.entities.FriendshipDocument
-import com.example.habtrix.backend.entities.FriendshipStatus
 import com.example.habtrix.backend.entities.HabitConfirmDocument
 import com.example.habtrix.backend.entities.LobbyDocument
 import com.example.habtrix.backend.entities.LobbyHabitDocument
@@ -23,7 +21,6 @@ import com.example.habtrix.backend.entities.LobbyRole
 import com.example.habtrix.backend.entities.NoteDocument
 import com.example.habtrix.backend.entities.UserDocument
 import com.example.habtrix.backend.repositories.EloLogRepository
-import com.example.habtrix.backend.repositories.FriendshipRepository
 import com.example.habtrix.backend.repositories.HabitConfirmRepository
 import com.example.habtrix.backend.repositories.LobbyHabitRepository
 import com.example.habtrix.backend.repositories.LobbyMemberRepository
@@ -31,9 +28,6 @@ import com.example.habtrix.backend.repositories.LobbyRepository
 import com.example.habtrix.backend.repositories.NoteRepository
 import com.example.habtrix.backend.repositories.UserRepository
 import com.example.habtrix.backend.security.JwtTokenProvider
-import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier
-import com.google.api.client.http.javanet.NetHttpTransport
-import com.google.api.client.json.gson.GsonFactory
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.UserRecord
@@ -43,14 +37,13 @@ import com.google.firebase.messaging.Notification
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
 import java.security.SecureRandom
-import java.util.Collections
-import java.util.UUID
 
 @Service
 class AuthService(
     private val userRepository: UserRepository,
     private val passwordEncoder: PasswordEncoder,
-    private val jwtTokenProvider: JwtTokenProvider
+    private val jwtTokenProvider: JwtTokenProvider,
+    private val friendTagService: FriendTagService
 ) {
     private val logger = org.slf4j.LoggerFactory.getLogger(AuthService::class.java)
 
@@ -82,14 +75,7 @@ class AuthService(
 
         val token = jwtTokenProvider.createToken(savedUser.id, savedUser.email)
 
-        return AuthResponse(
-            token = token,
-            userId = savedUser.id,
-            email = savedUser.email,
-            fullName = savedUser.fullName,
-            totalElo = savedUser.totalElo,
-            currentRank = savedUser.currentRank
-        )
+        return authResponse(savedUser, token)
     }
 
     /**
@@ -97,6 +83,20 @@ class AuthService(
      * v Authentication. Ak nie, registrácia stále prebehne do Firestore.
      */
     private fun normalizeEmail(email: String): String = email.trim().lowercase()
+
+    /** Každá odpoveď nesie aj friendTag – starší užívatelia ho dostanú pri prvom prihlásení. */
+    private fun authResponse(user: UserDocument, token: String): AuthResponse {
+        val tagged = friendTagService.ensureTag(user)
+        return AuthResponse(
+            token = token,
+            userId = tagged.id,
+            email = tagged.email,
+            fullName = tagged.fullName,
+            totalElo = tagged.totalElo,
+            currentRank = tagged.currentRank,
+            friendTag = tagged.friendTag.orEmpty()
+        )
+    }
 
     private fun createOrUpdateFirebaseAuthUser(request: RegisterRequest): String {
         val auth = FirebaseAuth.getInstance()
@@ -134,14 +134,7 @@ class AuthService(
     fun getProfile(userId: String): AuthResponse {
         val user = userRepository.findById(userId)
             ?: throw IllegalArgumentException("Užívateľ v databáze neexistuje – prihlásenie nie je platné")
-        return AuthResponse(
-            token = "",
-            userId = user.id,
-            email = user.email,
-            fullName = user.fullName,
-            totalElo = user.totalElo,
-            currentRank = user.currentRank
-        )
+        return authResponse(user, "")
     }
 
     fun login(request: LoginRequest): AuthResponse {
@@ -163,128 +156,52 @@ class AuthService(
         }
 
         val token = jwtTokenProvider.createToken(user.id, user.email)
-        return AuthResponse(
-            token = token,
-            userId = user.id,
-            email = user.email,
-            fullName = user.fullName,
-            totalElo = user.totalElo,
-            currentRank = user.currentRank
-        )
+        return authResponse(user, token)
     }
 
+    /**
+     * Prihlásenie cez Google. Appka sa prihlási Google účtom do Firebase Authentication
+     * a pošle sem Firebase ID token. Backend ho overí cez Firebase Admin SDK (podpis,
+     * projekt, expirácia) – bez platného tokenu sa nikto neprihlási.
+     */
     fun googleAuth(request: GoogleAuthRequest): AuthResponse {
-        val email = if (request.idToken.contains("@")) {
-            request.idToken
-        } else {
-            val verifier = try {
-                GoogleIdTokenVerifier.Builder(NetHttpTransport(), GsonFactory.getDefaultInstance())
-                    .setAudience(Collections.singletonList("YOUR_GOOGLE_CLIENT_ID"))
-                    .build()
-            } catch (e: Exception) { null }
-
-            val googleToken = try {
-                verifier?.verify(request.idToken)
-            } catch (e: Exception) { null }
-
-            googleToken?.payload?.email ?: "google_user_${UUID.randomUUID().toString().take(8)}@habtrix.com"
+        val decoded = try {
+            FirebaseAuth.getInstance().verifyIdToken(request.idToken, true)
+        } catch (e: Exception) {
+            logger.warn("Google sign-in rejected: {}", e.message)
+            throw IllegalArgumentException("Neplatné Google prihlásenie – skús to znova")
         }
 
-        val name = if (email.contains("@")) email.substringBefore("@") else "Google User"
+        val provider = (decoded.claims["firebase"] as? Map<*, *>)?.get("sign_in_provider") as? String
+        if (provider != "google.com") {
+            throw IllegalArgumentException("Token nepochádza z Google prihlásenia")
+        }
+        val email = decoded.email?.let { normalizeEmail(it) }
+            ?: throw IllegalArgumentException("Google účet nemá e-mail")
+        if (!decoded.isEmailVerified) {
+            throw IllegalArgumentException("E-mail Google účtu nie je overený")
+        }
 
-        val user = userRepository.findByEmail(email) ?: userRepository.save(
-            UserDocument(
-                email = email,
-                fullName = name,
-                authProvider = AuthProvider.GOOGLE.name,
-                fcmToken = request.fcmToken
-            )
-        )
+        val existing = userRepository.findById(decoded.uid) ?: userRepository.findByEmail(email)
+        val user = if (existing != null) {
+            // Rovnaký e-mail registrovaný heslom = ten istý človek (Google e-mail overil).
+            val updated = existing.copy(fcmToken = request.fcmToken ?: existing.fcmToken)
+            if (updated != existing) userRepository.save(updated) else existing
+        } else {
+            userRepository.save(
+                UserDocument(
+                    id = decoded.uid, // rovnaké id ako v Firebase Authentication
+                    email = email,
+                    fullName = decoded.name?.takeIf { it.isNotBlank() } ?: email.substringBefore('@'),
+                    profilePictureUrl = decoded.picture,
+                    authProvider = AuthProvider.GOOGLE.name,
+                    fcmToken = request.fcmToken
+                )
+            ).also { logger.info("Registered Google user {} in Firestore", it.id) }
+        }
 
         val token = jwtTokenProvider.createToken(user.id, user.email)
-        return AuthResponse(
-            token = token,
-            userId = user.id,
-            email = user.email,
-            fullName = user.fullName,
-            totalElo = user.totalElo,
-            currentRank = user.currentRank
-        )
-    }
-}
-
-@Service
-class FriendService(
-    private val friendshipRepository: FriendshipRepository,
-    private val userRepository: UserRepository,
-    private val fcmNotificationService: FcmNotificationService
-) {
-    fun searchUsers(query: String, currentUserId: String): List<FriendUserDTO> {
-        val users = userRepository.searchUsers(query, currentUserId)
-        return users.map { user ->
-            val friendship = friendshipRepository.findBetweenUsers(currentUserId, user.id)
-            val status = friendship?.status ?: "NONE"
-            FriendUserDTO(
-                id = user.id,
-                email = user.email,
-                fullName = user.fullName,
-                totalElo = user.totalElo,
-                currentRank = user.currentRank,
-                friendshipStatus = status
-            )
-        }
-    }
-
-    fun sendFriendRequest(currentUserId: String, targetUserId: String) {
-        if (currentUserId == targetUserId) return
-        val existing = friendshipRepository.findBetweenUsers(currentUserId, targetUserId)
-        if (existing != null) return
-
-        val friendship = FriendshipDocument(
-            userId1 = currentUserId,
-            userId2 = targetUserId,
-            status = FriendshipStatus.PENDING.name,
-            requestedBy = currentUserId
-        )
-        friendshipRepository.save(friendship)
-
-        val targetUser = userRepository.findById(targetUserId)
-        val senderUser = userRepository.findById(currentUserId)
-        if (targetUser?.fcmToken != null && senderUser != null) {
-            fcmNotificationService.sendNotification(
-                targetUser.fcmToken!!,
-                "Žiadosť o priateľstvo",
-                "${senderUser.fullName} vám poslal žiadosť o priateľstvo!"
-            )
-        }
-    }
-
-    fun acceptFriendRequest(currentUserId: String, requestId: String) {
-        val friendship = friendshipRepository.findById(requestId)
-            ?: throw IllegalArgumentException("Žiadosť nenájdená")
-
-        if (friendship.userId2 == currentUserId || friendship.userId1 == currentUserId) {
-            val updated = friendship.copy(status = FriendshipStatus.ACCEPTED.name)
-            friendshipRepository.save(updated)
-        }
-    }
-
-    fun getFriendsList(currentUserId: String): List<FriendUserDTO> {
-        val friendships = friendshipRepository.findByUserIdAndStatus(currentUserId, FriendshipStatus.ACCEPTED.name)
-        return friendships.mapNotNull { f ->
-            val friendId = if (f.userId1 == currentUserId) f.userId2 else f.userId1
-            val friend = userRepository.findById(friendId)
-            if (friend != null) {
-                FriendUserDTO(
-                    id = friend.id,
-                    email = friend.email,
-                    fullName = friend.fullName,
-                    totalElo = friend.totalElo,
-                    currentRank = friend.currentRank,
-                    friendshipStatus = "ACCEPTED"
-                )
-            } else null
-        }
+        return authResponse(user, token)
     }
 }
 

@@ -23,6 +23,8 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-websocket")
 
     implementation("org.jetbrains.kotlin:kotlin-reflect")
+    // Bez neho Jackson nevie vytvoriť Kotlin DTO s jedným poľom (CreateLobbyRequest, JoinLobbyRequest, ...).
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
 
     // JWT (JJWT)
     implementation("io.jsonwebtoken:jjwt-api:0.12.6")

@@ -27,6 +27,12 @@
     <string name="btn_delete">Zmazať</string>
     <string name="btn_save">Uložiť</string>
     <string name="crop_dialog_title">Upraviť fotku</string>
+    <string name="default_web_client_id" translatable="false">564969059811-7nnif1k6q5nes2u6dr5qo7ouqhl55rto.apps.googleusercontent.com</string>
+    <string name="gcm_defaultSenderId" translatable="false">564969059811</string>
+    <string name="google_api_key" translatable="false">AIzaSyB7dBXj5URmg5siGl91VxeaTAyQwjcKvkE</string>
+    <string name="google_app_id" translatable="false">1:564969059811:android:fe387e3cccab9c086e9cd6</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyB7dBXj5URmg5siGl91VxeaTAyQwjcKvkE</string>
+    <string name="google_storage_bucket" translatable="false">habtrix-4008f.firebasestorage.app</string>
     <string name="help_all_addresses">Všetky adresy: </string>
     <string name="help_chat_section">Chat</string>
     <string name="help_copied_toast">Číslo %1$s bolo skopírované</string>
@@ -60,6 +66,7 @@
     <string name="notes_empty">Nemáte žiadne poznámky</string>
     <string name="notes_screen_title">Poznámky</string>
     <string name="notes_untitled">Bez názvu</string>
+    <string name="project_id" translatable="false">habtrix-4008f</string>
     <string name="settings_language_section">Jazyk aplikácie</string>
     <string name="settings_reminder_desc">Nastavte si čas, kedy vám má prísť denná pripomienka do mobilu na kontrolu a splnenie návykov:</string>
     <string name="settings_reminder_section">Čas pripomienky</string>

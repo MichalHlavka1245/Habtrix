@@ -54,6 +54,12 @@ string btn_change
 string btn_delete
 string btn_save
 string crop_dialog_title
+string default_web_client_id
+string gcm_defaultSenderId
+string google_api_key
+string google_app_id
+string google_crash_reporting_api_key
+string google_storage_bucket
 string help_all_addresses
 string help_chat_section
 string help_copied_toast
@@ -87,6 +93,7 @@ string notes_dialog_title_placeholder
 string notes_empty
 string notes_screen_title
 string notes_untitled
+string project_id
 string settings_language_section
 string settings_reminder_desc
 string settings_reminder_section

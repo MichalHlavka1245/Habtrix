@@ -9,6 +9,7 @@ import com.example.habtrix.Data.Database.HabtrixDatabaseHelper
 import com.example.habtrix.Data.Database.LocalUser
 import com.example.habtrix.Network.ApiClient
 import com.example.habtrix.Network.AuthResult
+import com.example.habtrix.Network.GoogleSignInHelper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,7 +34,10 @@ data class UserAuthState(
 sealed class UserAuthIntent {
     data class Login(val email: String, val pass: String) : UserAuthIntent()
     data class Register(val email: String, val pass: String, val fullName: String) : UserAuthIntent()
+    /** [idToken] = Firebase ID token po prihlásení Google účtom (overí ho backend). */
     data class GoogleAuth(val idToken: String) : UserAuthIntent()
+    object GoogleStarted : UserAuthIntent()
+    data class GoogleFailed(val message: String?) : UserAuthIntent()
     object Logout : UserAuthIntent()
     object CheckAuthStatus : UserAuthIntent()
 }
@@ -53,6 +57,10 @@ class UserModel(private val context: Context) {
             is UserAuthIntent.Login -> performLogin(intent.email, intent.pass)
             is UserAuthIntent.Register -> performRegister(intent.email, intent.pass, intent.fullName)
             is UserAuthIntent.GoogleAuth -> performGoogleAuth(intent.idToken)
+            is UserAuthIntent.GoogleStarted ->
+                _state.value = _state.value.copy(isLoading = true, errorMessage = null, notice = null)
+            is UserAuthIntent.GoogleFailed ->
+                _state.value = _state.value.copy(isLoading = false, errorMessage = intent.message)
             is UserAuthIntent.Logout -> performLogout()
         }
     }
@@ -221,6 +229,7 @@ class UserModel(private val context: Context) {
 
     private fun performLogout() {
         ApiClient.clearAuthToken(context)
+        GoogleSignInHelper.signOut()
         _state.value = UserAuthState(isLoggedIn = false)
     }
 
